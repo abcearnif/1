@@ -2,7 +2,222 @@
  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17912328083"></script> <script>window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'AW-17912328083');</script> <noscript><style>.woocommerce-product-gallery{ opacity: 1 !important; }</style></noscript><meta name="generator" content="Elementor 3.35.5; features: e_font_icon_svg, additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-swap"><link rel="icon" href="/wp-content/uploads/2025/10/logo-100x100.png" sizes="32x32" /><link rel="icon" href="/wp-content/uploads/2025/10/logo-300x300.png" sizes="192x192" /><link rel="apple-touch-icon" href="/wp-content/uploads/2025/10/logo-300x300.png" /><meta name="msapplication-TileImage" content="/wp-content/uploads/2025/10/logo-300x300.png" /></head><body class="wp-singular page-template page-template-elementor_header_footer page page-id-29868 page-parent page-child parent-pageid-26 wp-custom-logo wp-theme-industrie theme-industrie woocommerce-no-js ehf-footer ehf-template-industrie ehf-stylesheet-industrie elementor-default elementor-template-full-width elementor-kit-29474 elementor-page elementor-page-29868"><div class="rs-offcanvas-area"><div class="rsoffwrap"></div><nav class="right_menu_togle"><div class="rsoffwrap-close"> <i class="ri-close-line"></i></div><div class="sidebar-mobile-menu-logo" style = "margin-bottom: 20px;">
+gtag('config', 'AW-17912328083');</script> <noscript><style>.woocommerce-product-gallery{ opacity: 1 !important; }</style></noscript><meta name="generator" content="Elementor 3.35.5; features: e_font_icon_svg, additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-swap"><link rel="icon" href="/wp-content/uploads/2025/10/logo-100x100.png" sizes="32x32" /><link rel="icon" href="/wp-content/uploads/2025/10/logo-300x300.png" sizes="192x192" /><link rel="apple-touch-icon" href="/wp-content/uploads/2025/10/logo-300x300.png" /><meta name="msapplication-TileImage" content="/wp-content/uploads/2025/10/logo-300x300.png" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- MAHRAJ REDESIGNED MENU STYLES START -->
+<style id="mahraj-menu-redesign">
+/* Hide old mobile menu toggle & elements - we replace with new design */
+.elementor-menu-toggle,
+.elementor-nav-menu--dropdown,
+.elementor-nav-menu__container { display:none !important; }
+
+/* Override old header styling */
+#header_pop { 
+  position:fixed !important; top:0; left:0; right:0; z-index:99990 !important;
+  background:rgba(10,10,10,0.95) !important; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  padding:0 !important; margin:0 !important; box-shadow:0 2px 20px rgba(0,0,0,0.3);
+}
+#header_pop .e-con-inner { padding:0 !important; }
+
+/* New nav bar container */
+.mahraj-navbar {
+  display:flex; align-items:center; justify-content:space-between;
+  max-width:1200px; margin:0 auto; padding:10px 20px; position:relative;
+}
+.mahraj-navbar .mahraj-logo img { height:42px; width:auto; display:block; }
+.mahraj-navbar .mahraj-logo { text-decoration:none; flex-shrink:0; }
+
+/* Desktop nav links */
+.mahraj-nav-links { display:flex; align-items:center; gap:0; list-style:none; margin:0; padding:0; }
+.mahraj-nav-links > li { position:relative; }
+.mahraj-nav-links > li > a {
+  color:#e0e0e0; text-decoration:none; font-size:14px; font-weight:500;
+  padding:12px 14px; display:flex; align-items:center; gap:4px;
+  transition:color 0.3s; font-family:'Inter','Segoe UI',sans-serif; white-space:nowrap;
+}
+.mahraj-nav-links > li > a:hover, .mahraj-nav-links > li > a.active { color:#e63946; }
+
+/* Submenu arrow */
+.mahraj-nav-links > li > a .mahraj-arrow { 
+  font-size:10px; transition:transform 0.3s; display:inline-block; margin-left:2px;
+}
+.mahraj-nav-links > li:hover > a .mahraj-arrow { transform:rotate(180deg); }
+
+/* Desktop dropdown */
+.mahraj-dropdown {
+  position:absolute; top:100%; left:0; background:#1a1a1a; border:1px solid rgba(255,255,255,0.06);
+  min-width:240px; border-radius:8px; padding:8px 0; opacity:0; visibility:hidden;
+  transform:translateY(10px); transition:all 0.25s ease; z-index:99999;
+  box-shadow:0 15px 40px rgba(0,0,0,0.5); max-height:400px; overflow-y:auto;
+}
+.mahraj-nav-links > li:hover > .mahraj-dropdown { opacity:1; visibility:visible; transform:translateY(0); }
+.mahraj-dropdown a {
+  display:block; padding:9px 20px; color:#bbb; text-decoration:none; font-size:13px;
+  transition:all 0.2s; font-family:'Inter','Segoe UI',sans-serif; border-left:2px solid transparent;
+}
+.mahraj-dropdown a:hover { color:#e63946; background:rgba(230,57,70,0.08); border-left-color:#e63946; padding-left:24px; }
+
+/* Sub-dropdown (nested) */
+.mahraj-dropdown .mahraj-sub-parent { position:relative; }
+.mahraj-dropdown .mahraj-sub-parent > .mahraj-sub-dropdown {
+  position:absolute; left:100%; top:0; background:#1a1a1a; border:1px solid rgba(255,255,255,0.06);
+  min-width:220px; border-radius:8px; padding:8px 0; opacity:0; visibility:hidden;
+  transform:translateX(10px); transition:all 0.25s; z-index:99999;
+  box-shadow:0 15px 40px rgba(0,0,0,0.5); max-height:350px; overflow-y:auto;
+}
+.mahraj-dropdown .mahraj-sub-parent:hover > .mahraj-sub-dropdown { opacity:1; visibility:visible; transform:translateX(0); }
+
+/* Hamburger button */
+.mahraj-hamburger {
+  display:none; background:none; border:none; cursor:pointer; padding:8px;
+  flex-direction:column; gap:5px; z-index:99999;
+}
+.mahraj-hamburger span {
+  display:block; width:24px; height:2px; background:#fff; border-radius:2px;
+  transition:all 0.3s ease;
+}
+.mahraj-hamburger.active span:nth-child(1) { transform:rotate(45deg) translate(5px,5px); }
+.mahraj-hamburger.active span:nth-child(2) { opacity:0; }
+.mahraj-hamburger.active span:nth-child(3) { transform:rotate(-45deg) translate(5px,-5px); }
+
+/* CTA button */
+.mahraj-cta-btn {
+  background:linear-gradient(135deg,#e63946,#c62828); color:#fff !important;
+  padding:8px 20px !important; border-radius:5px; font-size:13px !important;
+  font-weight:600 !important; transition:all 0.3s !important;
+}
+.mahraj-cta-btn:hover { transform:translateY(-1px); box-shadow:0 5px 15px rgba(230,57,70,0.4); }
+
+/* Mobile sidebar */
+.mahraj-mobile-overlay {
+  display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.6); z-index:99995; backdrop-filter:blur(3px);
+}
+.mahraj-mobile-overlay.active { display:block; }
+.mahraj-mobile-sidebar {
+  position:fixed; top:0; right:-320px; width:300px; max-width:85vw; height:100%;
+  background:#111; z-index:99996; transition:right 0.35s ease; overflow-y:auto;
+  box-shadow:-5px 0 30px rgba(0,0,0,0.5); padding:0;
+}
+.mahraj-mobile-sidebar.active { right:0; }
+.mahraj-mobile-sidebar .mahraj-mobile-header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:15px 20px; border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.mahraj-mobile-sidebar .mahraj-mobile-header img { height:32px; width:auto; }
+.mahraj-mobile-close {
+  background:none; border:none; color:#fff; font-size:24px; cursor:pointer;
+  width:36px; height:36px; display:flex; align-items:center; justify-content:center;
+  border-radius:50%; transition:background 0.3s;
+}
+.mahraj-mobile-close:hover { background:rgba(230,57,70,0.2); }
+
+/* Mobile menu items */
+.mahraj-mobile-nav { padding:10px 0; }
+.mahraj-mobile-nav .mahraj-m-item {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:13px 20px; color:#ddd; text-decoration:none; font-size:15px;
+  font-family:'Inter','Segoe UI',sans-serif; border-bottom:1px solid rgba(255,255,255,0.04);
+  transition:all 0.2s;
+}
+.mahraj-mobile-nav .mahraj-m-item:hover, .mahraj-mobile-nav .mahraj-m-item.active { color:#e63946; background:rgba(230,57,70,0.05); }
+.mahraj-m-toggle {
+  background:none; border:1px solid rgba(255,255,255,0.15); color:#fff; cursor:pointer;
+  width:30px; height:30px; border-radius:4px; display:flex; align-items:center; justify-content:center;
+  font-size:14px; transition:all 0.3s; flex-shrink:0;
+}
+.mahraj-m-toggle.open { background:rgba(230,57,70,0.2); border-color:#e63946; color:#e63946; transform:rotate(180deg); }
+.mahraj-m-sub {
+  display:none; background:rgba(0,0,0,0.3); padding:0;
+}
+.mahraj-m-sub.open { display:block; }
+.mahraj-m-sub a {
+  display:block; padding:10px 20px 10px 35px; color:#aaa; text-decoration:none;
+  font-size:14px; border-bottom:1px solid rgba(255,255,255,0.03); transition:all 0.2s;
+}
+.mahraj-m-sub a:hover { color:#e63946; padding-left:40px; }
+.mahraj-m-sub .mahraj-m-sub a { padding-left:50px; }
+.mahraj-m-sub .mahraj-m-sub a:hover { padding-left:55px; }
+
+/* Mobile contact bar at bottom of sidebar */
+.mahraj-mobile-contact {
+  padding:20px; border-top:1px solid rgba(255,255,255,0.08); margin-top:10px;
+}
+.mahraj-mobile-contact a {
+  display:flex; align-items:center; gap:10px; color:#ccc; text-decoration:none;
+  font-size:14px; margin-bottom:12px; transition:color 0.3s;
+}
+.mahraj-mobile-contact a:hover { color:#e63946; }
+.mahraj-mobile-contact .mahraj-m-cta {
+  display:block; text-align:center; background:linear-gradient(135deg,#e63946,#c62828);
+  color:#fff; padding:12px; border-radius:6px; font-weight:600; font-size:14px;
+  text-decoration:none; margin-top:15px; transition:all 0.3s;
+}
+.mahraj-mobile-contact .mahraj-m-cta:hover { box-shadow:0 5px 15px rgba(230,57,70,0.4); }
+
+/* Responsive */
+@media(max-width:1024px){
+  .mahraj-nav-links, .mahraj-navbar > .mahraj-cta-btn { display:none !important; }
+  .mahraj-hamburger { display:flex !important; }
+}
+@media(min-width:1025px){
+  .mahraj-mobile-sidebar, .mahraj-mobile-overlay { display:none !important; }
+}
+
+/* Fix body padding for fixed header */
+body { padding-top:62px !important; }
+
+/* Dropdown scrollbar */
+.mahraj-dropdown::-webkit-scrollbar, .mahraj-mobile-sidebar::-webkit-scrollbar { width:4px; }
+.mahraj-dropdown::-webkit-scrollbar-thumb, .mahraj-mobile-sidebar::-webkit-scrollbar-thumb { background:rgba(230,57,70,0.3); border-radius:4px; }
+</style>
+<!-- MAHRAJ REDESIGNED MENU STYLES END -->
+</head><body class="wp-singular page-template page-template-elementor_header_footer page page-id-29868 page-parent page-child parent-pageid-26 wp-custom-logo wp-theme-industrie theme-industrie woocommerce-no-js ehf-footer ehf-template-industrie ehf-stylesheet-industrie elementor-default elementor-template-full-width elementor-kit-29474 elementor-page elementor-page-29868">
+<!-- MAHRAJ LOADING SCREEN START -->
+<div id="mahraj-loader" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#111111;z-index:999999;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity 0.5s ease;">
+  <div style="text-align:center;padding:20px;">
+    <img src="/wp-content/uploads/2025/10/LOGO-INDUSTRIES.png" alt="Mahraj Industries" style="max-width:280px;width:80%;margin-bottom:30px;animation:mahrajPulse 1.5s ease-in-out infinite;" />
+    <div style="display:flex;justify-content:center;gap:8px;margin-top:20px;flex-wrap:wrap;">
+      <span class="mahraj-loader-tag" style="animation-delay:0s;">Affordable</span>
+      <span class="mahraj-loader-tag" style="animation-delay:0.3s;">Quality</span>
+      <span class="mahraj-loader-tag" style="animation-delay:0.6s;">24/7 Support</span>
+    </div>
+    <div style="margin-top:30px;width:200px;height:3px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden;margin-left:auto;margin-right:auto;">
+      <div id="mahraj-loader-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#e63946,#ff6b35);border-radius:3px;transition:width 0.1s linear;"></div>
+    </div>
+  </div>
+</div>
+<style>
+@keyframes mahrajPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:0.85}}
+@keyframes mahrajTagGlow{0%,100%{background:rgba(230,57,70,0.15);color:#ff6b6b;border-color:rgba(230,57,70,0.4)}50%{background:rgba(230,57,70,0.35);color:#fff;border-color:rgba(230,57,70,0.8)}}
+.mahraj-loader-tag{display:inline-block;padding:6px 18px;border:1px solid rgba(230,57,70,0.3);border-radius:20px;color:#ff6b6b;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;animation:mahrajTagGlow 1.5s ease-in-out infinite;}
+</style>
+<script>
+(function(){
+  var bar=document.getElementById('mahraj-loader-bar');
+  var start=Date.now();
+  var duration=1800;
+  function tick(){
+    var elapsed=Date.now()-start;
+    var pct=Math.min((elapsed/duration)*100,100);
+    if(bar)bar.style.width=pct+'%';
+    if(pct<100)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  function hideLoader(){
+    var loader=document.getElementById('mahraj-loader');
+    if(loader){loader.style.opacity='0';setTimeout(function(){loader.style.display='none';},500);}
+  }
+  var maxWait=setTimeout(hideLoader,2000);
+  window.addEventListener('load',function(){
+    var elapsed=Date.now()-start;
+    var remaining=Math.max(1200-elapsed,0);
+    clearTimeout(maxWait);
+    setTimeout(hideLoader,remaining);
+  });
+})();
+</script>
+<!-- MAHRAJ LOADING SCREEN END -->
+<div class="rs-offcanvas-area"><div class="rsoffwrap"></div><nav class="right_menu_togle"><div class="rsoffwrap-close"> <i class="ri-close-line"></i></div><div class="sidebar-mobile-menu-logo" style = "margin-bottom: 20px;">
 <a href="/" rel="home">
 <img data-lazyloaded="1" src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs=" style = "width: auto; height: 35px;" data-src="/wp-content/uploads/2025/06/sca.png" alt><noscript><img style = "width: auto; height: 35px;" src="/wp-content/uploads/2025/06/sca.png" alt></noscript>
 </a></div><div class="rs-desk-off-content"><section id="text-2" class="widget widget_text"><div class="textwidget"><p>When we go to the office every day, we carry on a time-honored tradition of getting to know our clients on a first-name basis, and personally meeting their insurance needs.</p></div></section><section id="media_gallery-1" class="widget widget_media_gallery"><div id='gallery-1' class='gallery galleryid-29868 gallery-columns-3 gallery-size-thumbnail'><figure class='gallery-item'><div class='gallery-icon landscape'>
@@ -15,9 +230,221 @@ gtag('config', 'AW-17912328083');</script> <noscript><style>.woocommerce-product
 <a href="#" target="_blank"><span> <i class="ri-facebook-fill"></i> </span></a></li><li>
 <a href="# " target="_blank"><span> <i class="ri-twitter-x-fill"></i> </span></a></li><li>
 <a href="# " target="_blank"><span> <i class="ri-linkedin-fill"></i> </span></a></li><li>
-<a href="# " target="_blank"><span> <i class="ri-youtube-fill"></i> </span></a></li></ul></section></div><nav class="nav navbar"><div class="navbar-menu"><div class="menu-primary-home-container"><ul id="mobile_menu_rstheme" class="menu rs_mobile_menu"><li id="menu-item-29574" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-29574"><a href="/">Home</a></li><li id="menu-item-29575" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29575"><a href="/about/">About Us</a></li><li id="menu-item-29911" class="menu-item menu-item-type-post_type menu-item-object-page current-page-ancestor current-menu-ancestor current-menu-parent current-page-parent current_page_parent current_page_ancestor menu-item-has-children menu-item-29911"><a href="/our-services/">Products &#038; Services</a><ul class="sub-menu"><li id="menu-item-29576" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-29576"><a href="/our-services/tents/">Tents</a><ul class="sub-menu"><li id="menu-item-30917" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-30917"><a href="/ramadan-tents/">Ramadan Tents</a></li><li id="menu-item-29565" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29565"><a href="/our-services/tents/marquee-tents/">Marquee tents</a></li><li id="menu-item-29572" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29572"><a href="/our-services/tents/labour-tents/">Labour tents</a></li><li id="menu-item-29571" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29571"><a href="/our-services/tents/medical-tents/">Medical tents</a></li><li id="menu-item-29570" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29570"><a href="/our-services/tents/agricultural-tents/">Agricultural tents</a></li><li id="menu-item-29569" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29569"><a href="/our-services/tents/arch-tents/">Arch tents</a></li><li id="menu-item-29568" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29568"><a href="/our-services/tents/dome-tents/">Dome tents</a></li><li id="menu-item-29567" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29567"><a href="/our-services/tents/double-decker-tents/">Double decker tents</a></li><li id="menu-item-29566" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29566"><a href="/our-services/tents/polygon-tents/">Polygon tents</a></li><li id="menu-item-29573" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29573"><a href="/our-services/tents/warehouse-tents/">warehouse tents</a></li><li id="menu-item-29564" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29564"><a href="/our-services/tents/steel-tents/">Steel tents</a></li><li id="menu-item-29563" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29563"><a href="/our-services/tents/storage-tents/">Storage tents</a></li><li id="menu-item-29562" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29562"><a href="/our-services/tents/mess-hall-tents/">Mess hall tents</a></li><li id="menu-item-29561" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29561"><a href="/our-services/tents/aircraft-hangers/">Aircraft Hangers</a></li><li id="menu-item-29560" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29560"><a href="/our-services/tents/refugee-tents/">Refugee tents</a></li><li id="menu-item-29559" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29559"><a href="/our-services/tents/rope-and-baitshar/">Rope and baitshar</a></li></ul></li><li id="menu-item-29908" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-29908"><a href="/our-services/tensile-shades-and-car-parking/">Tensile shades and car parking</a><ul class="sub-menu"><li id="menu-item-29909" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29909"><a href="/our-services/tensile-shades-and-car-parking/tensile-shade-structure/">Tensile shade structure</a></li><li id="menu-item-29910" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-29910"><a href="/our-services/tensile-shades-and-car-parking/sail-type-shades/">Sail type shades</a><ul class="sub-menu"><li id="menu-item-29882" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29882"><a href="/our-services/tensile-shades-and-car-parking/sail-type-shades/3-point-sail-shades/">3-point sail shades</a></li><li id="menu-item-29881" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29881"><a href="/our-services/tensile-shades-and-car-parking/sail-type-shades/4-point-sail-shades/">4-point sail shades</a></li><li id="menu-item-29880" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29880"><a href="/our-services/tensile-shades-and-car-parking/sail-type-shades/multiple-point-sail-shades/">Multiple point sail shades</a></li></ul></li><li id="menu-item-29912" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-29912"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/">Car Parking shades</a><ul class="sub-menu"><li id="menu-item-29913" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29913"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/arch-cantilever/">Arch cantilever</a></li><li id="menu-item-30004" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-30004"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/single-pole/">Single pole</a></li><li id="menu-item-29922" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29922"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/pyramid-shape/">Pyramid shape</a></li><li id="menu-item-29914" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29914"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/arch-design/">Arch Design</a></li><li id="menu-item-29923" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29923"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/sail-design/">Sail design</a></li><li id="menu-item-29925" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29925"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/wave-design/">Wave design</a></li><li id="menu-item-29919" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29919"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/k-span/">K-span</a></li><li id="menu-item-29915" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29915"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/bicycle-parking-shade/">Bicycle Parking Shade</a></li><li id="menu-item-29916" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29916"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/bottom-support/">Bottom support</a></li><li id="menu-item-29917" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29917"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/cnc-design/">CNC design</a></li><li id="menu-item-29918" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29918"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/corrugated/">Corrugated</a></li><li id="menu-item-29924" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29924"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/solar/">Solar</a></li></ul></li><li id="menu-item-29921" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29921"><a href="/our-services/tensile-shades-and-car-parking/swimming-pool-shades/">Swimming pool shades</a></li><li id="menu-item-29928" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29928"><a href="/our-services/tensile-shades-and-car-parking/canopies-umbrellas-and-awnings/">Canopies, umbrellas and awnings</a></li></ul></li><li id="menu-item-29982" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-29982"><a href="/our-services/metal-and-aluminium-structures/">Metal and Aluminium Structures</a><ul class="sub-menu"><li id="menu-item-29983" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29983"><a href="/our-services/metal-and-aluminium-structures/partitions/">Partitions</a></li><li id="menu-item-29979" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29979"><a href="/our-services/metal-and-aluminium-structures/fencing/">Fencing</a></li><li id="menu-item-29984" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29984"><a href="/our-services/metal-and-aluminium-structures/platforms-mezzanine-floors/">Platforms &amp; Mezzanine Floors</a></li><li id="menu-item-29985" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29985"><a href="/our-services/metal-and-aluminium-structures/stair-case/">Stair Case </a></li><li id="menu-item-29976" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29976"><a href="/our-services/metal-and-aluminium-structures/handrails/">Handrails</a></li><li id="menu-item-29986" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29986"><a href="/our-services/metal-and-aluminium-structures/steel-sign-boards/">Steel Sign Boards</a></li><li id="menu-item-29980" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29980"><a href="/our-services/metal-and-aluminium-structures/flagpoles/">Flagpoles</a></li><li id="menu-item-29978" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29978"><a href="/our-services/metal-and-aluminium-structures/bollards/">Bollards</a></li><li id="menu-item-29987" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29987"><a href="/our-services/metal-and-aluminium-structures/steel-structure-works/">Steel Structure Works</a></li><li id="menu-item-29977" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29977"><a href="/our-services/metal-and-aluminium-structures/aluminum-works/">Aluminum Works</a></li><li id="menu-item-29981" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29981"><a href="/our-services/metal-and-aluminium-structures/gates-doors-windows-balcony/">gates/doors/windows/balcony</a></li></ul></li><li id="menu-item-29990" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-29868 current_page_item menu-item-has-children menu-item-29990"><a href="/our-services/civil-works/" aria-current="page">Civil works</a><ul class="sub-menu"><li id="menu-item-29988" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29988"><a href="/our-services/civil-works/landscaping/">Landscaping</a></li><li id="menu-item-29991" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29991"><a href="/our-services/civil-works/roads/">Roads</a></li><li id="menu-item-29989" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29989"><a href="/our-services/civil-works/infrastructure/">Infrastructure</a></li></ul></li><li id="menu-item-29993" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-29993"><a href="/portacabins-in-uae/">Portacabins</a><ul class="sub-menu"><li id="menu-item-30001" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-30001"><a href="/portacabins-in-uae/storage-containers/">Storage Containers</a></li><li id="menu-item-30000" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-30000"><a href="/portacabins-in-uae/security-cabins/">Security Cabins</a></li><li id="menu-item-29992" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29992"><a href="/portacabins-in-uae/prefabricated-cabins/">Prefabricated Cabins</a></li><li id="menu-item-29997" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29997"><a href="/portacabins-in-uae/office-cabins/">Office Cabins</a></li><li id="menu-item-29996" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29996"><a href="/portacabins-in-uae/multi-storey-cabins/">Multi Storey Cabins</a></li><li id="menu-item-29995" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29995"><a href="/portacabins-in-uae/modified-containers/">Modified Containers</a></li><li id="menu-item-29998" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29998"><a href="/portacabins-in-uae/portable-restrooms/">Portable restrooms</a></li><li id="menu-item-29994" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29994"><a href="/portacabins-in-uae/mobile-containers/">Mobile Containers</a></li><li id="menu-item-30003" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-30003"><a href="/portacabins-in-uae/labor-camps/">Labor Camps</a></li></ul></li></ul></li><li id="menu-item-31006" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-31006"><a href="/tents-rental-uae/">Tents Rental</a></li><li id="menu-item-30546" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-30546"><a href="/projects-clients/">Projects &amp; Clients</a></li><li id="menu-item-30771" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-30771"><a href="/contact-us/">Contact Us</a></li></ul></div></div></nav></nav></div><div id="page" class="hfeed site"><header id="rs-header" class="single-header  "><div class="header-inner"></div><div id="rs-theme-toggle" class="rs_ld_btn" style="opacity: 0; display: none;">
-<span class="d-block-light"><i class="ri-sun-line"></i></span>
-<span class="d-block-dark"><i class="ri-moon-line"></i></span></div></header><div class='header-breadcamb-fixer'></div>	<!DOCTYPE html><html lang="en-US" prefix="og: https://ogp.me/ns#"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" /></head><body class="wp-singular page-template page-template-elementor_header_footer page page-id-29868 page-parent page-child parent-pageid-26 wp-custom-logo wp-theme-industrie theme-industrie woocommerce-no-js ehf-footer ehf-template-industrie ehf-stylesheet-industrie elementor-default elementor-template-full-width elementor-kit-29474 elementor-page elementor-page-29868"><header data-elementor-type="header" data-elementor-id="31296" class="elementor elementor-31296 elementor-location-header" data-elementor-post-type="elementor_library"><div class="default no-position show_shadow rs-sticky-default elementor-element elementor-element-2720eacf e-con-full e-flex e-con e-parent" data-id="2720eacf" data-element_type="container" data-e-type="container" id="header_pop" data-settings="{&quot;sticky&quot;:&quot;top&quot;,&quot;background_background&quot;:&quot;classic&quot;,&quot;sticky_on&quot;:[&quot;desktop&quot;,&quot;laptop&quot;,&quot;tablet&quot;,&quot;mobile&quot;],&quot;sticky_offset&quot;:0,&quot;sticky_effects_offset&quot;:0,&quot;sticky_anchor_link_offset&quot;:0}"><div class="default no-position show_shadow rs-sticky-default elementor-element elementor-element-73097c61 e-flex e-con-boxed e-con e-child" data-id="73097c61" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}"><div class="e-con-inner"><div class="default no-position show_shadow rs-sticky-default elementor-element elementor-element-745b446e elementor-hidden-mobile e-con-full e-flex e-con e-child" data-id="745b446e" data-element_type="container" data-e-type="container"><div class="elementor-element elementor-element-5337eac0 elementor-icon-list--layout-inline elementor-mobile-align-center elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="5337eac0" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default"><div class="elementor-widget-container"><ul class="elementor-icon-list-items elementor-inline-items"><li class="elementor-icon-list-item elementor-inline-item">
+<a href="# " target="_blank"><span> <i class="ri-youtube-fill"></i> </span></a></li></ul></section></div><nav class="nav navbar"><div class="navbar-menu"><div class="menu-primary-home-container"><ul id="mobile_menu_rstheme" class="menu rs_mobile_menu"><li id="menu-item-29574" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-29574"><a href="/">Home</a></li><li id="menu-item-29575" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29575"><a href="/about/">About Us</a></li><li id="menu-item-29911" class="menu-item menu-item-type-post_type menu-item-object-page current-page-ancestor current-menu-ancestor current-menu-parent current-page-parent current_page_parent current_page_ancestor menu-item-has-children menu-item-29911"><a href="/our-services/">Products &#038; Services</a><ul class="sub-menu"><li id="menu-item-29576" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-29576"><a href="/our-services/tents/">Tents</a><ul class="sub-menu"><li id="menu-item-30917" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-30917"><a href="/ramadan-tents/">Ramadan Tents</a></li><li id="menu-item-29565" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29565"><a href="/our-services/tents/marquee-tents/">Marquee tents</a></li><li id="menu-item-29572" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29572"><a href="/our-services/tents/labour-tents/">Labour tents</a></li><li id="menu-item-29571" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29571"><a href="/our-services/tents/medical-tents/">Medical tents</a></li><li id="menu-item-29570" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29570"><a href="/our-services/tents/agricultural-tents/">Agricultural tents</a></li><li id="menu-item-29569" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29569"><a href="/our-services/tents/arch-tents/">Arch tents</a></li><li id="menu-item-29568" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29568"><a href="/our-services/tents/dome-tents/">Dome tents</a></li><li id="menu-item-29567" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29567"><a href="/our-services/tents/double-decker-tents/">Double decker tents</a></li><li id="menu-item-29566" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29566"><a href="/our-services/tents/polygon-tents/">Polygon tents</a></li><li id="menu-item-29573" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29573"><a href="/our-services/tents/warehouse-tents/">warehouse tents</a></li><li id="menu-item-29564" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29564"><a href="/our-services/tents/steel-tents/">Steel tents</a></li><li id="menu-item-29563" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29563"><a href="/our-services/tents/storage-tents/">Storage tents</a></li><li id="menu-item-29562" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29562"><a href="/our-services/tents/mess-hall-tents/">Mess hall tents</a></li><li id="menu-item-29561" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29561"><a href="/our-services/tents/aircraft-hangers/">Aircraft Hangers</a></li><li id="menu-item-29560" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29560"><a href="/our-services/tents/refugee-tents/">Refugee tents</a></li><li id="menu-item-29559" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29559"><a href="/our-services/tents/rope-and-baitshar/">Rope and baitshar</a></li></ul></li><li id="menu-item-29908" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-29908"><a href="/our-services/tensile-shades-and-car-parking/">Tensile shades and car parking</a><ul class="sub-menu"><li id="menu-item-29909" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29909"><a href="/our-services/tensile-shades-and-car-parking/tensile-shade-structure/">Tensile shade structure</a></li><li id="menu-item-29910" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-29910"><a href="/our-services/tensile-shades-and-car-parking/sail-type-shades/">Sail type shades</a><ul class="sub-menu"><li id="menu-item-29882" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29882"><a href="/our-services/tensile-shades-and-car-parking/sail-type-shades/3-point-sail-shades/">3-point sail shades</a></li><li id="menu-item-29881" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29881"><a href="/our-services/tensile-shades-and-car-parking/sail-type-shades/4-point-sail-shades/">4-point sail shades</a></li><li id="menu-item-29880" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29880"><a href="/our-services/tensile-shades-and-car-parking/sail-type-shades/multiple-point-sail-shades/">Multiple point sail shades</a></li></ul></li><li id="menu-item-29912" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-29912"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/">Car Parking shades</a><ul class="sub-menu"><li id="menu-item-29913" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29913"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/arch-cantilever/">Arch cantilever</a></li><li id="menu-item-30004" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-30004"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/single-pole/">Single pole</a></li><li id="menu-item-29922" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29922"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/pyramid-shape/">Pyramid shape</a></li><li id="menu-item-29914" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29914"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/arch-design/">Arch Design</a></li><li id="menu-item-29923" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29923"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/sail-design/">Sail design</a></li><li id="menu-item-29925" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29925"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/wave-design/">Wave design</a></li><li id="menu-item-29919" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29919"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/k-span/">K-span</a></li><li id="menu-item-29915" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29915"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/bicycle-parking-shade/">Bicycle Parking Shade</a></li><li id="menu-item-29916" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29916"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/bottom-support/">Bottom support</a></li><li id="menu-item-29917" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29917"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/cnc-design/">CNC design</a></li><li id="menu-item-29918" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29918"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/corrugated/">Corrugated</a></li><li id="menu-item-29924" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29924"><a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/solar/">Solar</a></li></ul></li><li id="menu-item-29921" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29921"><a href="/our-services/tensile-shades-and-car-parking/swimming-pool-shades/">Swimming pool shades</a></li><li id="menu-item-29928" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29928"><a href="/our-services/tensile-shades-and-car-parking/canopies-umbrellas-and-awnings/">Canopies, umbrellas and awnings</a></li></ul></li><li id="menu-item-29982" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-29982"><a href="/our-services/metal-and-aluminium-structures/">Metal and Aluminium Structures</a><ul class="sub-menu"><li id="menu-item-29983" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29983"><a href="/our-services/metal-and-aluminium-structures/partitions/">Partitions</a></li><li id="menu-item-29979" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29979"><a href="/our-services/metal-and-aluminium-structures/fencing/">Fencing</a></li><li id="menu-item-29984" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29984"><a href="/our-services/metal-and-aluminium-structures/platforms-mezzanine-floors/">Platforms &amp; Mezzanine Floors</a></li><li id="menu-item-29985" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29985"><a href="/our-services/metal-and-aluminium-structures/stair-case/">Stair Case </a></li><li id="menu-item-29976" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29976"><a href="/our-services/metal-and-aluminium-structures/handrails/">Handrails</a></li><li id="menu-item-29986" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29986"><a href="/our-services/metal-and-aluminium-structures/steel-sign-boards/">Steel Sign Boards</a></li><li id="menu-item-29980" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29980"><a href="/our-services/metal-and-aluminium-structures/flagpoles/">Flagpoles</a></li><li id="menu-item-29978" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29978"><a href="/our-services/metal-and-aluminium-structures/bollards/">Bollards</a></li><li id="menu-item-29987" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29987"><a href="/our-services/metal-and-aluminium-structures/steel-structure-works/">Steel Structure Works</a></li><li id="menu-item-29977" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29977"><a href="/our-services/metal-and-aluminium-structures/aluminum-works/">Aluminum Works</a></li><li id="menu-item-29981" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29981"><a href="/our-services/metal-and-aluminium-structures/gates-doors-windows-balcony/">gates/doors/windows/balcony</a></li></ul></li><li id="menu-item-29990" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-29868 current_page_item menu-item-has-children menu-item-29990"><a href="/our-services/civil-works/" aria-current="page">Civil works</a><ul class="sub-menu"><li id="menu-item-29988" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29988"><a href="/our-services/civil-works/landscaping/">Landscaping</a></li><li id="menu-item-29991" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29991"><a href="/our-services/civil-works/roads/">Roads</a></li><li id="menu-item-29989" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29989"><a href="/our-services/civil-works/infrastructure/">Infrastructure</a></li></ul></li><li id="menu-item-29993" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-29993"><a href="/portacabins-in-uae/">Portacabins</a><ul class="sub-menu"><li id="menu-item-30001" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-30001"><a href="/portacabins-in-uae/storage-containers/">Storage Containers</a></li><li id="menu-item-30000" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-30000"><a href="/portacabins-in-uae/security-cabins/">Security Cabins</a></li><li id="menu-item-29992" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29992"><a href="/portacabins-in-uae/prefabricated-cabins/">Prefabricated Cabins</a></li><li id="menu-item-29997" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29997"><a href="/portacabins-in-uae/office-cabins/">Office Cabins</a></li><li id="menu-item-29996" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29996"><a href="/portacabins-in-uae/multi-storey-cabins/">Multi Storey Cabins</a></li><li id="menu-item-29995" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29995"><a href="/portacabins-in-uae/modified-containers/">Modified Containers</a></li><li id="menu-item-29998" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29998"><a href="/portacabins-in-uae/portable-restrooms/">Portable restrooms</a></li><li id="menu-item-29994" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29994"><a href="/portacabins-in-uae/mobile-containers/">Mobile Containers</a></li><li id="menu-item-30003" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-30003"><a href="/portacabins-in-uae/labor-camps/">Labor Camps</a></li></ul></li></ul></li><li id="menu-item-31006" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-31006"><a href="/tents-rental-uae/">Tents Rental</a></li><li id="menu-item-30546" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-30546"><a href="/projects-clients/">Projects &amp; Clients</a></li><li id="menu-item-30771" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-30771"><a href="/contact-us/">Contact Us</a></li></ul></div></div></nav></nav></div><div id="page" class="hfeed site"><header data-elementor-type="header" class="elementor elementor-location-header" id="header_pop" style="position:fixed;top:0;left:0;right:0;z-index:99990;background:rgba(10,10,10,0.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(0,0,0,0.3);">
+<nav class="mahraj-navbar">
+  <a href="/" class="mahraj-logo"><img src="/wp-content/uploads/2025/10/LOGO-INDUSTRIES.png" alt="Mahraj Industries" style="height:42px;width:auto;" /></a>
+  <ul class="mahraj-nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/about/">About Us</a></li>
+    <li>
+      <a href="/our-services/">Products &amp; Services <span class="mahraj-arrow">&#9660;</span></a>
+      <div class="mahraj-dropdown">
+        <div class="mahraj-sub-parent">
+          <a href="/our-services/tents/" style="display:flex;justify-content:space-between;align-items:center;">Tents <span style="font-size:10px;">&#9654;</span></a>
+          <div class="mahraj-sub-dropdown">
+            <a href="/ramadan-tents/">Ramadan Tents</a>
+            <a href="/our-services/tents/marquee-tents/">Marquee Tents</a>
+            <a href="/our-services/tents/labour-tents/">Labour Tents</a>
+            <a href="/our-services/tents/medical-tents/">Medical Tents</a>
+            <a href="/our-services/tents/agricultural-tents/">Agricultural Tents</a>
+            <a href="/our-services/tents/arch-tents/">Arch Tents</a>
+            <a href="/our-services/tents/dome-tents/">Dome Tents</a>
+            <a href="/our-services/tents/double-decker-tents/">Double Decker Tents</a>
+            <a href="/our-services/tents/polygon-tents/">Polygon Tents</a>
+            <a href="/our-services/tents/warehouse-tents/">Warehouse Tents</a>
+            <a href="/our-services/tents/steel-tents/">Steel Tents</a>
+            <a href="/our-services/tents/storage-tents/">Storage Tents</a>
+            <a href="/our-services/tents/mess-hall-tents/">Mess Hall Tents</a>
+            <a href="/our-services/tents/aircraft-hangers/">Aircraft Hangers</a>
+            <a href="/our-services/tents/refugee-tents/">Refugee Tents</a>
+            <a href="/our-services/tents/rope-and-baitshar/">Rope and Baitshar</a>
+          </div>
+        </div>
+        <div class="mahraj-sub-parent">
+          <a href="/our-services/tensile-shades-and-car-parking/" style="display:flex;justify-content:space-between;align-items:center;">Tensile Shades &amp; Car Parking <span style="font-size:10px;">&#9654;</span></a>
+          <div class="mahraj-sub-dropdown">
+            <a href="/our-services/tensile-shades-and-car-parking/tensile-shade-structure/">Tensile Shade Structure</a>
+            <a href="/our-services/tensile-shades-and-car-parking/sail-type-shades/">Sail Type Shades</a>
+            <a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/">Car Parking Shades</a>
+            <a href="/our-services/tensile-shades-and-car-parking/swimming-pool-shades/">Swimming Pool Shades</a>
+            <a href="/our-services/tensile-shades-and-car-parking/canopies-umbrellas-and-awnings/">Canopies &amp; Awnings</a>
+          </div>
+        </div>
+        <div class="mahraj-sub-parent">
+          <a href="/our-services/metal-and-aluminium-structures/" style="display:flex;justify-content:space-between;align-items:center;">Metal &amp; Aluminium <span style="font-size:10px;">&#9654;</span></a>
+          <div class="mahraj-sub-dropdown">
+            <a href="/our-services/metal-and-aluminium-structures/partitions/">Partitions</a>
+            <a href="/our-services/metal-and-aluminium-structures/fencing/">Fencing</a>
+            <a href="/our-services/metal-and-aluminium-structures/platforms-mezzanine-floors/">Platforms &amp; Mezzanine</a>
+            <a href="/our-services/metal-and-aluminium-structures/stair-case/">Stair Case</a>
+            <a href="/our-services/metal-and-aluminium-structures/handrails/">Handrails</a>
+            <a href="/our-services/metal-and-aluminium-structures/steel-sign-boards/">Steel Sign Boards</a>
+            <a href="/our-services/metal-and-aluminium-structures/flagpoles/">Flagpoles</a>
+            <a href="/our-services/metal-and-aluminium-structures/bollards/">Bollards</a>
+            <a href="/our-services/metal-and-aluminium-structures/steel-structure-works/">Steel Structure Works</a>
+            <a href="/our-services/metal-and-aluminium-structures/aluminum-works/">Aluminum Works</a>
+            <a href="/our-services/metal-and-aluminium-structures/gates-doors-windows-balcony/">Gates/Doors/Windows</a>
+          </div>
+        </div>
+        <div class="mahraj-sub-parent">
+          <a href="/our-services/civil-works/" style="display:flex;justify-content:space-between;align-items:center;">Civil Works <span style="font-size:10px;">&#9654;</span></a>
+          <div class="mahraj-sub-dropdown">
+            <a href="/our-services/civil-works/landscaping/">Landscaping</a>
+            <a href="/our-services/civil-works/roads/">Roads</a>
+            <a href="/our-services/civil-works/infrastructure/">Infrastructure</a>
+          </div>
+        </div>
+        <div class="mahraj-sub-parent">
+          <a href="/portacabins-in-uae/" style="display:flex;justify-content:space-between;align-items:center;">Portacabins <span style="font-size:10px;">&#9654;</span></a>
+          <div class="mahraj-sub-dropdown">
+            <a href="/portacabins-in-uae/storage-containers/">Storage Containers</a>
+            <a href="/portacabins-in-uae/security-cabins/">Security Cabins</a>
+            <a href="/portacabins-in-uae/prefabricated-cabins/">Prefabricated Cabins</a>
+            <a href="/portacabins-in-uae/office-cabins/">Office Cabins</a>
+            <a href="/portacabins-in-uae/multi-storey-cabins/">Multi Storey Cabins</a>
+            <a href="/portacabins-in-uae/modified-containers/">Modified Containers</a>
+            <a href="/portacabins-in-uae/portable-restrooms/">Portable Restrooms</a>
+            <a href="/portacabins-in-uae/mobile-containers/">Mobile Containers</a>
+            <a href="/portacabins-in-uae/labor-camps/">Labor Camps</a>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a href="/tents-rental-uae/">Tents Rental</a></li>
+    <li><a href="/projects-clients/">Projects &amp; Clients</a></li>
+    <li><a href="/contact-us/" class="mahraj-cta-btn">Contact Us</a></li>
+  </ul>
+  <button class="mahraj-hamburger" onclick="toggleMahrajMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+</header>
+
+<!-- Mobile Sidebar -->
+<div class="mahraj-mobile-overlay" id="mahrajOverlay" onclick="toggleMahrajMenu()"></div>
+<div class="mahraj-mobile-sidebar" id="mahrajSidebar">
+  <div class="mahraj-mobile-header">
+    <a href="/"><img src="/wp-content/uploads/2025/10/LOGO-INDUSTRIES.png" alt="Mahraj Industries" /></a>
+    <button class="mahraj-mobile-close" onclick="toggleMahrajMenu()">&times;</button>
+  </div>
+  <div class="mahraj-mobile-nav">
+    <a href="/" class="mahraj-m-item">Home</a>
+    <a href="/about/" class="mahraj-m-item">About Us</a>
+    <div>
+      <div style="display:flex;align-items:center;">
+        <a href="/our-services/" class="mahraj-m-item" style="flex:1;">Products &amp; Services</a>
+        <button class="mahraj-m-toggle" onclick="toggleMahrajSub(this)" style="margin-right:15px;">&#9660;</button>
+      </div>
+      <div class="mahraj-m-sub">
+        <div>
+          <div style="display:flex;align-items:center;">
+            <a href="/our-services/tents/" class="mahraj-m-item" style="flex:1;padding-left:35px;font-size:14px;">Tents</a>
+            <button class="mahraj-m-toggle" onclick="toggleMahrajSub(this)" style="margin-right:15px;">&#9660;</button>
+          </div>
+          <div class="mahraj-m-sub">
+            <a href="/ramadan-tents/">Ramadan Tents</a>
+            <a href="/our-services/tents/marquee-tents/">Marquee Tents</a>
+            <a href="/our-services/tents/labour-tents/">Labour Tents</a>
+            <a href="/our-services/tents/medical-tents/">Medical Tents</a>
+            <a href="/our-services/tents/agricultural-tents/">Agricultural Tents</a>
+            <a href="/our-services/tents/arch-tents/">Arch Tents</a>
+            <a href="/our-services/tents/dome-tents/">Dome Tents</a>
+            <a href="/our-services/tents/double-decker-tents/">Double Decker Tents</a>
+            <a href="/our-services/tents/polygon-tents/">Polygon Tents</a>
+            <a href="/our-services/tents/warehouse-tents/">Warehouse Tents</a>
+            <a href="/our-services/tents/steel-tents/">Steel Tents</a>
+            <a href="/our-services/tents/storage-tents/">Storage Tents</a>
+            <a href="/our-services/tents/mess-hall-tents/">Mess Hall Tents</a>
+            <a href="/our-services/tents/aircraft-hangers/">Aircraft Hangers</a>
+            <a href="/our-services/tents/refugee-tents/">Refugee Tents</a>
+            <a href="/our-services/tents/rope-and-baitshar/">Rope and Baitshar</a>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;">
+            <a href="/our-services/tensile-shades-and-car-parking/" class="mahraj-m-item" style="flex:1;padding-left:35px;font-size:14px;">Tensile &amp; Car Parking</a>
+            <button class="mahraj-m-toggle" onclick="toggleMahrajSub(this)" style="margin-right:15px;">&#9660;</button>
+          </div>
+          <div class="mahraj-m-sub">
+            <a href="/our-services/tensile-shades-and-car-parking/tensile-shade-structure/">Tensile Shade Structure</a>
+            <a href="/our-services/tensile-shades-and-car-parking/sail-type-shades/">Sail Type Shades</a>
+            <a href="/our-services/tensile-shades-and-car-parking/car-parking-shades/">Car Parking Shades</a>
+            <a href="/our-services/tensile-shades-and-car-parking/swimming-pool-shades/">Swimming Pool Shades</a>
+            <a href="/our-services/tensile-shades-and-car-parking/canopies-umbrellas-and-awnings/">Canopies &amp; Awnings</a>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;">
+            <a href="/our-services/metal-and-aluminium-structures/" class="mahraj-m-item" style="flex:1;padding-left:35px;font-size:14px;">Metal &amp; Aluminium</a>
+            <button class="mahraj-m-toggle" onclick="toggleMahrajSub(this)" style="margin-right:15px;">&#9660;</button>
+          </div>
+          <div class="mahraj-m-sub">
+            <a href="/our-services/metal-and-aluminium-structures/partitions/">Partitions</a>
+            <a href="/our-services/metal-and-aluminium-structures/fencing/">Fencing</a>
+            <a href="/our-services/metal-and-aluminium-structures/platforms-mezzanine-floors/">Platforms &amp; Mezzanine</a>
+            <a href="/our-services/metal-and-aluminium-structures/stair-case/">Stair Case</a>
+            <a href="/our-services/metal-and-aluminium-structures/handrails/">Handrails</a>
+            <a href="/our-services/metal-and-aluminium-structures/steel-sign-boards/">Steel Sign Boards</a>
+            <a href="/our-services/metal-and-aluminium-structures/flagpoles/">Flagpoles</a>
+            <a href="/our-services/metal-and-aluminium-structures/bollards/">Bollards</a>
+            <a href="/our-services/metal-and-aluminium-structures/steel-structure-works/">Steel Structure Works</a>
+            <a href="/our-services/metal-and-aluminium-structures/aluminum-works/">Aluminum Works</a>
+            <a href="/our-services/metal-and-aluminium-structures/gates-doors-windows-balcony/">Gates/Doors/Windows</a>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;">
+            <a href="/our-services/civil-works/" class="mahraj-m-item" style="flex:1;padding-left:35px;font-size:14px;">Civil Works</a>
+            <button class="mahraj-m-toggle" onclick="toggleMahrajSub(this)" style="margin-right:15px;">&#9660;</button>
+          </div>
+          <div class="mahraj-m-sub">
+            <a href="/our-services/civil-works/landscaping/">Landscaping</a>
+            <a href="/our-services/civil-works/roads/">Roads</a>
+            <a href="/our-services/civil-works/infrastructure/">Infrastructure</a>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;">
+            <a href="/portacabins-in-uae/" class="mahraj-m-item" style="flex:1;padding-left:35px;font-size:14px;">Portacabins</a>
+            <button class="mahraj-m-toggle" onclick="toggleMahrajSub(this)" style="margin-right:15px;">&#9660;</button>
+          </div>
+          <div class="mahraj-m-sub">
+            <a href="/portacabins-in-uae/storage-containers/">Storage Containers</a>
+            <a href="/portacabins-in-uae/security-cabins/">Security Cabins</a>
+            <a href="/portacabins-in-uae/prefabricated-cabins/">Prefabricated Cabins</a>
+            <a href="/portacabins-in-uae/office-cabins/">Office Cabins</a>
+            <a href="/portacabins-in-uae/multi-storey-cabins/">Multi Storey Cabins</a>
+            <a href="/portacabins-in-uae/modified-containers/">Modified Containers</a>
+            <a href="/portacabins-in-uae/portable-restrooms/">Portable Restrooms</a>
+            <a href="/portacabins-in-uae/mobile-containers/">Mobile Containers</a>
+            <a href="/portacabins-in-uae/labor-camps/">Labor Camps</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a href="/tents-rental-uae/" class="mahraj-m-item">Tents Rental</a>
+    <a href="/projects-clients/" class="mahraj-m-item">Projects &amp; Clients</a>
+    <a href="/contact-us/" class="mahraj-m-item" style="color:#e63946;">Contact Us</a>
+  </div>
+  <div class="mahraj-mobile-contact">
+    <a href="tel:+971545424920"><svg width="16" height="16" fill="#e63946" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> +971 54 542 4920</a>
+    <a href="mailto:sales@mahrajindustries.com"><svg width="16" height="16" fill="#e63946" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> sales@mahrajindustries.com</a>
+    <a href="/wp-content/uploads/2025/10/Mahraj-Industries_llc.pdf" target="_blank" class="mahraj-m-cta">Download Brochure</a>
+  </div>
+</div>
+<script>
+function toggleMahrajMenu(){
+  document.getElementById('mahrajSidebar').classList.toggle('active');
+  document.getElementById('mahrajOverlay').classList.toggle('active');
+  document.querySelector('.mahraj-hamburger').classList.toggle('active');
+  document.body.style.overflow=document.getElementById('mahrajSidebar').classList.contains('active')?'hidden':'';
+}
+function toggleMahrajSub(btn){
+  btn.classList.toggle('open');
+  var sub=btn.closest('div').querySelector(':scope > .mahraj-m-sub') || btn.parentElement.nextElementSibling;
+  if(sub && sub.classList.contains('mahraj-m-sub')){sub.classList.toggle('open');}
+}
+</script><div class='header-breadcamb-fixer'></div>	<!DOCTYPE html><html lang="en-US" prefix="og: https://ogp.me/ns#"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" /></head><body class="wp-singular page-template page-template-elementor_header_footer page page-id-29868 page-parent page-child parent-pageid-26 wp-custom-logo wp-theme-industrie theme-industrie woocommerce-no-js ehf-footer ehf-template-industrie ehf-stylesheet-industrie elementor-default elementor-template-full-width elementor-kit-29474 elementor-page elementor-page-29868"><header data-elementor-type="header" data-elementor-id="31296" class="elementor elementor-31296 elementor-location-header" data-elementor-post-type="elementor_library"><div class="default no-position show_shadow rs-sticky-default elementor-element elementor-element-2720eacf e-con-full e-flex e-con e-parent" data-id="2720eacf" data-element_type="container" data-e-type="container" id="header_pop" data-settings="{&quot;sticky&quot;:&quot;top&quot;,&quot;background_background&quot;:&quot;classic&quot;,&quot;sticky_on&quot;:[&quot;desktop&quot;,&quot;laptop&quot;,&quot;tablet&quot;,&quot;mobile&quot;],&quot;sticky_offset&quot;:0,&quot;sticky_effects_offset&quot;:0,&quot;sticky_anchor_link_offset&quot;:0}"><div class="default no-position show_shadow rs-sticky-default elementor-element elementor-element-73097c61 e-flex e-con-boxed e-con e-child" data-id="73097c61" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}"><div class="e-con-inner"><div class="default no-position show_shadow rs-sticky-default elementor-element elementor-element-745b446e elementor-hidden-mobile e-con-full e-flex e-con e-child" data-id="745b446e" data-element_type="container" data-e-type="container"><div class="elementor-element elementor-element-5337eac0 elementor-icon-list--layout-inline elementor-mobile-align-center elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="5337eac0" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default"><div class="elementor-widget-container"><ul class="elementor-icon-list-items elementor-inline-items"><li class="elementor-icon-list-item elementor-inline-item">
 <a href=""><span class="elementor-icon-list-icon">
 <svg aria-hidden="true" class="e-font-icon-svg e-fas-phone" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M493.4 24.6l-104-24c-11.3-2.6-22.9 3.3-27.5 13.9l-48 112c-4.2 9.8-1.4 21.3 6.9 28l60.6 49.6c-36 76.7-98.9 140.5-177.2 177.2l-49.6-60.6c-6.8-8.3-18.2-11.1-28-6.9l-112 48C3.9 366.5-2 378.1.6 389.4l24 104C27.1 504.2 36.7 512 48 512c256.1 0 464-207.5 464-464 0-11.2-7.7-20.9-18.6-23.4z"></path></svg>						</span>
 <span class="elementor-icon-list-text">+971 54 542 4920</span>
@@ -83,37 +510,89 @@ Infrastructure                        </a></h3></div><div class="numbering ">
 <a href="/our-services/civil-works/infrastructure/"  class="btn-area">
 <span class="btn-text">Know More</span>
 <span class="btn-icon">                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="10" viewBox="0 0 12 10" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 5C0 4.60551 0.319797 4.28571 0.714286 4.28571L8.98985 4.28571L5.92349 1.21936C5.64455 0.940417 5.64455 0.488155 5.92349 0.209209C6.20244 -0.0697365 6.6547 -0.0697365 6.93365 0.209209L11.2194 4.49492C11.4983 4.77387 11.4983 5.22613 11.2194 5.50508L6.93365 9.79079C6.6547 10.0697 6.20244 10.0697 5.92349 9.79079C5.64455 9.51184 5.64455 9.05958 5.92349 8.78064L8.98985 5.71429L0.714286 5.71429C0.319797 5.71429 0 5.39449 0 5Z" fill="#616161"></path></svg>                                                </span>
-</a></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div><footer itemtype="https://schema.org/WPFooter" itemscope="itemscope" id="colophon" role="contentinfo"><div class='footer-width-fixer'><div data-elementor-type="wp-post" data-elementor-id="29458" class="elementor elementor-29458" data-elementor-post-type="elementor-rshf"><div class="default no-position show_shadow rs-sticky-default elementor-element elementor-element-a895fb3 e-con-full e-flex e-con e-parent" data-id="a895fb3" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}"><div class="default no-position show_shadow rs-sticky-default elementor-element elementor-element-99aeea7 e-flex e-con-boxed e-con e-child" data-id="99aeea7" data-element_type="container" data-e-type="container"><div class="e-con-inner"><div class="elementor-element elementor-element-1dd88e1 elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id="1dd88e1" data-element_type="widget" data-e-type="widget" data-widget_type="divider.default"><div class="elementor-widget-container"><div class="elementor-divider">
-<span class="elementor-divider-separator">
-</span></div></div></div><div class="default no-position show_shadow rs-sticky-default elementor-element elementor-element-4d00466 e-flex e-con-boxed e-con e-child" data-id="4d00466" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}"><div class="e-con-inner"><div class="default no-position show_shadow rs-sticky-default elementor-element elementor-element-5b97131 e-con-full e-flex e-con e-child" data-id="5b97131" data-element_type="container" data-e-type="container"><div class="elementor-element elementor-element-34123d6 elementor-widget elementor-widget-image" data-id="34123d6" data-element_type="widget" data-e-type="widget" data-widget_type="image.default"><div class="elementor-widget-container">
-<img data-lazyloaded="1" src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs=" width="480" height="90" data-src="/wp-content/uploads/2024/01/SFV.png" class="attachment-large size-large wp-image-29496" alt="" data-srcset="/wp-content/uploads/2024/01/SFV.png 480w, /wp-content/uploads/2024/01/SFV-300x56.png 300w" data-sizes="(max-width: 480px) 100vw, 480px" /><noscript><img width="480" height="90" src="/wp-content/uploads/2024/01/SFV.png" class="attachment-large size-large wp-image-29496" alt="" srcset="/wp-content/uploads/2024/01/SFV.png 480w, /wp-content/uploads/2024/01/SFV-300x56.png 300w" sizes="(max-width: 480px) 100vw, 480px" /></noscript></div></div><div class="elementor-element elementor-element-67d6d6d elementor-widget elementor-widget-text-editor" data-id="67d6d6d" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default"><div class="elementor-widget-container"><p><strong>Mahraj Industries</strong> is a UAE-based tents manufacturer, tents supplier, and tents fabricator providing tensile shades, modular cabins, metal works, and civil projects. We deliver quality, reliability, and performance in every structure we build.</p></div></div></div><div class="default no-position show_shadow rs-sticky-default elementor-element elementor-element-9112c16 e-con-full e-flex e-con e-child" data-id="9112c16" data-element_type="container" data-e-type="container"><div class="elementor-element elementor-element-119f052 elementor-widget elementor-widget-heading" data-id="119f052" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default"><div class="elementor-widget-container"><h3 class="elementor-heading-title elementor-size-default">Services</h3></div></div><div class="elementor-element elementor-element-41fe41a elementor-mobile-align-start elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="41fe41a" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default"><div class="elementor-widget-container"><ul class="elementor-icon-list-items"><li class="elementor-icon-list-item">
-<a href="/our-services/tensile-shades-and-car-parking/tensile-shade-structure/"><span class="elementor-icon-list-text">Tents shade Structures</span>
-</a></li><li class="elementor-icon-list-item">
-<a href="/our-services/tensile-shades-and-car-parking/"><span class="elementor-icon-list-text"> Tensile &amp; Car Parking Shades</span>
-</a></li><li class="elementor-icon-list-item">
-<a href="/our-services/metal-and-aluminium-structures/"><span class="elementor-icon-list-text">Metal &amp; Aluminium Fabrication</span>
-</a></li><li class="elementor-icon-list-item">
-<a href="/our-services/civil-works/"><span class="elementor-icon-list-text">Civil &amp; Infrastructure Works</span>
-</a></li><li class="elementor-icon-list-item">
-<a href="/our-services/prefabricated-modular-structures/prefabricated-cabins/"><span class="elementor-icon-list-text">Prefabricated Modular Units</span>
-</a></li><li class="elementor-icon-list-item">
-<a href="/ramadan-tents"><span class="elementor-icon-list-text">Ramadan Tents</span>
-</a></li><li class="elementor-icon-list-item">
-<a href="/tents-rental-uae"><span class="elementor-icon-list-text">Tents Rental</span>
-</a></li></ul></div></div></div><div class="default no-position show_shadow rs-sticky-default elementor-element elementor-element-d3fe0d9 e-con-full e-flex e-con e-child" data-id="d3fe0d9" data-element_type="container" data-e-type="container"><div class="elementor-element elementor-element-276608c elementor-widget elementor-widget-heading" data-id="276608c" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default"><div class="elementor-widget-container"><h3 class="elementor-heading-title elementor-size-default">Contact</h3></div></div><div class="elementor-element elementor-element-448ecb6 elementor-align-start elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="448ecb6" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default"><div class="elementor-widget-container"><ul class="elementor-icon-list-items"><li class="elementor-icon-list-item">
-<a href="tel:%20+971%2054%20542%204920"><span class="elementor-icon-list-text">+971 54 542 4920</span>
-</a></li><li class="elementor-icon-list-item">
-<a href="tel:%20+971%2052%20219%202226"><span class="elementor-icon-list-text">+971 52 219 2226</span>
-</a></li><li class="elementor-icon-list-item">
-<a href="/cdn-cgi/l/email-protection#0a796b666f794a676b62786b6063646e7f797e78636f7924696567"><span class="elementor-icon-list-text"><span class="__cf_email__" data-cfemail="cdbeaca1a8be8da0aca5bfaca7a4a3a9b8beb9bfa4a8bee3aea2a0">[email&#160;protected]</span></span>
-</a></li><li class="elementor-icon-list-item">
-<a href="/cdn-cgi/l/email-protection#0e7d6f626b7d4e636f667c6f6467606a7b7d7a7c676b7d206d6163"><span class="elementor-icon-list-text">2208 B2B Office Tower - Marasi Drive Street - Business Bay - Dubai</span>
-</a></li></ul></div></div></div></div></div></div></div><div class="default no-position show_shadow rs-sticky-default elementor-element elementor-element-bcbf439 e-con-full e-flex e-con e-child" data-id="bcbf439" data-element_type="container" data-e-type="container"><div class="elementor-element elementor-element-e3c68b3 elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id="e3c68b3" data-element_type="widget" data-e-type="widget" data-widget_type="divider.default"><div class="elementor-widget-container"><div class="elementor-divider">
-<span class="elementor-divider-separator">
-</span></div></div></div><div class="elementor-element elementor-element-d3e07ea elementor-widget elementor-widget-copyright" data-id="d3e07ea" data-element_type="widget" data-e-type="widget" data-settings="{&quot;align&quot;:&quot;center&quot;}" data-widget_type="copyright.default"><div class="elementor-widget-container"><div class="hfe-copyright-wrapper normal">
-<a href="https://mahrajindustries.com">
-<span><span>© <span id="current-year">2025</span> mahrajindustries.</span></span>
-</a></div></div></div></div></div></div></div></footer><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></div><div id="scrollUp">
+</a></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div><footer id="colophon" role="contentinfo" style="margin:0;padding:0;">
+<div style="background:#0a0a0a;color:#ccc;font-family:'Inter','Segoe UI',sans-serif;">
+  <!-- Main Footer -->
+  <div style="max-width:1200px;margin:0 auto;padding:50px 20px 30px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;">
+      <!-- Col 1: About -->
+      <div>
+        <img src="/wp-content/uploads/2025/10/LOGO-INDUSTRIES.png" alt="Mahraj Industries" style="max-width:220px;margin-bottom:18px;" />
+        <p style="font-size:14px;line-height:1.7;color:#999;margin:0 0 20px;">Mahraj Industries is a UAE-based tents manufacturer, tents supplier, and tents fabricator providing tensile shades, modular cabins, metal works, and civil projects. Quality, reliability, and performance in every structure.</p>
+        <div style="display:flex;gap:12px;margin-top:15px;">
+          <a href="https://www.facebook.com/profile.php?id=61578032726877" target="_blank" rel="noopener" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;transition:all 0.3s;text-decoration:none;" onmouseover="this.style.background='#e63946'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">
+            <svg width="16" height="16" fill="#fff" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.378 14.192 5 15.115 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z"/></svg>
+          </a>
+          <a href="https://wa.me/971545424920" target="_blank" rel="noopener" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;transition:all 0.3s;text-decoration:none;" onmouseover="this.style.background='#25D366'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">
+            <svg width="16" height="16" fill="#fff" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+          <a href="mailto:sales@mahrajindustries.com" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;transition:all 0.3s;text-decoration:none;" onmouseover="this.style.background='#e63946'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">
+            <svg width="16" height="16" fill="#fff" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <!-- Col 2: Quick Links -->
+      <div>
+        <h4 style="color:#fff;font-size:17px;font-weight:700;margin:0 0 20px;padding-bottom:10px;border-bottom:2px solid #e63946;display:inline-block;">Quick Links</h4>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li style="margin-bottom:10px;"><a href="/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Home</a></li>
+          <li style="margin-bottom:10px;"><a href="/about/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> About Us</a></li>
+          <li style="margin-bottom:10px;"><a href="/our-services/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Products &amp; Services</a></li>
+          <li style="margin-bottom:10px;"><a href="/tents-rental-uae/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Tents Rental</a></li>
+          <li style="margin-bottom:10px;"><a href="/projects-clients/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Projects &amp; Clients</a></li>
+          <li style="margin-bottom:10px;"><a href="/contact-us/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Contact Us</a></li>
+        </ul>
+      </div>
+      <!-- Col 3: Our Services -->
+      <div>
+        <h4 style="color:#fff;font-size:17px;font-weight:700;margin:0 0 20px;padding-bottom:10px;border-bottom:2px solid #e63946;display:inline-block;">Our Services</h4>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li style="margin-bottom:10px;"><a href="/our-services/tents/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Tents</a></li>
+          <li style="margin-bottom:10px;"><a href="/our-services/tensile-shades-and-car-parking/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Tensile &amp; Car Parking Shades</a></li>
+          <li style="margin-bottom:10px;"><a href="/our-services/metal-and-aluminium-structures/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Metal &amp; Aluminium Fabrication</a></li>
+          <li style="margin-bottom:10px;"><a href="/our-services/civil-works/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Civil &amp; Infrastructure Works</a></li>
+          <li style="margin-bottom:10px;"><a href="/ramadan-tents/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Ramadan Tents</a></li>
+          <li style="margin-bottom:10px;"><a href="/portacabins-in-uae/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Portacabins</a></li>
+        </ul>
+      </div>
+      <!-- Col 4: Contact Info -->
+      <div>
+        <h4 style="color:#fff;font-size:17px;font-weight:700;margin:0 0 20px;padding-bottom:10px;border-bottom:2px solid #e63946;display:inline-block;">Contact Us</h4>
+        <div style="margin-bottom:16px;display:flex;align-items:flex-start;gap:12px;">
+          <div style="min-width:32px;height:32px;border-radius:50%;background:rgba(230,57,70,0.15);display:flex;align-items:center;justify-content:center;margin-top:2px;">
+            <svg width="14" height="14" fill="#e63946" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          </div>
+          <div>
+            <a href="tel:+971545424920" style="color:#ccc;text-decoration:none;font-size:14px;display:block;margin-bottom:4px;">+971 54 542 4920</a>
+            <a href="tel:+971522192226" style="color:#ccc;text-decoration:none;font-size:14px;display:block;">+971 52 219 2226</a>
+          </div>
+        </div>
+        <div style="margin-bottom:16px;display:flex;align-items:flex-start;gap:12px;">
+          <div style="min-width:32px;height:32px;border-radius:50%;background:rgba(230,57,70,0.15);display:flex;align-items:center;justify-content:center;margin-top:2px;">
+            <svg width="14" height="14" fill="#e63946" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <a href="mailto:sales@mahrajindustries.com" style="color:#ccc;text-decoration:none;font-size:14px;">sales@mahrajindustries.com</a>
+        </div>
+        <div style="margin-bottom:16px;display:flex;align-items:flex-start;gap:12px;">
+          <div style="min-width:32px;height:32px;border-radius:50%;background:rgba(230,57,70,0.15);display:flex;align-items:center;justify-content:center;margin-top:2px;">
+            <svg width="14" height="14" fill="#e63946" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <a href="https://maps.app.goo.gl/HeCajvU1JCDNoNNH9" target="_blank" rel="noopener" style="color:#ccc;text-decoration:none;font-size:14px;line-height:1.5;">2208 B2B Office Tower, Marasi Drive, Business Bay, Dubai</a>
+        </div>
+        <a href="/wp-content/uploads/2025/10/Mahraj-Industries_llc.pdf" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#e63946,#c62828);color:#fff;padding:10px 22px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;margin-top:8px;transition:all 0.3s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(230,57,70,0.4)'" onmouseout="this.style.transform='none';this.style.boxShadow='none'">
+          <svg width="14" height="14" fill="#fff" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Download Brochure
+        </a>
+      </div>
+    </div>
+  </div>
+  <!-- Bottom Bar -->
+  <div style="border-top:1px solid rgba(255,255,255,0.08);padding:18px 20px;text-align:center;">
+    <p style="margin:0;font-size:13px;color:#666;">&copy; <span id="mahraj-footer-year">2025</span> <a href="/" style="color:#e63946;text-decoration:none;">Mahraj Industries</a> - Mahraj Tents and Metal Works Industries LLC. All Rights Reserved.</p>
+  </div>
+</div>
+<script>try{document.getElementById('mahraj-footer-year').textContent=new Date().getFullYear();}catch(e){}</script>
+</footer><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></div><div id="scrollUp">
 <i class="ri-arrow-up-s-line"></i></div><div id="rs-mouse"><div id="cursor-ball"></div></div>
  <script type="speculationrules">{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/industrie/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}</script>  <script>gtag('event', 'conversion', {
   'send_to': 'AW-17912328083/p3bFCOiivfEbEJPfod1C'
