@@ -8,6 +8,22 @@ app.use('/api/*', cors())
 app.use('/wp-json/*', cors())
 
 // =========================================================
+// Performance: Security Headers for API responses
+// =========================================================
+app.use('/api/*', async (c, next) => {
+  await next()
+  c.header('X-Content-Type-Options', 'nosniff')
+  c.header('X-Frame-Options', 'SAMEORIGIN')
+  c.header('Cache-Control', 'no-store')
+})
+
+app.use('/wp-json/*', async (c, next) => {
+  await next()
+  c.header('X-Content-Type-Options', 'nosniff')
+  c.header('Cache-Control', 'no-store')
+})
+
+// =========================================================
 // Contact Form Handler (CF7 Compatible)
 // =========================================================
 app.post('/wp-json/contact-form-7/v1/contact-forms/:id/feedback', async (c) => {

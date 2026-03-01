@@ -1,0 +1,97 @@
+# Cloudflare Pages Custom Headers
+# Performance & Security headers for all static assets
+
+# Global security headers
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# HTML pages - short cache with revalidation
+/*.html
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/about/
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/our-services/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/contact-us/
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/blogs/
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/projects-clients/
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/our-team/
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/media/
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/news-events/
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/tents-rental-uae/
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/ramadan-tents/
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/events-managment/
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+# CSS files - long immutable cache
+/wp-content/litespeed/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/static/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+# JS files - long immutable cache
+/wp-content/litespeed/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/wp-includes/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/cdn-cgi/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Images - long cache
+/wp-content/uploads/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/wp-content/plugins/*/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fonts - long immutable cache
+/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/wp-content/plugins/woocommerce/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# SEO files - daily refresh
+/robots.txt
+  Cache-Control: public, max-age=86400
+  Content-Type: text/plain; charset=utf-8
+
+/sitemap_index.xml
+  Cache-Control: public, max-age=86400
+  Content-Type: application/xml; charset=utf-8
+
+/page-sitemap.xml
+  Cache-Control: public, max-age=86400
+  Content-Type: application/xml; charset=utf-8
+
+/main-sitemap.xsl
+  Cache-Control: public, max-age=86400
+  Content-Type: application/xslt+xml; charset=utf-8
