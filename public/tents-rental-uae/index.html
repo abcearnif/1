@@ -618,126 +618,185 @@ const a=JSON.parse(document.getElementById("wp-emoji-settings").textContent),o=(
 <!-- MAHRAJ TENTS RENTAL PAGE STYLING UPGRADE START -->
 <style id="mahraj-tents-rental-upgrade">
 /* ===================================================
-   1. PROFESSIONAL SLIDER STYLING
+   1. SLIDER FIX - Pure CSS animated slider (no Swiper JS needed)
    =================================================== */
 .elementor-widget-slides {
   position: relative !important;
   overflow: hidden !important;
-  border-radius: 12px !important;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.18) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.18) !important;
   margin: 20px auto 35px !important;
   max-width: 1000px !important;
 }
 .elementor-widget-slides .swiper-wrapper {
-  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  display: flex !important;
+  width: 100% !important;
+  position: relative !important;
 }
 .elementor-widget-slides .swiper-slide {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
   opacity: 0 !important;
-  transition: opacity 0.6s ease !important;
+  transition: opacity 1s ease-in-out !important;
+  z-index: 1 !important;
 }
-.elementor-widget-slides .swiper-slide-active {
+.elementor-widget-slides .swiper-slide.mahraj-active-slide {
   opacity: 1 !important;
+  z-index: 2 !important;
 }
-.elementor-widget-slides .elementor-swiper-button {
-  background: rgba(230,57,70,0.85) !important;
-  width: 40px !important;
-  height: 40px !important;
-  border-radius: 50% !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  transition: all 0.3s ease !important;
-  opacity: 0 !important;
-  backdrop-filter: blur(4px) !important;
+.elementor-widget-slides .swiper-slide .swiper-slide-bg {
+  width: 100% !important;
+  height: 100% !important;
+  background-size: cover !important;
+  background-position: center !important;
+  transition: transform 6s ease-out !important;
 }
-.elementor-widget-slides:hover .elementor-swiper-button {
-  opacity: 1 !important;
+.elementor-widget-slides .swiper-slide.mahraj-active-slide .swiper-slide-bg {
+  animation: mahrajKenBurns 6s ease-out forwards !important;
 }
-.elementor-widget-slides .elementor-swiper-button:hover {
-  background: rgba(230,57,70,1) !important;
-  transform: scale(1.1) !important;
-}
-.elementor-widget-slides .elementor-swiper-button svg {
-  width: 18px !important;
-  height: 18px !important;
-  fill: #fff !important;
-}
-.elementor-widget-slides .swiper-pagination {
-  bottom: 12px !important;
-}
-.elementor-widget-slides .swiper-pagination-bullet {
-  width: 10px !important;
-  height: 10px !important;
-  background: rgba(255,255,255,0.5) !important;
-  opacity: 1 !important;
-  transition: all 0.3s ease !important;
-  border-radius: 10px !important;
-}
-.elementor-widget-slides .swiper-pagination-bullet-active {
-  background: #e63946 !important;
-  width: 28px !important;
-  border-radius: 10px !important;
+@keyframes mahrajKenBurns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
 }
 /* Slider progress bar */
-.mahraj-slider-progress {
+.mahraj-slider-progress-bar {
   position: absolute;
   bottom: 0;
   left: 0;
-  height: 3px;
+  height: 4px;
   background: linear-gradient(90deg, #e63946, #ff6b35);
   z-index: 10;
+  border-radius: 0 4px 4px 0;
   transition: width linear;
-  border-radius: 0 3px 3px 0;
 }
+/* Slider dot indicators */
+.mahraj-slider-dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+.mahraj-slider-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.45);
+  border: 2px solid rgba(255,255,255,0.7);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.mahraj-slider-dot.active {
+  background: #e63946;
+  border-color: #fff;
+  transform: scale(1.2);
+  box-shadow: 0 0 8px rgba(230,57,70,0.5);
+}
+/* Slider navigation arrows */
+.mahraj-slider-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(230,57,70,0.8);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 10;
+  border: none;
+  transition: all 0.3s ease;
+  opacity: 0;
+  backdrop-filter: blur(4px);
+}
+.elementor-widget-slides:hover .mahraj-slider-nav {
+  opacity: 1;
+}
+.mahraj-slider-nav:hover {
+  background: rgba(230,57,70,1);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 4px 15px rgba(230,57,70,0.4);
+}
+.mahraj-slider-prev { left: 14px; }
+.mahraj-slider-next { right: 14px; }
 
 /* ===================================================
-   2. PROFESSIONAL IMAGE STYLING
+   2. BOOTSTRAP-STYLE CARD DESIGN FOR SECTIONS
    =================================================== */
-.elementor-widget-image .elementor-widget-container {
+.mahraj-section-card {
+  background: #fff !important;
+  border: 1px solid rgba(0,0,0,0.1) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06) !important;
+  padding: 28px 24px 24px !important;
+  margin: 18px 0 !important;
+  transition: all 0.35s cubic-bezier(0.25,0.46,0.45,0.94) !important;
   overflow: hidden !important;
-  border-radius: 12px !important;
-  box-shadow: 0 6px 24px rgba(0,0,0,0.12) !important;
-  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
-  position: relative !important;
-  max-width: 900px !important;
-  margin: 20px auto !important;
+  text-align: center !important;
 }
-.elementor-widget-image .elementor-widget-container::after {
-  content: '' !important;
-  position: absolute !important;
-  inset: 0 !important;
-  border-radius: 12px !important;
-  border: 1px solid rgba(230,57,70,0.08) !important;
-  pointer-events: none !important;
-  transition: border-color 0.4s ease !important;
+.mahraj-section-card:hover {
+  box-shadow: 0 8px 32px rgba(230,57,70,0.1) !important;
+  border-color: rgba(230,57,70,0.2) !important;
+  transform: translateY(-3px) !important;
 }
-.elementor-widget-image .elementor-widget-container:hover {
-  box-shadow: 0 12px 40px rgba(230,57,70,0.15) !important;
-  transform: translateY(-4px) !important;
+/* Card heading: centered at top */
+.mahraj-section-card .elementor-widget-heading {
+  margin-bottom: 6px !important;
 }
-.elementor-widget-image .elementor-widget-container:hover::after {
-  border-color: rgba(230,57,70,0.25) !important;
+.mahraj-section-card .elementor-widget-heading .elementor-heading-title {
+  text-align: center !important;
 }
-.elementor-widget-image img {
+/* Card text: left-to-right but container centered */
+.mahraj-section-card .elementor-widget-text-editor .elementor-widget-container {
+  text-align: left !important;
+  max-width: 100% !important;
+  margin: 0 auto 12px !important;
+  padding: 0 10px !important;
+}
+/* Card Read More button: centered */
+.mahraj-section-card .mahraj-read-more-btn {
+  display: flex !important;
+  justify-content: center !important;
+  margin: 6px auto 0 !important;
+  text-align: center !important;
+}
+/* Card with image: image between title and text */
+.mahraj-section-card .elementor-widget-image .elementor-widget-container {
+  margin: 12px auto 18px !important;
+  max-width: 100% !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1) !important;
+}
+.mahraj-section-card .elementor-widget-image img {
   width: 100% !important;
   height: auto !important;
   display: block !important;
-  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94) !important;
 }
-.elementor-widget-image .elementor-widget-container:hover img {
-  transform: scale(1.03) !important;
+.mahraj-section-card:hover .elementor-widget-image img {
+  transform: scale(1.05) !important;
 }
-/* Lazy loaded image animation */
-@keyframes mahrajImgFadeIn {
-  from { opacity: 0; transform: translateY(15px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+/* Image animation on scroll */
+@keyframes mahrajCardImgIn {
+  from { opacity: 0; transform: scale(0.95) translateY(15px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
 }
-.elementor-widget-image .elementor-widget-container.mahraj-img-loaded {
-  animation: mahrajImgFadeIn 0.6s ease forwards !important;
+.mahraj-section-card .elementor-widget-image.mahraj-animated {
+  animation: mahrajCardImgIn 0.7s ease-out forwards !important;
 }
 
 /* ===================================================
-   3. TITLE STYLING
+   3. TITLE STYLING (preserving all h1/h2 tags)
    =================================================== */
 .elementor-widget-heading .elementor-heading-title.elementor-size-default {
   font-family: 'Inter', 'Segoe UI', sans-serif !important;
@@ -772,7 +831,7 @@ h1.elementor-heading-title.elementor-size-default::after {
 h2.elementor-heading-title.elementor-size-default {
   font-size: clamp(22px, 3.5vw, 32px) !important;
   color: #1a1a2e !important;
-  padding: 30px 15px 18px !important;
+  padding: 18px 15px 14px !important;
   position: relative !important;
   text-align: center !important;
 }
@@ -787,7 +846,6 @@ h2.elementor-heading-title.elementor-size-default::after {
   background: linear-gradient(90deg, #e63946, #ff6b35) !important;
   border-radius: 3px !important;
 }
-/* Section heading inside FAQ */
 .wp-tent-faq-section h2 {
   font-size: clamp(20px, 3vw, 28px) !important;
   font-weight: 800 !important;
@@ -800,7 +858,7 @@ h2.elementor-heading-title.elementor-size-default::after {
    =================================================== */
 .elementor-widget-text-editor .elementor-widget-container {
   max-width: 900px !important;
-  margin: 0 auto 25px !important;
+  margin: 0 auto 20px !important;
   padding: 0 15px !important;
 }
 .elementor-widget-text-editor .elementor-widget-container p,
@@ -809,20 +867,19 @@ h2.elementor-heading-title.elementor-size-default::after {
   font-size: 16px !important;
   line-height: 1.8 !important;
   color: #444 !important;
-  text-align: justify !important;
+  text-align: left !important;
 }
 .elementor-widget-text-editor .elementor-widget-container ul {
   padding-left: 22px !important;
-  margin: 12px 0 !important;
+  margin: 10px 0 !important;
 }
 .elementor-widget-text-editor .elementor-widget-container li {
-  margin-bottom: 10px !important;
+  margin-bottom: 8px !important;
   position: relative !important;
 }
 .elementor-widget-text-editor .elementor-widget-container li::marker {
   color: #e63946 !important;
 }
-
 /* Read More / Collapse Wrapper */
 .mahraj-text-wrapper {
   position: relative !important;
@@ -830,7 +887,7 @@ h2.elementor-heading-title.elementor-size-default::after {
   transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
 }
 .mahraj-text-wrapper.mahraj-collapsed {
-  max-height: 7.5em !important; /* ~5 lines */
+  max-height: 7.5em !important;
 }
 .mahraj-text-wrapper.mahraj-collapsed::after {
   content: '' !important;
@@ -847,20 +904,21 @@ h2.elementor-heading-title.elementor-size-default::after {
   align-items: center !important;
   gap: 6px !important;
   background: none !important;
-  border: none !important;
+  border: 2px solid #e63946 !important;
   color: #e63946 !important;
   font-family: 'Inter', sans-serif !important;
   font-size: 14px !important;
   font-weight: 600 !important;
   cursor: pointer !important;
-  padding: 8px 0 !important;
+  padding: 8px 22px !important;
   transition: all 0.3s ease !important;
   letter-spacing: 0.3px !important;
-  margin-top: 4px !important;
+  margin-top: 10px !important;
+  border-radius: 6px !important;
 }
 .mahraj-read-more-btn:hover {
-  color: #c62828 !important;
-  gap: 10px !important;
+  background: #e63946 !important;
+  color: #fff !important;
 }
 .mahraj-read-more-btn .mahraj-rm-arrow {
   display: inline-block !important;
@@ -872,7 +930,7 @@ h2.elementor-heading-title.elementor-size-default::after {
 }
 
 /* ===================================================
-   5. TESTIMONIAL SECTION UPGRADE
+   5. TESTIMONIAL SECTION
    =================================================== */
 .elementor-testimonial {
   background: #fafafa !important;
@@ -907,7 +965,7 @@ h2.elementor-heading-title.elementor-size-default::after {
 }
 
 /* ===================================================
-   6. FAQ SECTION UPGRADE
+   6. FAQ SECTION
    =================================================== */
 .wp-tent-faq-section {
   max-width: 900px !important;
@@ -991,7 +1049,7 @@ h2.elementor-heading-title.elementor-size-default::after {
 }
 
 /* ===================================================
-   7. GOOGLE MAP STYLING
+   7. GOOGLE MAP
    =================================================== */
 .elementor-widget-google_maps .elementor-widget-container {
   border-radius: 12px !important;
@@ -1017,9 +1075,53 @@ h2.elementor-heading-title.elementor-size-default::after {
 .elementor-30948 {
   background: #fff !important;
 }
+/* Image styling for non-card images */
+.elementor-widget-image:not(.mahraj-card-img) .elementor-widget-container {
+  overflow: hidden !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12) !important;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  position: relative !important;
+  max-width: 900px !important;
+  margin: 20px auto !important;
+}
+.elementor-widget-image:not(.mahraj-card-img) .elementor-widget-container:hover {
+  box-shadow: 0 12px 40px rgba(230,57,70,0.15) !important;
+  transform: translateY(-4px) !important;
+}
+.elementor-widget-image img {
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+}
+.elementor-widget-image .elementor-widget-container:hover img {
+  transform: scale(1.03) !important;
+}
+@keyframes mahrajImgFadeIn {
+  from { opacity: 0; transform: translateY(15px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.elementor-widget-image .elementor-widget-container.mahraj-img-loaded {
+  animation: mahrajImgFadeIn 0.6s ease forwards !important;
+}
 
 /* ===================================================
-   9. RESPONSIVE
+   9. SECTION CARD SCROLL ANIMATION
+   =================================================== */
+@keyframes mahrajCardSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.mahraj-section-card.mahraj-card-visible {
+  animation: mahrajCardSlideUp 0.6s ease-out forwards !important;
+}
+.mahraj-section-card {
+  opacity: 0;
+}
+
+/* ===================================================
+   10. RESPONSIVE
    =================================================== */
 @media(max-width: 768px) {
   h1.elementor-heading-title.elementor-size-default {
@@ -1028,7 +1130,7 @@ h2.elementor-heading-title.elementor-size-default::after {
   }
   h2.elementor-heading-title.elementor-size-default {
     font-size: 20px !important;
-    padding: 22px 10px 14px !important;
+    padding: 18px 10px 12px !important;
   }
   .elementor-widget-image .elementor-widget-container {
     border-radius: 8px !important;
@@ -1054,6 +1156,16 @@ h2.elementor-heading-title.elementor-size-default::after {
     padding: 0 16px 14px 46px !important;
     font-size: 13px !important;
   }
+  .mahraj-section-card {
+    padding: 20px 16px !important;
+    margin: 12px 0 !important;
+    border-radius: 10px !important;
+  }
+  .mahraj-slider-nav {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
 }
 </style>
 
@@ -1061,7 +1173,6 @@ h2.elementor-heading-title.elementor-size-default::after {
 (function() {
   'use strict';
 
-  // Wait for DOM ready
   function onReady(fn) {
     if (document.readyState !== 'loading') fn();
     else document.addEventListener('DOMContentLoaded', fn);
@@ -1070,139 +1181,307 @@ h2.elementor-heading-title.elementor-size-default::after {
   onReady(function() {
 
     /* ============================================
-       1. PROFESSIONAL AUTO-SLIDE SLIDER (1 sec)
+       1. PURE CSS/JS SLIDER - Auto-animated
        ============================================ */
     (function initSlider() {
-      var sliderEl = document.querySelector('.elementor-widget-slides');
-      if (!sliderEl) return;
+      var sliderWidget = document.querySelector('.elementor-widget-slides');
+      if (!sliderWidget) return;
 
-      // Gather all slide background images from the swiper
-      var slideImgs = [];
-      var swiperSlides = sliderEl.querySelectorAll('.swiper-slide');
-      
-      // Also check for inline-bg style slides (Elementor slides widget)
-      swiperSlides.forEach(function(slide) {
-        var bg = slide.style.backgroundImage;
-        if (bg) slideImgs.push(bg);
+      var swiperWrapper = sliderWidget.querySelector('.swiper-wrapper');
+      if (!swiperWrapper) return;
+
+      var slides = swiperWrapper.querySelectorAll('.swiper-slide');
+      if (slides.length === 0) return;
+
+      var currentSlide = 0;
+      var totalSlides = slides.length;
+      var autoSlideInterval = 4000; // 4 seconds per slide
+      var slideTimer = null;
+
+      // Make wrapper relative for absolute slides
+      swiperWrapper.style.position = 'relative';
+      swiperWrapper.style.width = '100%';
+      swiperWrapper.style.height = '500px';
+      swiperWrapper.style.overflow = 'hidden';
+
+      // Set up slides
+      slides.forEach(function(slide, idx) {
+        slide.style.position = 'absolute';
+        slide.style.top = '0';
+        slide.style.left = '0';
+        slide.style.width = '100%';
+        slide.style.height = '100%';
+        slide.style.opacity = '0';
+        slide.style.transition = 'opacity 1s ease-in-out';
+        slide.style.zIndex = '1';
+        // Fix background
+        var bg = slide.querySelector('.swiper-slide-bg');
+        if (bg) {
+          bg.style.width = '100%';
+          bg.style.height = '100%';
+          bg.style.backgroundSize = 'cover';
+          bg.style.backgroundPosition = 'center';
+        }
       });
 
-      // If Elementor Swiper exists, override its autoplay
-      var attempts = 0;
-      var interval = setInterval(function() {
-        attempts++;
-        if (attempts > 50) { clearInterval(interval); return; }
+      // Create progress bar
+      var progressBar = document.createElement('div');
+      progressBar.className = 'mahraj-slider-progress-bar';
+      progressBar.style.width = '0%';
+      sliderWidget.style.position = 'relative';
+      sliderWidget.appendChild(progressBar);
 
-        // Look for Swiper instance
-        var swiperContainer = sliderEl.querySelector('.swiper, .swiper-container');
-        if (!swiperContainer) return;
-        
-        var swiperInstance = swiperContainer.swiper;
-        if (!swiperInstance) return;
+      // Create dot indicators
+      var dotsContainer = document.createElement('div');
+      dotsContainer.className = 'mahraj-slider-dots';
+      for (var d = 0; d < totalSlides; d++) {
+        var dot = document.createElement('span');
+        dot.className = 'mahraj-slider-dot' + (d === 0 ? ' active' : '');
+        dot.setAttribute('data-index', d);
+        dot.addEventListener('click', function() {
+          goToSlide(parseInt(this.getAttribute('data-index')));
+          resetTimer();
+        });
+        dotsContainer.appendChild(dot);
+      }
+      sliderWidget.appendChild(dotsContainer);
 
-        clearInterval(interval);
+      // Create navigation arrows
+      var prevBtn = document.createElement('button');
+      prevBtn.className = 'mahraj-slider-nav mahraj-slider-prev';
+      prevBtn.innerHTML = '&#10094;';
+      prevBtn.setAttribute('aria-label', 'Previous slide');
+      prevBtn.addEventListener('click', function() {
+        goToSlide((currentSlide - 1 + totalSlides) % totalSlides);
+        resetTimer();
+      });
+      sliderWidget.appendChild(prevBtn);
 
-        // Stop default autoplay
-        if (swiperInstance.autoplay) {
-          swiperInstance.autoplay.stop();
-        }
+      var nextBtn = document.createElement('button');
+      nextBtn.className = 'mahraj-slider-nav mahraj-slider-next';
+      nextBtn.innerHTML = '&#10095;';
+      nextBtn.setAttribute('aria-label', 'Next slide');
+      nextBtn.addEventListener('click', function() {
+        goToSlide((currentSlide + 1) % totalSlides);
+        resetTimer();
+      });
+      sliderWidget.appendChild(nextBtn);
 
-        // Configure our professional auto-slide
-        swiperInstance.params.speed = 600;
-        swiperInstance.params.effect = 'fade';
+      function goToSlide(index) {
+        slides.forEach(function(s, i) {
+          s.style.opacity = '0';
+          s.style.zIndex = '1';
+          s.classList.remove('mahraj-active-slide');
+        });
+        slides[index].style.opacity = '1';
+        slides[index].style.zIndex = '2';
+        slides[index].classList.add('mahraj-active-slide');
+        currentSlide = index;
 
-        // Add progress bar
-        var progressBar = document.createElement('div');
-        progressBar.className = 'mahraj-slider-progress';
+        // Update dots
+        var dots = dotsContainer.querySelectorAll('.mahraj-slider-dot');
+        dots.forEach(function(dt, di) {
+          dt.classList.toggle('active', di === index);
+        });
+
+        // Restart progress bar
+        progressBar.style.transition = 'none';
         progressBar.style.width = '0%';
-        sliderEl.style.position = 'relative';
-        sliderEl.appendChild(progressBar);
+        progressBar.offsetWidth; // reflow
+        progressBar.style.transition = 'width ' + autoSlideInterval + 'ms linear';
+        progressBar.style.width = '100%';
+      }
 
-        var autoSlideInterval = 1000; // 1 second
-        var progressDuration = autoSlideInterval;
-        var progressTimer = null;
+      function nextSlide() {
+        goToSlide((currentSlide + 1) % totalSlides);
+      }
 
-        function startProgress() {
-          progressBar.style.transition = 'none';
-          progressBar.style.width = '0%';
-          // Force reflow
-          progressBar.offsetWidth;
-          progressBar.style.transition = 'width ' + progressDuration + 'ms linear';
-          progressBar.style.width = '100%';
+      function resetTimer() {
+        clearInterval(slideTimer);
+        slideTimer = setInterval(nextSlide, autoSlideInterval);
+      }
+
+      // Start slider
+      goToSlide(0);
+      slideTimer = setInterval(nextSlide, autoSlideInterval);
+
+      // Pause on hover
+      sliderWidget.addEventListener('mouseenter', function() {
+        clearInterval(slideTimer);
+        progressBar.style.transition = 'none';
+        var computedW = getComputedStyle(progressBar).width;
+        progressBar.style.width = computedW;
+      });
+      sliderWidget.addEventListener('mouseleave', function() {
+        progressBar.style.transition = 'width ' + (autoSlideInterval / 2) + 'ms linear';
+        progressBar.style.width = '100%';
+        slideTimer = setInterval(nextSlide, autoSlideInterval);
+      });
+
+      // Touch/swipe support for mobile
+      var touchStartX = 0;
+      var touchEndX = 0;
+      sliderWidget.addEventListener('touchstart', function(e) {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      sliderWidget.addEventListener('touchend', function(e) {
+        touchEndX = e.changedTouches[0].screenX;
+        if (touchStartX - touchEndX > 50) {
+          goToSlide((currentSlide + 1) % totalSlides);
+          resetTimer();
+        } else if (touchEndX - touchStartX > 50) {
+          goToSlide((currentSlide - 1 + totalSlides) % totalSlides);
+          resetTimer();
         }
+      }, { passive: true });
 
-        function autoSlide() {
-          swiperInstance.slideNext();
-          startProgress();
-        }
-
-        // Start auto-sliding
-        startProgress();
-        progressTimer = setInterval(autoSlide, autoSlideInterval);
-
-        // Pause on hover
-        sliderEl.addEventListener('mouseenter', function() {
-          clearInterval(progressTimer);
-          progressBar.style.transition = 'none';
-          var computedWidth = getComputedStyle(progressBar).width;
-          progressBar.style.width = computedWidth;
-        });
-
-        sliderEl.addEventListener('mouseleave', function() {
-          startProgress();
-          progressTimer = setInterval(autoSlide, autoSlideInterval);
-        });
-
-        // When user manually navigates
-        swiperInstance.on('slideChangeTransitionStart', function() {
-          // reset progress on manual nav
-        });
-
-      }, 100);
     })();
 
     /* ============================================
-       2. PROFESSIONAL IMAGE LOADING
+       2. WRAP SECTIONS IN CARDS
        ============================================ */
-    (function initImages() {
-      var imageWidgets = document.querySelectorAll('.elementor-widget-image .elementor-widget-container');
-      
-      imageWidgets.forEach(function(container) {
-        var img = container.querySelector('img');
-        if (!img) return;
+    (function initCards() {
+      // Get the main page container
+      var pageContainer = document.querySelector('.elementor-30948 .e-con.e-parent');
+      if (!pageContainer) return;
 
-        // Force load from data-src if lazy
+      // Get all direct child widgets
+      var widgets = pageContainer.querySelectorAll(':scope > .elementor-widget, :scope > .e-con-inner > .elementor-widget');
+      if (!widgets.length) {
+        // Try inner container
+        var inner = pageContainer.querySelector('.e-con-inner');
+        if (inner) {
+          widgets = inner.querySelectorAll(':scope > .elementor-widget');
+        }
+      }
+      if (!widgets.length) return;
+
+      var widgetArray = Array.from(widgets);
+
+      // Group widgets into sections: each H2 heading starts a new group
+      // Pattern: [H2] [optional IMG] [optional TEXT] -> one card
+      // Skip: H1 (page title), SLIDER, MAP, HTML (FAQ)
+      var groups = [];
+      var currentGroup = null;
+
+      widgetArray.forEach(function(w) {
+        var isHeading = w.classList.contains('elementor-widget-heading');
+        var isText = w.classList.contains('elementor-widget-text-editor');
+        var isImage = w.classList.contains('elementor-widget-image');
+        var isSlider = w.classList.contains('elementor-widget-slides');
+        var isMap = w.classList.contains('elementor-widget-google_maps');
+        var isHTML = w.classList.contains('elementor-widget-html');
+
+        // Skip slider, map, html (faq) - they stay as-is
+        if (isSlider || isMap || isHTML) {
+          if (currentGroup && currentGroup.widgets.length) {
+            groups.push(currentGroup);
+            currentGroup = null;
+          }
+          return;
+        }
+
+        if (isHeading) {
+          var h = w.querySelector('h1, h2');
+          if (!h) return;
+          var tagName = h.tagName.toLowerCase();
+
+          // H1 is page title - skip card wrapping
+          if (tagName === 'h1') {
+            return;
+          }
+
+          // H2 starts a new card group
+          if (currentGroup && currentGroup.widgets.length) {
+            groups.push(currentGroup);
+          }
+          currentGroup = { widgets: [w], hasImage: false, headingText: h.textContent.trim() };
+          return;
+        }
+
+        if (currentGroup) {
+          currentGroup.widgets.push(w);
+          if (isImage) {
+            currentGroup.hasImage = true;
+          }
+        }
+      });
+
+      // Push last group
+      if (currentGroup && currentGroup.widgets.length) {
+        groups.push(currentGroup);
+      }
+
+      // Now wrap each group in a card div
+      groups.forEach(function(group) {
+        if (group.widgets.length === 0) return;
+
+        var card = document.createElement('div');
+        card.className = 'mahraj-section-card';
+
+        // Insert card before the first widget of the group
+        var firstWidget = group.widgets[0];
+        firstWidget.parentNode.insertBefore(card, firstWidget);
+
+        // Move all widgets of this group into the card
+        group.widgets.forEach(function(w) {
+          card.appendChild(w);
+        });
+
+        // If card has an image, mark it for animation
+        if (group.hasImage) {
+          var imgWidget = card.querySelector('.elementor-widget-image');
+          if (imgWidget) {
+            imgWidget.classList.add('mahraj-card-img');
+          }
+        }
+      });
+
+      // Scroll animation for cards
+      if ('IntersectionObserver' in window) {
+        var cardObserver = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('mahraj-card-visible');
+              // Animate image inside card
+              var imgW = entry.target.querySelector('.elementor-widget-image');
+              if (imgW) {
+                imgW.classList.add('mahraj-animated');
+              }
+              cardObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.mahraj-section-card').forEach(function(card) {
+          cardObserver.observe(card);
+        });
+      } else {
+        // Fallback: show all cards immediately
+        document.querySelectorAll('.mahraj-section-card').forEach(function(card) {
+          card.classList.add('mahraj-card-visible');
+        });
+      }
+    })();
+
+    /* ============================================
+       3. FORCE LAZY IMAGES TO LOAD
+       ============================================ */
+    (function forceLoadImages() {
+      document.querySelectorAll('img[data-src]').forEach(function(img) {
         var dataSrc = img.getAttribute('data-src');
         if (dataSrc && (!img.src || img.src.indexOf('data:image') === 0)) {
           img.src = dataSrc;
         }
-        var dataSrcset = img.getAttribute('data-srcset');
-        if (dataSrcset) {
-          img.srcset = dataSrcset;
-        }
-        var dataSizes = img.getAttribute('data-sizes');
-        if (dataSizes) {
-          img.sizes = dataSizes;
-        }
-
-        // Intersection Observer for fade-in
-        if ('IntersectionObserver' in window) {
-          var observer = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-              if (entry.isIntersecting) {
-                container.classList.add('mahraj-img-loaded');
-                observer.unobserve(entry.target);
-              }
-            });
-          }, { threshold: 0.15 });
-          observer.observe(container);
-        } else {
-          container.classList.add('mahraj-img-loaded');
-        }
+        var dSrcset = img.getAttribute('data-srcset');
+        if (dSrcset) img.srcset = dSrcset;
+        var dSizes = img.getAttribute('data-sizes');
+        if (dSizes) img.sizes = dSizes;
       });
     })();
 
     /* ============================================
-       3. PARAGRAPH READ MORE / EXPAND
+       4. PARAGRAPH READ MORE / EXPAND
        ============================================ */
     (function initReadMore() {
       var textEditors = document.querySelectorAll('.elementor-widget-text-editor .elementor-widget-container');
@@ -1211,7 +1490,7 @@ h2.elementor-heading-title.elementor-size-default::after {
         var textContent = container.innerHTML.trim();
         if (!textContent) return;
 
-        // Measure content height - only add read more if content is tall enough
+        // Measure content height
         var tempDiv = document.createElement('div');
         tempDiv.style.cssText = 'position:absolute;visibility:hidden;width:' + container.offsetWidth + 'px;font-size:16px;line-height:1.8;';
         tempDiv.innerHTML = textContent;
@@ -1219,25 +1498,20 @@ h2.elementor-heading-title.elementor-size-default::after {
         var contentHeight = tempDiv.offsetHeight;
         document.body.removeChild(tempDiv);
 
-        // Only add read more if content exceeds ~5 lines (approx 7.5em = ~120px)
         if (contentHeight < 140) return;
 
-        // Wrap existing content
         var wrapper = document.createElement('div');
         wrapper.className = 'mahraj-text-wrapper mahraj-collapsed';
         
-        // Move all children into wrapper
         while (container.firstChild) {
           wrapper.appendChild(container.firstChild);
         }
         container.appendChild(wrapper);
 
-        // Store the natural height
         wrapper.style.maxHeight = 'none';
         var fullHeight = wrapper.scrollHeight;
         wrapper.style.maxHeight = '';
 
-        // Create Read More button
         var btn = document.createElement('button');
         btn.className = 'mahraj-read-more-btn';
         btn.innerHTML = 'Read More <span class="mahraj-rm-arrow">&#9660;</span>';
@@ -1255,7 +1529,6 @@ h2.elementor-heading-title.elementor-size-default::after {
             wrapper.style.maxHeight = '';
             btn.classList.remove('mahraj-expanded');
             btn.innerHTML = 'Read More <span class="mahraj-rm-arrow">&#9660;</span>';
-            // Scroll back to top of this section
             container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }
         });
@@ -1263,18 +1536,37 @@ h2.elementor-heading-title.elementor-size-default::after {
     })();
 
     /* ============================================
-       4. FORCE LAZY IMAGES TO LOAD
+       5. IMAGE LOADING WITH FADE-IN
        ============================================ */
-    (function forceLoadImages() {
-      document.querySelectorAll('img[data-src]').forEach(function(img) {
+    (function initImages() {
+      var imageWidgets = document.querySelectorAll('.elementor-widget-image .elementor-widget-container');
+      
+      imageWidgets.forEach(function(container) {
+        var img = container.querySelector('img');
+        if (!img) return;
+
         var dataSrc = img.getAttribute('data-src');
         if (dataSrc && (!img.src || img.src.indexOf('data:image') === 0)) {
           img.src = dataSrc;
         }
-        var dSrcset = img.getAttribute('data-srcset');
-        if (dSrcset) img.srcset = dSrcset;
-        var dSizes = img.getAttribute('data-sizes');
-        if (dSizes) img.sizes = dSizes;
+        var dataSrcset = img.getAttribute('data-srcset');
+        if (dataSrcset) img.srcset = dataSrcset;
+        var dataSizes = img.getAttribute('data-sizes');
+        if (dataSizes) img.sizes = dataSizes;
+
+        if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+              if (entry.isIntersecting) {
+                container.classList.add('mahraj-img-loaded');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.15 });
+          observer.observe(container);
+        } else {
+          container.classList.add('mahraj-img-loaded');
+        }
       });
     })();
 
