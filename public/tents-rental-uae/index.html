@@ -615,6 +615,674 @@ var ht_ctc_variables = {"g_an_event_name":"click to chat","gtm_event_name":"Clic
 const a=JSON.parse(document.getElementById("wp-emoji-settings").textContent),o=(window._wpemojiSettings=a,"wpEmojiSettingsSupports"),s=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(o,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const a=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===a[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,a){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!a(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,a){let r;const o=(r="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),s=(o.textBaseline="top",o.font="600 32px Arial",{});return e.forEach(e=>{s[e]=t(o,e,n,a)}),s}function r(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}a.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(o));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(s),u.toString(),c.toString(),p.toString()].join(",")+"));",a=new Blob([e],{type:"text/javascript"});const r=new Worker(URL.createObjectURL(a),{name:"wpTestEmojiSupports"});return void(r.onmessage=e=>{i(n=e.data),r.terminate(),t(n)})}catch(e){}i(n=f(s,u,c,p))}t(n)}).then(e=>{for(const n in e)a.supports[n]=e[n],a.supports.everything=a.supports.everything&&a.supports[n],"flag"!==n&&(a.supports.everythingExceptFlag=a.supports.everythingExceptFlag&&a.supports[n]);var t;a.supports.everythingExceptFlag=a.supports.everythingExceptFlag&&!a.supports.flag,a.supports.everything||((t=a.source||{}).concatemoji?r(t.concatemoji):t.wpemoji&&t.twemoji&&(r(t.twemoji),r(t.wpemoji)))});
 /# sourceURL=/wp-includes/js/wp-emoji-loader.min.js
 /*  */</script> <script data-no-optimize="1">window.lazyLoadOptions=Object.assign({},{threshold:300},window.lazyLoadOptions||{});!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):(t="undefined"!=typeof globalThis?globalThis:t||self).LazyLoad=e()}(this,function(){"use strict";function e(){return(e=Object.assign||function(t){for(var e=1;e<arguments.length;e++){var n,a=arguments[e];for(n in a)Object.prototype.hasOwnProperty.call(a,n)&&(t[n]=a[n])}return t}).apply(this,arguments)}function o(t){return e({},at,t)}function l(t,e){return t.getAttribute(gt+e)}function c(t){return l(t,vt)}function s(t,e){return function(t,e,n){e=gt+e;null!==n?t.setAttribute(e,n):t.removeAttribute(e)}(t,vt,e)}function i(t){return s(t,null),0}function r(t){return null===c(t)}function u(t){return c(t)===_t}function d(t,e,n,a){t&&(void 0===a?void 0===n?t(e):t(e,n):t(e,n,a))}function f(t,e){et?t.classList.add(e):t.className+=(t.className?" ":"")+e}function _(t,e){et?t.classList.remove(e):t.className=t.className.replace(new RegExp("(^|\\s+)"+e+"(\\s+|$)")," ").replace(/^\s+/,"").replace(/\s+$/,"")}function g(t){return t.llTempImage}function v(t,e){!e||(e=e._observer)&&e.unobserve(t)}function b(t,e){t&&(t.loadingCount+=e)}function p(t,e){t&&(t.toLoadCount=e)}function n(t){for(var e,n=[],a=0;e=t.children[a];a+=1)"SOURCE"===e.tagName&&n.push(e);return n}function h(t,e){(t=t.parentNode)&&"PICTURE"===t.tagName&&n(t).forEach(e)}function a(t,e){n(t).forEach(e)}function m(t){return!!t[lt]}function E(t){return t[lt]}function I(t){return delete t[lt]}function y(e,t){var n;m(e)||(n={},t.forEach(function(t){n[t]=e.getAttribute(t)}),e[lt]=n)}function L(a,t){var o;m(a)&&(o=E(a),t.forEach(function(t){var e,n;e=a,(t=o[n=t])?e.setAttribute(n,t):e.removeAttribute(n)}))}function k(t,e,n){f(t,e.class_loading),s(t,st),n&&(b(n,1),d(e.callback_loading,t,n))}function A(t,e,n){n&&t.setAttribute(e,n)}function O(t,e){A(t,rt,l(t,e.data_sizes)),A(t,it,l(t,e.data_srcset)),A(t,ot,l(t,e.data_src))}function w(t,e,n){var a=l(t,e.data_bg_multi),o=l(t,e.data_bg_multi_hidpi);(a=nt&&o?o:a)&&(t.style.backgroundImage=a,n=n,f(t=t,(e=e).class_applied),s(t,dt),n&&(e.unobserve_completed&&v(t,e),d(e.callback_applied,t,n)))}function x(t,e){!e||0<e.loadingCount||0<e.toLoadCount||d(t.callback_finish,e)}function M(t,e,n){t.addEventListener(e,n),t.llEvLisnrs[e]=n}function N(t){return!!t.llEvLisnrs}function z(t){if(N(t)){var e,n,a=t.llEvLisnrs;for(e in a){var o=a[e];n=e,o=o,t.removeEventListener(n,o)}delete t.llEvLisnrs}}function C(t,e,n){var a;delete t.llTempImage,b(n,-1),(a=n)&&--a.toLoadCount,_(t,e.class_loading),e.unobserve_completed&&v(t,n)}function R(i,r,c){var l=g(i)||i;N(l)||function(t,e,n){N(t)||(t.llEvLisnrs={});var a="VIDEO"===t.tagName?"loadeddata":"load";M(t,a,e),M(t,"error",n)}(l,function(t){var e,n,a,o;n=r,a=c,o=u(e=i),C(e,n,a),f(e,n.class_loaded),s(e,ut),d(n.callback_loaded,e,a),o||x(n,a),z(l)},function(t){var e,n,a,o;n=r,a=c,o=u(e=i),C(e,n,a),f(e,n.class_error),s(e,ft),d(n.callback_error,e,a),o||x(n,a),z(l)})}function T(t,e,n){var a,o,i,r,c;t.llTempImage=document.createElement("IMG"),R(t,e,n),m(c=t)||(c[lt]={backgroundImage:c.style.backgroundImage}),i=n,r=l(a=t,(o=e).data_bg),c=l(a,o.data_bg_hidpi),(r=nt&&c?c:r)&&(a.style.backgroundImage='url("'.concat(r,'")'),g(a).setAttribute(ot,r),k(a,o,i)),w(t,e,n)}function G(t,e,n){var a;R(t,e,n),a=e,e=n,(t=Et[(n=t).tagName])&&(t(n,a),k(n,a,e))}function D(t,e,n){var a;a=t,(-1<It.indexOf(a.tagName)?G:T)(t,e,n)}function S(t,e,n){var a;t.setAttribute("loading","lazy"),R(t,e,n),a=e,(e=Et[(n=t).tagName])&&e(n,a),s(t,_t)}function V(t){t.removeAttribute(ot),t.removeAttribute(it),t.removeAttribute(rt)}function j(t){h(t,function(t){L(t,mt)}),L(t,mt)}function F(t){var e;(e=yt[t.tagName])?e(t):m(e=t)&&(t=E(e),e.style.backgroundImage=t.backgroundImage)}function P(t,e){var n;F(t),n=e,r(e=t)||u(e)||(_(e,n.class_entered),_(e,n.class_exited),_(e,n.class_applied),_(e,n.class_loading),_(e,n.class_loaded),_(e,n.class_error)),i(t),I(t)}function U(t,e,n,a){var o;n.cancel_on_exit&&(c(t)!==st||"IMG"===t.tagName&&(z(t),h(o=t,function(t){V(t)}),V(o),j(t),_(t,n.class_loading),b(a,-1),i(t),d(n.callback_cancel,t,e,a)))}function $(t,e,n,a){var o,i,r=(i=t,0<=bt.indexOf(c(i)));s(t,"entered"),f(t,n.class_entered),_(t,n.class_exited),o=t,i=a,n.unobserve_entered&&v(o,i),d(n.callback_enter,t,e,a),r||D(t,n,a)}function q(t){return t.use_native&&"loading"in HTMLImageElement.prototype}function H(t,o,i){t.forEach(function(t){return(a=t).isIntersecting||0<a.intersectionRatio?$(t.target,t,o,i):(e=t.target,n=t,a=o,t=i,void(r(e)||(f(e,a.class_exited),U(e,n,a,t),d(a.callback_exit,e,n,t))));var e,n,a})}function B(e,n){var t;tt&&!q(e)&&(n._observer=new IntersectionObserver(function(t){H(t,e,n)},{root:(t=e).container===document?null:t.container,rootMargin:t.thresholds||t.threshold+"px"}))}function J(t){return Array.prototype.slice.call(t)}function K(t){return t.container.querySelectorAll(t.elements_selector)}function Q(t){return c(t)===ft}function W(t,e){return e=t||K(e),J(e).filter(r)}function X(e,t){var n;(n=K(e),J(n).filter(Q)).forEach(function(t){_(t,e.class_error),i(t)}),t.update()}function t(t,e){var n,a,t=o(t);this._settings=t,this.loadingCount=0,B(t,this),n=t,a=this,Y&&window.addEventListener("online",function(){X(n,a)}),this.update(e)}var Y="undefined"!=typeof window,Z=Y&&!("onscroll"in window)||"undefined"!=typeof navigator&&/(gle|ing|ro)bot|crawl|spider/i.test(navigator.userAgent),tt=Y&&"IntersectionObserver"in window,et=Y&&"classList"in document.createElement("p"),nt=Y&&1<window.devicePixelRatio,at={elements_selector:".lazy",container:Z||Y?document:null,threshold:300,thresholds:null,data_src:"src",data_srcset:"srcset",data_sizes:"sizes",data_bg:"bg",data_bg_hidpi:"bg-hidpi",data_bg_multi:"bg-multi",data_bg_multi_hidpi:"bg-multi-hidpi",data_poster:"poster",class_applied:"applied",class_loading:"litespeed-loading",class_loaded:"litespeed-loaded",class_error:"error",class_entered:"entered",class_exited:"exited",unobserve_completed:!0,unobserve_entered:!1,cancel_on_exit:!0,callback_enter:null,callback_exit:null,callback_applied:null,callback_loading:null,callback_loaded:null,callback_error:null,callback_finish:null,callback_cancel:null,use_native:!1},ot="src",it="srcset",rt="sizes",ct="poster",lt="llOriginalAttrs",st="loading",ut="loaded",dt="applied",ft="error",_t="native",gt="data-",vt="ll-status",bt=[st,ut,dt,ft],pt=[ot],ht=[ot,ct],mt=[ot,it,rt],Et={IMG:function(t,e){h(t,function(t){y(t,mt),O(t,e)}),y(t,mt),O(t,e)},IFRAME:function(t,e){y(t,pt),A(t,ot,l(t,e.data_src))},VIDEO:function(t,e){a(t,function(t){y(t,pt),A(t,ot,l(t,e.data_src))}),y(t,ht),A(t,ct,l(t,e.data_poster)),A(t,ot,l(t,e.data_src)),t.load()}},It=["IMG","IFRAME","VIDEO"],yt={IMG:j,IFRAME:function(t){L(t,pt)},VIDEO:function(t){a(t,function(t){L(t,pt)}),L(t,ht),t.load()}},Lt=["IMG","IFRAME","VIDEO"];return t.prototype={update:function(t){var e,n,a,o=this._settings,i=W(t,o);{if(p(this,i.length),!Z&&tt)return q(o)?(e=o,n=this,i.forEach(function(t){-1!==Lt.indexOf(t.tagName)&&S(t,e,n)}),void p(n,0)):(t=this._observer,o=i,t.disconnect(),a=t,void o.forEach(function(t){a.observe(t)}));this.loadAll(i)}},destroy:function(){this._observer&&this._observer.disconnect(),K(this._settings).forEach(function(t){I(t)}),delete this._observer,delete this._settings,delete this.loadingCount,delete this.toLoadCount},loadAll:function(t){var e=this,n=this._settings;W(t,n).forEach(function(t){v(t,e),D(t,n,e)})},restoreAll:function(){var e=this._settings;K(e).forEach(function(t){P(t,e)})}},t.load=function(t,e){e=o(e);D(t,e)},t.resetStatus=function(t){i(t)},t}),function(t,e){"use strict";function n(){e.body.classList.add("litespeed_lazyloaded")}function a(){console.log("[LiteSpeed] Start Lazy Load"),o=new LazyLoad(Object.assign({},t.lazyLoadOptions||{},{elements_selector:"[data-lazyloaded]",callback_finish:n})),i=function(){o.update()},t.MutationObserver&&new MutationObserver(i).observe(e.documentElement,{childList:!0,subtree:!0,attributes:!0})}var o,i;t.addEventListener?t.addEventListener("load",a,!1):t.attachEvent("onload",a)}(window,document);</script></body></html> <script data-no-optimize="1">window.lazyLoadOptions=Object.assign({},{threshold:300},window.lazyLoadOptions||{});!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):(t="undefined"!=typeof globalThis?globalThis:t||self).LazyLoad=e()}(this,function(){"use strict";function e(){return(e=Object.assign||function(t){for(var e=1;e<arguments.length;e++){var n,a=arguments[e];for(n in a)Object.prototype.hasOwnProperty.call(a,n)&&(t[n]=a[n])}return t}).apply(this,arguments)}function o(t){return e({},at,t)}function l(t,e){return t.getAttribute(gt+e)}function c(t){return l(t,vt)}function s(t,e){return function(t,e,n){e=gt+e;null!==n?t.setAttribute(e,n):t.removeAttribute(e)}(t,vt,e)}function i(t){return s(t,null),0}function r(t){return null===c(t)}function u(t){return c(t)===_t}function d(t,e,n,a){t&&(void 0===a?void 0===n?t(e):t(e,n):t(e,n,a))}function f(t,e){et?t.classList.add(e):t.className+=(t.className?" ":"")+e}function _(t,e){et?t.classList.remove(e):t.className=t.className.replace(new RegExp("(^|\\s+)"+e+"(\\s+|$)")," ").replace(/^\s+/,"").replace(/\s+$/,"")}function g(t){return t.llTempImage}function v(t,e){!e||(e=e._observer)&&e.unobserve(t)}function b(t,e){t&&(t.loadingCount+=e)}function p(t,e){t&&(t.toLoadCount=e)}function n(t){for(var e,n=[],a=0;e=t.children[a];a+=1)"SOURCE"===e.tagName&&n.push(e);return n}function h(t,e){(t=t.parentNode)&&"PICTURE"===t.tagName&&n(t).forEach(e)}function a(t,e){n(t).forEach(e)}function m(t){return!!t[lt]}function E(t){return t[lt]}function I(t){return delete t[lt]}function y(e,t){var n;m(e)||(n={},t.forEach(function(t){n[t]=e.getAttribute(t)}),e[lt]=n)}function L(a,t){var o;m(a)&&(o=E(a),t.forEach(function(t){var e,n;e=a,(t=o[n=t])?e.setAttribute(n,t):e.removeAttribute(n)}))}function k(t,e,n){f(t,e.class_loading),s(t,st),n&&(b(n,1),d(e.callback_loading,t,n))}function A(t,e,n){n&&t.setAttribute(e,n)}function O(t,e){A(t,rt,l(t,e.data_sizes)),A(t,it,l(t,e.data_srcset)),A(t,ot,l(t,e.data_src))}function w(t,e,n){var a=l(t,e.data_bg_multi),o=l(t,e.data_bg_multi_hidpi);(a=nt&&o?o:a)&&(t.style.backgroundImage=a,n=n,f(t=t,(e=e).class_applied),s(t,dt),n&&(e.unobserve_completed&&v(t,e),d(e.callback_applied,t,n)))}function x(t,e){!e||0<e.loadingCount||0<e.toLoadCount||d(t.callback_finish,e)}function M(t,e,n){t.addEventListener(e,n),t.llEvLisnrs[e]=n}function N(t){return!!t.llEvLisnrs}function z(t){if(N(t)){var e,n,a=t.llEvLisnrs;for(e in a){var o=a[e];n=e,o=o,t.removeEventListener(n,o)}delete t.llEvLisnrs}}function C(t,e,n){var a;delete t.llTempImage,b(n,-1),(a=n)&&--a.toLoadCount,_(t,e.class_loading),e.unobserve_completed&&v(t,n)}function R(i,r,c){var l=g(i)||i;N(l)||function(t,e,n){N(t)||(t.llEvLisnrs={});var a="VIDEO"===t.tagName?"loadeddata":"load";M(t,a,e),M(t,"error",n)}(l,function(t){var e,n,a,o;n=r,a=c,o=u(e=i),C(e,n,a),f(e,n.class_loaded),s(e,ut),d(n.callback_loaded,e,a),o||x(n,a),z(l)},function(t){var e,n,a,o;n=r,a=c,o=u(e=i),C(e,n,a),f(e,n.class_error),s(e,ft),d(n.callback_error,e,a),o||x(n,a),z(l)})}function T(t,e,n){var a,o,i,r,c;t.llTempImage=document.createElement("IMG"),R(t,e,n),m(c=t)||(c[lt]={backgroundImage:c.style.backgroundImage}),i=n,r=l(a=t,(o=e).data_bg),c=l(a,o.data_bg_hidpi),(r=nt&&c?c:r)&&(a.style.backgroundImage='url("'.concat(r,'")'),g(a).setAttribute(ot,r),k(a,o,i)),w(t,e,n)}function G(t,e,n){var a;R(t,e,n),a=e,e=n,(t=Et[(n=t).tagName])&&(t(n,a),k(n,a,e))}function D(t,e,n){var a;a=t,(-1<It.indexOf(a.tagName)?G:T)(t,e,n)}function S(t,e,n){var a;t.setAttribute("loading","lazy"),R(t,e,n),a=e,(e=Et[(n=t).tagName])&&e(n,a),s(t,_t)}function V(t){t.removeAttribute(ot),t.removeAttribute(it),t.removeAttribute(rt)}function j(t){h(t,function(t){L(t,mt)}),L(t,mt)}function F(t){var e;(e=yt[t.tagName])?e(t):m(e=t)&&(t=E(e),e.style.backgroundImage=t.backgroundImage)}function P(t,e){var n;F(t),n=e,r(e=t)||u(e)||(_(e,n.class_entered),_(e,n.class_exited),_(e,n.class_applied),_(e,n.class_loading),_(e,n.class_loaded),_(e,n.class_error)),i(t),I(t)}function U(t,e,n,a){var o;n.cancel_on_exit&&(c(t)!==st||"IMG"===t.tagName&&(z(t),h(o=t,function(t){V(t)}),V(o),j(t),_(t,n.class_loading),b(a,-1),i(t),d(n.callback_cancel,t,e,a)))}function $(t,e,n,a){var o,i,r=(i=t,0<=bt.indexOf(c(i)));s(t,"entered"),f(t,n.class_entered),_(t,n.class_exited),o=t,i=a,n.unobserve_entered&&v(o,i),d(n.callback_enter,t,e,a),r||D(t,n,a)}function q(t){return t.use_native&&"loading"in HTMLImageElement.prototype}function H(t,o,i){t.forEach(function(t){return(a=t).isIntersecting||0<a.intersectionRatio?$(t.target,t,o,i):(e=t.target,n=t,a=o,t=i,void(r(e)||(f(e,a.class_exited),U(e,n,a,t),d(a.callback_exit,e,n,t))));var e,n,a})}function B(e,n){var t;tt&&!q(e)&&(n._observer=new IntersectionObserver(function(t){H(t,e,n)},{root:(t=e).container===document?null:t.container,rootMargin:t.thresholds||t.threshold+"px"}))}function J(t){return Array.prototype.slice.call(t)}function K(t){return t.container.querySelectorAll(t.elements_selector)}function Q(t){return c(t)===ft}function W(t,e){return e=t||K(e),J(e).filter(r)}function X(e,t){var n;(n=K(e),J(n).filter(Q)).forEach(function(t){_(t,e.class_error),i(t)}),t.update()}function t(t,e){var n,a,t=o(t);this._settings=t,this.loadingCount=0,B(t,this),n=t,a=this,Y&&window.addEventListener("online",function(){X(n,a)}),this.update(e)}var Y="undefined"!=typeof window,Z=Y&&!("onscroll"in window)||"undefined"!=typeof navigator&&/(gle|ing|ro)bot|crawl|spider/i.test(navigator.userAgent),tt=Y&&"IntersectionObserver"in window,et=Y&&"classList"in document.createElement("p"),nt=Y&&1<window.devicePixelRatio,at={elements_selector:".lazy",container:Z||Y?document:null,threshold:300,thresholds:null,data_src:"src",data_srcset:"srcset",data_sizes:"sizes",data_bg:"bg",data_bg_hidpi:"bg-hidpi",data_bg_multi:"bg-multi",data_bg_multi_hidpi:"bg-multi-hidpi",data_poster:"poster",class_applied:"applied",class_loading:"litespeed-loading",class_loaded:"litespeed-loaded",class_error:"error",class_entered:"entered",class_exited:"exited",unobserve_completed:!0,unobserve_entered:!1,cancel_on_exit:!0,callback_enter:null,callback_exit:null,callback_applied:null,callback_loading:null,callback_loaded:null,callback_error:null,callback_finish:null,callback_cancel:null,use_native:!1},ot="src",it="srcset",rt="sizes",ct="poster",lt="llOriginalAttrs",st="loading",ut="loaded",dt="applied",ft="error",_t="native",gt="data-",vt="ll-status",bt=[st,ut,dt,ft],pt=[ot],ht=[ot,ct],mt=[ot,it,rt],Et={IMG:function(t,e){h(t,function(t){y(t,mt),O(t,e)}),y(t,mt),O(t,e)},IFRAME:function(t,e){y(t,pt),A(t,ot,l(t,e.data_src))},VIDEO:function(t,e){a(t,function(t){y(t,pt),A(t,ot,l(t,e.data_src))}),y(t,ht),A(t,ct,l(t,e.data_poster)),A(t,ot,l(t,e.data_src)),t.load()}},It=["IMG","IFRAME","VIDEO"],yt={IMG:j,IFRAME:function(t){L(t,pt)},VIDEO:function(t){a(t,function(t){L(t,pt)}),L(t,ht),t.load()}},Lt=["IMG","IFRAME","VIDEO"];return t.prototype={update:function(t){var e,n,a,o=this._settings,i=W(t,o);{if(p(this,i.length),!Z&&tt)return q(o)?(e=o,n=this,i.forEach(function(t){-1!==Lt.indexOf(t.tagName)&&S(t,e,n)}),void p(n,0)):(t=this._observer,o=i,t.disconnect(),a=t,void o.forEach(function(t){a.observe(t)}));this.loadAll(i)}},destroy:function(){this._observer&&this._observer.disconnect(),K(this._settings).forEach(function(t){I(t)}),delete this._observer,delete this._settings,delete this.loadingCount,delete this.toLoadCount},loadAll:function(t){var e=this,n=this._settings;W(t,n).forEach(function(t){v(t,e),D(t,n,e)})},restoreAll:function(){var e=this._settings;K(e).forEach(function(t){P(t,e)})}},t.load=function(t,e){e=o(e);D(t,e)},t.resetStatus=function(t){i(t)},t}),function(t,e){"use strict";function n(){e.body.classList.add("litespeed_lazyloaded")}function a(){console.log("[LiteSpeed] Start Lazy Load"),o=new LazyLoad(Object.assign({},t.lazyLoadOptions||{},{elements_selector:"[data-lazyloaded]",callback_finish:n})),i=function(){o.update()},t.MutationObserver&&new MutationObserver(i).observe(e.documentElement,{childList:!0,subtree:!0,attributes:!0})}var o,i;t.addEventListener?t.addEventListener("load",a,!1):t.attachEvent("onload",a)}(window,document);</script></body></html>
+<!-- MAHRAJ TENTS RENTAL PAGE STYLING UPGRADE START -->
+<style id="mahraj-tents-rental-upgrade">
+/* ===================================================
+   1. PROFESSIONAL SLIDER STYLING
+   =================================================== */
+.elementor-widget-slides {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18) !important;
+  margin: 20px auto 35px !important;
+  max-width: 1000px !important;
+}
+.elementor-widget-slides .swiper-wrapper {
+  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+}
+.elementor-widget-slides .swiper-slide {
+  opacity: 0 !important;
+  transition: opacity 0.6s ease !important;
+}
+.elementor-widget-slides .swiper-slide-active {
+  opacity: 1 !important;
+}
+.elementor-widget-slides .elementor-swiper-button {
+  background: rgba(230,57,70,0.85) !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.3s ease !important;
+  opacity: 0 !important;
+  backdrop-filter: blur(4px) !important;
+}
+.elementor-widget-slides:hover .elementor-swiper-button {
+  opacity: 1 !important;
+}
+.elementor-widget-slides .elementor-swiper-button:hover {
+  background: rgba(230,57,70,1) !important;
+  transform: scale(1.1) !important;
+}
+.elementor-widget-slides .elementor-swiper-button svg {
+  width: 18px !important;
+  height: 18px !important;
+  fill: #fff !important;
+}
+.elementor-widget-slides .swiper-pagination {
+  bottom: 12px !important;
+}
+.elementor-widget-slides .swiper-pagination-bullet {
+  width: 10px !important;
+  height: 10px !important;
+  background: rgba(255,255,255,0.5) !important;
+  opacity: 1 !important;
+  transition: all 0.3s ease !important;
+  border-radius: 10px !important;
+}
+.elementor-widget-slides .swiper-pagination-bullet-active {
+  background: #e63946 !important;
+  width: 28px !important;
+  border-radius: 10px !important;
+}
+/* Slider progress bar */
+.mahraj-slider-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #e63946, #ff6b35);
+  z-index: 10;
+  transition: width linear;
+  border-radius: 0 3px 3px 0;
+}
+
+/* ===================================================
+   2. PROFESSIONAL IMAGE STYLING
+   =================================================== */
+.elementor-widget-image .elementor-widget-container {
+  overflow: hidden !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12) !important;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  position: relative !important;
+  max-width: 900px !important;
+  margin: 20px auto !important;
+}
+.elementor-widget-image .elementor-widget-container::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(230,57,70,0.08) !important;
+  pointer-events: none !important;
+  transition: border-color 0.4s ease !important;
+}
+.elementor-widget-image .elementor-widget-container:hover {
+  box-shadow: 0 12px 40px rgba(230,57,70,0.15) !important;
+  transform: translateY(-4px) !important;
+}
+.elementor-widget-image .elementor-widget-container:hover::after {
+  border-color: rgba(230,57,70,0.25) !important;
+}
+.elementor-widget-image img {
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+}
+.elementor-widget-image .elementor-widget-container:hover img {
+  transform: scale(1.03) !important;
+}
+/* Lazy loaded image animation */
+@keyframes mahrajImgFadeIn {
+  from { opacity: 0; transform: translateY(15px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.elementor-widget-image .elementor-widget-container.mahraj-img-loaded {
+  animation: mahrajImgFadeIn 0.6s ease forwards !important;
+}
+
+/* ===================================================
+   3. TITLE STYLING
+   =================================================== */
+.elementor-widget-heading .elementor-heading-title.elementor-size-default {
+  font-family: 'Inter', 'Segoe UI', sans-serif !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.5px !important;
+  position: relative !important;
+  padding-bottom: 16px !important;
+  margin-bottom: 8px !important;
+}
+h1.elementor-heading-title.elementor-size-default {
+  font-size: clamp(26px, 4.5vw, 42px) !important;
+  color: #1a1a2e !important;
+  text-align: center !important;
+  padding: 25px 20px 20px !important;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+h1.elementor-heading-title.elementor-size-default::after {
+  content: '' !important;
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 80px !important;
+  height: 4px !important;
+  background: linear-gradient(90deg, #e63946, #ff6b35) !important;
+  border-radius: 4px !important;
+}
+h2.elementor-heading-title.elementor-size-default {
+  font-size: clamp(22px, 3.5vw, 32px) !important;
+  color: #1a1a2e !important;
+  padding: 30px 15px 18px !important;
+  position: relative !important;
+  text-align: center !important;
+}
+h2.elementor-heading-title.elementor-size-default::after {
+  content: '' !important;
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 60px !important;
+  height: 3px !important;
+  background: linear-gradient(90deg, #e63946, #ff6b35) !important;
+  border-radius: 3px !important;
+}
+/* Section heading inside FAQ */
+.wp-tent-faq-section h2 {
+  font-size: clamp(20px, 3vw, 28px) !important;
+  font-weight: 800 !important;
+  color: #1a1a2e !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+/* ===================================================
+   4. PARAGRAPH / TEXT STYLING + READ MORE
+   =================================================== */
+.elementor-widget-text-editor .elementor-widget-container {
+  max-width: 900px !important;
+  margin: 0 auto 25px !important;
+  padding: 0 15px !important;
+}
+.elementor-widget-text-editor .elementor-widget-container p,
+.elementor-widget-text-editor .elementor-widget-container li {
+  font-family: 'Inter', 'Segoe UI', sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.8 !important;
+  color: #444 !important;
+  text-align: justify !important;
+}
+.elementor-widget-text-editor .elementor-widget-container ul {
+  padding-left: 22px !important;
+  margin: 12px 0 !important;
+}
+.elementor-widget-text-editor .elementor-widget-container li {
+  margin-bottom: 10px !important;
+  position: relative !important;
+}
+.elementor-widget-text-editor .elementor-widget-container li::marker {
+  color: #e63946 !important;
+}
+
+/* Read More / Collapse Wrapper */
+.mahraj-text-wrapper {
+  position: relative !important;
+  overflow: hidden !important;
+  transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+}
+.mahraj-text-wrapper.mahraj-collapsed {
+  max-height: 7.5em !important; /* ~5 lines */
+}
+.mahraj-text-wrapper.mahraj-collapsed::after {
+  content: '' !important;
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 50px !important;
+  background: linear-gradient(transparent, #fff) !important;
+  pointer-events: none !important;
+}
+.mahraj-read-more-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: none !important;
+  border: none !important;
+  color: #e63946 !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  padding: 8px 0 !important;
+  transition: all 0.3s ease !important;
+  letter-spacing: 0.3px !important;
+  margin-top: 4px !important;
+}
+.mahraj-read-more-btn:hover {
+  color: #c62828 !important;
+  gap: 10px !important;
+}
+.mahraj-read-more-btn .mahraj-rm-arrow {
+  display: inline-block !important;
+  transition: transform 0.3s ease !important;
+  font-size: 12px !important;
+}
+.mahraj-read-more-btn.mahraj-expanded .mahraj-rm-arrow {
+  transform: rotate(180deg) !important;
+}
+
+/* ===================================================
+   5. TESTIMONIAL SECTION UPGRADE
+   =================================================== */
+.elementor-testimonial {
+  background: #fafafa !important;
+  border-radius: 12px !important;
+  padding: 30px !important;
+  border: 1px solid rgba(0,0,0,0.06) !important;
+  transition: all 0.3s ease !important;
+}
+.elementor-testimonial:hover {
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08) !important;
+}
+.elementor-testimonial__text {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 15px !important;
+  line-height: 1.75 !important;
+  color: #555 !important;
+  font-style: italic !important;
+}
+.elementor-testimonial__name {
+  font-weight: 700 !important;
+  color: #1a1a2e !important;
+}
+.elementor-testimonial__title {
+  color: #e63946 !important;
+}
+.elementor-testimonial__image img {
+  border-radius: 50% !important;
+  border: 3px solid #e63946 !important;
+  width: 52px !important;
+  height: 52px !important;
+  object-fit: cover !important;
+}
+
+/* ===================================================
+   6. FAQ SECTION UPGRADE
+   =================================================== */
+.wp-tent-faq-section {
+  max-width: 900px !important;
+  margin: 30px auto !important;
+  padding: 0 15px !important;
+}
+.toggle-faq-btn {
+  background: linear-gradient(135deg, #e63946, #c62828) !important;
+  color: #fff !important;
+  border: none !important;
+  padding: 10px 28px !important;
+  border-radius: 6px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  margin-top: 10px !important;
+}
+.toggle-faq-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(230,57,70,0.3) !important;
+}
+.faq-item {
+  background: #fafafa !important;
+  border: 1px solid rgba(0,0,0,0.06) !important;
+  border-radius: 10px !important;
+  margin-bottom: 10px !important;
+  transition: all 0.3s ease !important;
+  overflow: hidden !important;
+}
+.faq-item:hover {
+  border-color: rgba(230,57,70,0.2) !important;
+}
+.faq-item[open] {
+  border-color: rgba(230,57,70,0.3) !important;
+  box-shadow: 0 4px 16px rgba(230,57,70,0.08) !important;
+}
+.faq-item summary {
+  padding: 16px 20px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #1a1a2e !important;
+  cursor: pointer !important;
+  list-style: none !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  transition: color 0.3s ease !important;
+}
+.faq-item summary::-webkit-details-marker { display: none !important; }
+.faq-item summary::before {
+  content: '+' !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 26px !important;
+  height: 26px !important;
+  background: rgba(230,57,70,0.1) !important;
+  color: #e63946 !important;
+  border-radius: 50% !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  flex-shrink: 0 !important;
+  transition: all 0.3s ease !important;
+}
+.faq-item[open] summary::before {
+  content: '-' !important;
+  background: #e63946 !important;
+  color: #fff !important;
+  transform: rotate(180deg) !important;
+}
+.faq-item p {
+  padding: 0 20px 16px 56px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.7 !important;
+  color: #666 !important;
+  margin: 0 !important;
+}
+
+/* ===================================================
+   7. GOOGLE MAP STYLING
+   =================================================== */
+.elementor-widget-google_maps .elementor-widget-container {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.1) !important;
+  max-width: 1000px !important;
+  margin: 30px auto !important;
+}
+.elementor-widget-google_maps iframe {
+  border-radius: 12px !important;
+  width: 100% !important;
+  min-height: 350px !important;
+}
+
+/* ===================================================
+   8. GENERAL PAGE LAYOUT
+   =================================================== */
+.elementor-30948 > .e-con {
+  max-width: 1100px !important;
+  margin: 0 auto !important;
+  padding: 10px 20px !important;
+}
+.elementor-30948 {
+  background: #fff !important;
+}
+
+/* ===================================================
+   9. RESPONSIVE
+   =================================================== */
+@media(max-width: 768px) {
+  h1.elementor-heading-title.elementor-size-default {
+    font-size: 24px !important;
+    padding: 20px 12px 16px !important;
+  }
+  h2.elementor-heading-title.elementor-size-default {
+    font-size: 20px !important;
+    padding: 22px 10px 14px !important;
+  }
+  .elementor-widget-image .elementor-widget-container {
+    border-radius: 8px !important;
+    margin: 12px auto !important;
+  }
+  .elementor-widget-text-editor .elementor-widget-container p,
+  .elementor-widget-text-editor .elementor-widget-container li {
+    font-size: 15px !important;
+    line-height: 1.7 !important;
+  }
+  .elementor-widget-slides {
+    border-radius: 8px !important;
+    margin: 12px auto 25px !important;
+  }
+  .elementor-testimonial {
+    padding: 20px !important;
+  }
+  .faq-item summary {
+    font-size: 14px !important;
+    padding: 14px 16px !important;
+  }
+  .faq-item p {
+    padding: 0 16px 14px 46px !important;
+    font-size: 13px !important;
+  }
+}
+</style>
+
+<script id="mahraj-tents-rental-upgrade-js">
+(function() {
+  'use strict';
+
+  // Wait for DOM ready
+  function onReady(fn) {
+    if (document.readyState !== 'loading') fn();
+    else document.addEventListener('DOMContentLoaded', fn);
+  }
+
+  onReady(function() {
+
+    /* ============================================
+       1. PROFESSIONAL AUTO-SLIDE SLIDER (1 sec)
+       ============================================ */
+    (function initSlider() {
+      var sliderEl = document.querySelector('.elementor-widget-slides');
+      if (!sliderEl) return;
+
+      // Gather all slide background images from the swiper
+      var slideImgs = [];
+      var swiperSlides = sliderEl.querySelectorAll('.swiper-slide');
+      
+      // Also check for inline-bg style slides (Elementor slides widget)
+      swiperSlides.forEach(function(slide) {
+        var bg = slide.style.backgroundImage;
+        if (bg) slideImgs.push(bg);
+      });
+
+      // If Elementor Swiper exists, override its autoplay
+      var attempts = 0;
+      var interval = setInterval(function() {
+        attempts++;
+        if (attempts > 50) { clearInterval(interval); return; }
+
+        // Look for Swiper instance
+        var swiperContainer = sliderEl.querySelector('.swiper, .swiper-container');
+        if (!swiperContainer) return;
+        
+        var swiperInstance = swiperContainer.swiper;
+        if (!swiperInstance) return;
+
+        clearInterval(interval);
+
+        // Stop default autoplay
+        if (swiperInstance.autoplay) {
+          swiperInstance.autoplay.stop();
+        }
+
+        // Configure our professional auto-slide
+        swiperInstance.params.speed = 600;
+        swiperInstance.params.effect = 'fade';
+
+        // Add progress bar
+        var progressBar = document.createElement('div');
+        progressBar.className = 'mahraj-slider-progress';
+        progressBar.style.width = '0%';
+        sliderEl.style.position = 'relative';
+        sliderEl.appendChild(progressBar);
+
+        var autoSlideInterval = 1000; // 1 second
+        var progressDuration = autoSlideInterval;
+        var progressTimer = null;
+
+        function startProgress() {
+          progressBar.style.transition = 'none';
+          progressBar.style.width = '0%';
+          // Force reflow
+          progressBar.offsetWidth;
+          progressBar.style.transition = 'width ' + progressDuration + 'ms linear';
+          progressBar.style.width = '100%';
+        }
+
+        function autoSlide() {
+          swiperInstance.slideNext();
+          startProgress();
+        }
+
+        // Start auto-sliding
+        startProgress();
+        progressTimer = setInterval(autoSlide, autoSlideInterval);
+
+        // Pause on hover
+        sliderEl.addEventListener('mouseenter', function() {
+          clearInterval(progressTimer);
+          progressBar.style.transition = 'none';
+          var computedWidth = getComputedStyle(progressBar).width;
+          progressBar.style.width = computedWidth;
+        });
+
+        sliderEl.addEventListener('mouseleave', function() {
+          startProgress();
+          progressTimer = setInterval(autoSlide, autoSlideInterval);
+        });
+
+        // When user manually navigates
+        swiperInstance.on('slideChangeTransitionStart', function() {
+          // reset progress on manual nav
+        });
+
+      }, 100);
+    })();
+
+    /* ============================================
+       2. PROFESSIONAL IMAGE LOADING
+       ============================================ */
+    (function initImages() {
+      var imageWidgets = document.querySelectorAll('.elementor-widget-image .elementor-widget-container');
+      
+      imageWidgets.forEach(function(container) {
+        var img = container.querySelector('img');
+        if (!img) return;
+
+        // Force load from data-src if lazy
+        var dataSrc = img.getAttribute('data-src');
+        if (dataSrc && (!img.src || img.src.indexOf('data:image') === 0)) {
+          img.src = dataSrc;
+        }
+        var dataSrcset = img.getAttribute('data-srcset');
+        if (dataSrcset) {
+          img.srcset = dataSrcset;
+        }
+        var dataSizes = img.getAttribute('data-sizes');
+        if (dataSizes) {
+          img.sizes = dataSizes;
+        }
+
+        // Intersection Observer for fade-in
+        if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+              if (entry.isIntersecting) {
+                container.classList.add('mahraj-img-loaded');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.15 });
+          observer.observe(container);
+        } else {
+          container.classList.add('mahraj-img-loaded');
+        }
+      });
+    })();
+
+    /* ============================================
+       3. PARAGRAPH READ MORE / EXPAND
+       ============================================ */
+    (function initReadMore() {
+      var textEditors = document.querySelectorAll('.elementor-widget-text-editor .elementor-widget-container');
+      
+      textEditors.forEach(function(container) {
+        var textContent = container.innerHTML.trim();
+        if (!textContent) return;
+
+        // Measure content height - only add read more if content is tall enough
+        var tempDiv = document.createElement('div');
+        tempDiv.style.cssText = 'position:absolute;visibility:hidden;width:' + container.offsetWidth + 'px;font-size:16px;line-height:1.8;';
+        tempDiv.innerHTML = textContent;
+        document.body.appendChild(tempDiv);
+        var contentHeight = tempDiv.offsetHeight;
+        document.body.removeChild(tempDiv);
+
+        // Only add read more if content exceeds ~5 lines (approx 7.5em = ~120px)
+        if (contentHeight < 140) return;
+
+        // Wrap existing content
+        var wrapper = document.createElement('div');
+        wrapper.className = 'mahraj-text-wrapper mahraj-collapsed';
+        
+        // Move all children into wrapper
+        while (container.firstChild) {
+          wrapper.appendChild(container.firstChild);
+        }
+        container.appendChild(wrapper);
+
+        // Store the natural height
+        wrapper.style.maxHeight = 'none';
+        var fullHeight = wrapper.scrollHeight;
+        wrapper.style.maxHeight = '';
+
+        // Create Read More button
+        var btn = document.createElement('button');
+        btn.className = 'mahraj-read-more-btn';
+        btn.innerHTML = 'Read More <span class="mahraj-rm-arrow">&#9660;</span>';
+        container.appendChild(btn);
+
+        btn.addEventListener('click', function() {
+          var isCollapsed = wrapper.classList.contains('mahraj-collapsed');
+          if (isCollapsed) {
+            wrapper.style.maxHeight = fullHeight + 'px';
+            wrapper.classList.remove('mahraj-collapsed');
+            btn.classList.add('mahraj-expanded');
+            btn.innerHTML = 'Read Less <span class="mahraj-rm-arrow">&#9660;</span>';
+          } else {
+            wrapper.classList.add('mahraj-collapsed');
+            wrapper.style.maxHeight = '';
+            btn.classList.remove('mahraj-expanded');
+            btn.innerHTML = 'Read More <span class="mahraj-rm-arrow">&#9660;</span>';
+            // Scroll back to top of this section
+            container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      });
+    })();
+
+    /* ============================================
+       4. FORCE LAZY IMAGES TO LOAD
+       ============================================ */
+    (function forceLoadImages() {
+      document.querySelectorAll('img[data-src]').forEach(function(img) {
+        var dataSrc = img.getAttribute('data-src');
+        if (dataSrc && (!img.src || img.src.indexOf('data:image') === 0)) {
+          img.src = dataSrc;
+        }
+        var dSrcset = img.getAttribute('data-srcset');
+        if (dSrcset) img.srcset = dSrcset;
+        var dSizes = img.getAttribute('data-sizes');
+        if (dSizes) img.sizes = dSizes;
+      });
+    })();
+
+  });
+})();
+</script>
+<!-- MAHRAJ TENTS RENTAL PAGE STYLING UPGRADE END -->
+
 <!-- Page optimized by LiteSpeed Cache @2026-02-26 09:48:37 -->
 
 <!-- Page cached by LiteSpeed Cache 7.7 on 2026-02-26 09:48:36 -->
