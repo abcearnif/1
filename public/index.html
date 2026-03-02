@@ -18,7 +18,7 @@ gtag('config', 'AW-17912328083');</script> <noscript><style>.woocommerce-product
 
 /* Override old header styling */
 #header_pop { 
-  position:fixed !important; top:0; left:0; right:0; z-index:99990 !important;
+  position:fixed !important; top:38px; left:0; right:0; z-index:99990 !important;
   background:rgba(10,10,10,0.95) !important; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
   padding:0 !important; margin:0 !important; box-shadow:0 2px 20px rgba(0,0,0,0.3);
 }
@@ -170,7 +170,7 @@ gtag('config', 'AW-17912328083');</script> <noscript><style>.woocommerce-product
 }
 
 /* Fix body padding for fixed header */
-body { padding-top:62px !important; }
+body { padding-top:100px !important; }
 
 /* Dropdown scrollbar */
 .mahraj-dropdown::-webkit-scrollbar, .mahraj-mobile-sidebar::-webkit-scrollbar { width:4px; }
@@ -1070,36 +1070,111 @@ body { padding-top:62px !important; }
 }
 </style>
 
+<style id="mahraj-ticker-fix">
+#header_pop, header[data-elementor-type="header"] { top:38px !important; }
+.mahraj-navbar { position: relative; }
+@media(max-width:767px){
+  #mahraj-top-ticker { height:32px; }
+  #mahraj-top-ticker div > div { font-size:11px !important; }
+  body { padding-top:94px !important; }
+  #header_pop, header[data-elementor-type="header"] { top:32px !important; }
+}
+</style>
 </head><body class="home wp-singular page-template page-template-elementor_header_footer page page-id-29088 wp-custom-logo wp-theme-industrie theme-industrie woocommerce-no-js ehf-footer ehf-template-industrie ehf-stylesheet-industrie elementor-default elementor-template-full-width elementor-kit-29474 elementor-page elementor-page-29088">
-<!-- MAHRAJ LOADING SCREEN START -->
-<div id="mahraj-loader" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#111111;z-index:999999;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity 0.5s ease;">
-  <div style="text-align:center;padding:20px;">
-    <div style="margin-bottom:30px;animation:mahrajPulse 1.5s ease-in-out infinite;">
-      <div style="font-family:'Inter',sans-serif;font-size:clamp(28px,6vw,42px);font-weight:800;color:#fff;letter-spacing:1px;line-height:1.2;text-align:center;">
-        <span style="color:#e63946;">Mahraj</span> Industries
-      </div>
-      <div style="font-family:'Inter',sans-serif;font-size:clamp(10px,2.5vw,13px);font-weight:500;color:rgba(255,255,255,0.5);letter-spacing:4px;text-transform:uppercase;text-align:center;margin-top:6px;">Tents &amp; Metal Works LLC</div>
-    </div>
-    <div style="display:flex;justify-content:center;gap:8px;margin-top:20px;flex-wrap:wrap;">
-      <span class="mahraj-loader-tag" style="animation-delay:0s;">Affordable</span>
-      <span class="mahraj-loader-tag" style="animation-delay:0.3s;">Quality</span>
-      <span class="mahraj-loader-tag" style="animation-delay:0.6s;">24/7 Support</span>
-    </div>
-    <div style="margin-top:30px;width:200px;height:3px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden;margin-left:auto;margin-right:auto;">
-      <div id="mahraj-loader-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#e63946,#ff6b35);border-radius:3px;transition:width 0.1s linear;"></div>
-    </div>
+<!-- MAHRAJ TOP HEADLINE TICKER START -->
+<div id="mahraj-top-ticker" style="position:fixed;top:0;left:0;right:0;z-index:999990;background:linear-gradient(90deg,#b71c1c,#e63946,#b71c1c);height:38px;display:flex;align-items:center;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.3);font-family:'Inter','Segoe UI',sans-serif;">
+  <div style="display:flex;align-items:center;white-space:nowrap;animation:mahrajTickerScroll 28s linear infinite;padding-left:100%;">
+    <span style="color:#fff;font-size:13px;font-weight:600;margin-right:60px;display:inline-flex;align-items:center;gap:8px;">
+      <svg width="14" height="14" fill="#FFD700" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      Call Us: <a href="tel:+971545424920" style="color:#FFD700;text-decoration:none;font-weight:700;">+971 54 542 4920</a> &nbsp;|&nbsp; <a href="tel:+971522192226" style="color:#FFD700;text-decoration:none;font-weight:700;">+971 52 219 2226</a>
+    </span>
+    <span style="color:#fff;font-size:13px;font-weight:700;margin-right:60px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);padding:4px 16px;border-radius:20px;">
+      <svg width="14" height="14" fill="#FFD700" viewBox="0 0 24 24"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg>
+      UP TO 20% OFF ON ALL ITEMS &mdash; LIMITED TIME OFFER!
+    </span>
+    <span style="color:#fff;font-size:13px;font-weight:600;margin-right:60px;display:inline-flex;align-items:center;gap:8px;">
+      <svg width="14" height="14" fill="#FFD700" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+      Offer Ends In: <span id="mahraj-countdown" style="color:#FFD700;font-weight:800;font-size:14px;letter-spacing:1px;background:rgba(0,0,0,0.3);padding:2px 10px;border-radius:4px;">2:55:25</span>
+    </span>
+    <span style="color:#fff;font-size:13px;font-weight:600;margin-right:60px;display:inline-flex;align-items:center;gap:8px;">
+      <svg width="14" height="14" fill="#FFD700" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      Email: <a href="mailto:sales@mahrajindustries.com" style="color:#FFD700;text-decoration:none;font-weight:700;">sales@mahrajindustries.com</a>
+    </span>
+    <span style="color:#fff;font-size:13px;font-weight:600;margin-right:60px;display:inline-flex;align-items:center;gap:8px;">
+      <svg width="14" height="14" fill="#FFD700" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      Call Us: <a href="tel:+971545424920" style="color:#FFD700;text-decoration:none;font-weight:700;">+971 54 542 4920</a> &nbsp;|&nbsp; <a href="tel:+971522192226" style="color:#FFD700;text-decoration:none;font-weight:700;">+971 52 219 2226</a>
+    </span>
+    <span style="color:#fff;font-size:13px;font-weight:700;margin-right:60px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);padding:4px 16px;border-radius:20px;">
+      <svg width="14" height="14" fill="#FFD700" viewBox="0 0 24 24"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg>
+      UP TO 20% OFF ON ALL ITEMS &mdash; LIMITED TIME OFFER!
+    </span>
+    <span style="color:#fff;font-size:13px;font-weight:600;margin-right:60px;display:inline-flex;align-items:center;gap:8px;">
+      <svg width="14" height="14" fill="#FFD700" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+      Offer Ends In: <span class="mahraj-countdown-mirror" style="color:#FFD700;font-weight:800;font-size:14px;letter-spacing:1px;background:rgba(0,0,0,0.3);padding:2px 10px;border-radius:4px;">2:55:25</span>
+    </span>
   </div>
 </div>
 <style>
-@keyframes mahrajPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:0.85}}
-@keyframes mahrajTagGlow{0%,100%{background:rgba(230,57,70,0.15);color:#ff6b6b;border-color:rgba(230,57,70,0.4)}50%{background:rgba(230,57,70,0.35);color:#fff;border-color:rgba(230,57,70,0.8)}}
-.mahraj-loader-tag{display:inline-block;padding:6px 18px;border:1px solid rgba(230,57,70,0.3);border-radius:20px;color:#ff6b6b;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;animation:mahrajTagGlow 1.5s ease-in-out infinite;}
+@keyframes mahrajTickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+#mahraj-top-ticker{-webkit-font-smoothing:antialiased;}
+#mahraj-top-ticker a:hover{text-decoration:underline !important;}
+</style>
+<script>
+(function(){
+  var totalSeconds = 2*3600 + 55*60 + 25;
+  var storageKey = 'mahraj_countdown_end';
+  var stored = sessionStorage.getItem(storageKey);
+  var endTime;
+  if(stored){
+    endTime = parseInt(stored,10);
+  } else {
+    endTime = Date.now() + totalSeconds*1000;
+    sessionStorage.setItem(storageKey, endTime.toString());
+  }
+  function pad(n){return n<10?'0'+n:''+n;}
+  function updateCountdown(){
+    var remaining = Math.max(0, Math.floor((endTime - Date.now())/1000));
+    var h = Math.floor(remaining/3600);
+    var m = Math.floor((remaining%3600)/60);
+    var s = remaining%60;
+    var text = h+':'+pad(m)+':'+pad(s);
+    var el = document.getElementById('mahraj-countdown');
+    if(el) el.textContent = text;
+    var mirrors = document.querySelectorAll('.mahraj-countdown-mirror');
+    mirrors.forEach(function(mir){mir.textContent = text;});
+    if(remaining > 0) requestAnimationFrame(updateCountdown);
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', updateCountdown);
+  } else {
+    updateCountdown();
+  }
+})();
+</script>
+<!-- MAHRAJ TOP HEADLINE TICKER END -->
+
+
+<!-- MAHRAJ LOADING SCREEN START -->
+<div id="mahraj-loader" style="position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#0a0a0a 0%,#1a1a2e 50%,#0a0a0a 100%);z-index:999999;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity 0.8s cubic-bezier(0.4,0,0.2,1),transform 0.8s cubic-bezier(0.4,0,0.2,1);">
+  <div style="text-align:center;padding:20px;">
+    <div style="margin-bottom:20px;">
+      <img src="/wp-content/uploads/2025/10/new-logo.png" alt="Mahraj Industries" style="height:60px;width:auto;animation:mahrajLogoFade 2s ease-in-out infinite alternate;" />
+    </div>
+    <div style="margin-top:25px;width:180px;height:2px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden;margin-left:auto;margin-right:auto;position:relative;">
+      <div id="mahraj-loader-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#e63946,#ff6b35,#e63946);background-size:200% 100%;animation:mahrajBarShimmer 1.5s ease infinite;border-radius:3px;transition:width 0.15s ease-out;"></div>
+    </div>
+    <div style="margin-top:14px;color:rgba(255,255,255,0.35);font-family:'Inter',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;">Loading</div>
+  </div>
+</div>
+<style>
+@keyframes mahrajLogoFade{0%{opacity:0.6;transform:scale(0.97)}100%{opacity:1;transform:scale(1)}}
+@keyframes mahrajBarShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 </style>
 <script>
 (function(){
   var bar=document.getElementById('mahraj-loader-bar');
   var start=Date.now();
-  var duration=1800;
+  var duration=1200;
   function tick(){
     var elapsed=Date.now()-start;
     var pct=Math.min((elapsed/duration)*100,100);
@@ -1109,12 +1184,16 @@ body { padding-top:62px !important; }
   requestAnimationFrame(tick);
   function hideLoader(){
     var loader=document.getElementById('mahraj-loader');
-    if(loader){loader.style.opacity='0';setTimeout(function(){loader.style.display='none';},500);}
+    if(loader){
+      loader.style.opacity='0';
+      loader.style.transform='scale(1.02)';
+      setTimeout(function(){loader.style.display='none';},800);
+    }
   }
-  var maxWait=setTimeout(hideLoader,2000);
+  var maxWait=setTimeout(hideLoader,1800);
   window.addEventListener('load',function(){
     var elapsed=Date.now()-start;
-    var remaining=Math.max(1200-elapsed,0);
+    var remaining=Math.max(800-elapsed,0);
     clearTimeout(maxWait);
     setTimeout(hideLoader,remaining);
   });
@@ -1123,7 +1202,7 @@ body { padding-top:62px !important; }
 <!-- MAHRAJ LOADING SCREEN END -->
 <header data-elementor-type="header" class="elementor elementor-location-header" id="header_pop" style="position:fixed;top:0;left:0;right:0;z-index:99990;background:rgba(10,10,10,0.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(0,0,0,0.3);">
 <nav class="mahraj-navbar">
-  <a href="/" class="mahraj-logo"><img decoding="async" fetchpriority="high" src="/wp-content/uploads/2025/10/LOGO-INDUSTRIES.png" alt="Mahraj Industries" style="height:42px;width:auto;" /></a>
+  <a href="/" class="mahraj-logo"><img decoding="async" fetchpriority="high" src="/wp-content/uploads/2025/10/new-logo.png" alt="Mahraj Tents and Metal Industries LLC" style="height:50px;width:auto;" /></a>
   <ul class="mahraj-nav-links">
     <li><a href="/">Home</a></li>
     <li><a href="/about/">About Us</a></li>
@@ -1217,7 +1296,7 @@ body { padding-top:62px !important; }
 <div class="mahraj-mobile-overlay" id="mahrajOverlay" onclick="toggleMahrajMenu()"></div>
 <div class="mahraj-mobile-sidebar" id="mahrajSidebar">
   <div class="mahraj-mobile-header">
-    <a href="/"><img decoding="async" fetchpriority="high" src="/wp-content/uploads/2025/10/LOGO-INDUSTRIES.png" alt="Mahraj Industries" /></a>
+    <a href="/"><img decoding="async" fetchpriority="high" src="/wp-content/uploads/2025/10/new-logo.png" alt="Mahraj Tents and Metal Industries LLC" /></a>
     <button class="mahraj-mobile-close" onclick="toggleMahrajMenu()">&times;</button>
   </div>
   <div class="mahraj-mobile-nav">
@@ -1476,7 +1555,17 @@ They handled our project smoothly and delivered on time. Excellent service overa
 <img loading="lazy" data-lazyloaded="1" src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs=" decoding="async" class="mains-logos rs-grid-img " data-src="/wp-content/uploads/2025/06/8.png" title="" alt=""><noscript><img loading="lazy" decoding="async" class="mains-logos rs-grid-img " src="/wp-content/uploads/2025/06/8.png" title="" alt=""></noscript>
 </a></div>
 <span class="left-bottom-shape"></span></div></div></div><div class="rsaddon-slider-conf wpsisac-hide" data-conf="{&quot;slidesToShow&quot;:&quot;6&quot;,&quot;autoplaySpeed&quot;:3000,&quot;interval&quot;:3000,&quot;slidesToScroll&quot;:&quot;1&quot;,&quot;slider_autoplay&quot;:&quot;true&quot;,&quot;pauseOnHover&quot;:&quot;false&quot;,&quot;sliderDots&quot;:&quot;false&quot;,&quot;sliderNav&quot;:&quot;false&quot;,&quot;infinite&quot;:&quot;false&quot;,&quot;centerMode&quot;:&quot;false&quot;,&quot;col_lg&quot;:&quot;6&quot;,&quot;col_md&quot;:&quot;4&quot;,&quot;col_sm&quot;:&quot;4&quot;,&quot;col_xs&quot;:&quot;2&quot;}"></div></div> <script data-optimized="1" type="text/javascript">jQuery(document).ready(function(){jQuery('.rs-addon-slider-284490').each(function(index){var slider_id=jQuery(this).attr('id');var slider_conf=jQuery.parseJSON(jQuery(this).closest('.rsaddon-unique-slider').find('.rsaddon-slider-conf').attr('data-conf'));if(typeof(slider_id)!='undefined'&&slider_id!=''){jQuery('#'+slider_id).not('.slick-initialized').slick({slidesToShow:parseInt(slider_conf.col_lg),centerMode:(slider_conf.centerMode)=="true"?!0:!1,dots:(slider_conf.sliderDots)=="true"?!0:!1,arrows:(slider_conf.sliderNav)=="true"?!0:!1,autoplay:(slider_conf.slider_autoplay)=="true"?!0:!1,slidesToScroll:parseInt(slider_conf.slidesToScroll),centerPadding:'15px',autoplaySpeed:parseInt(slider_conf.autoplaySpeed),pauseOnHover:(slider_conf.pauseOnHover)=="true"?!0:!1,loop:!1,rtl:!1,responsive:[{breakpoint:1200,settings:{slidesToShow:parseInt(slider_conf.col_md),}},{breakpoint:992,settings:{slidesToShow:parseInt(slider_conf.col_sm),}},{breakpoint:768,settings:{arrows:!1,slidesToShow:parseInt(slider_conf.col_xs),}},]})}})})</script> </div></div><div class="elementor-element elementor-element-6679f33 elementor-widget elementor-widget-html" data-id="6679f33" data-element_type="widget" data-e-type="widget" data-widget_type="html.default"><div class="elementor-widget-container">
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="description" content="Frequently Asked Questions about Mahraj Industries, the leading tents supplier in UAE. Learn about our tensile shades, prefab cabins, benefits, uses, pricing, and why choose us for your projects in Dubai and across UAE."><meta name="keywords" content="tents supplier UAE, tensile shades Dubai, prefab cabins UAE, metal fabrication UAE, civil infrastructure UAE, Mahraj Industries FAQ"><title>FAQ - Mahraj Industries | Tents and Shades Supplier in UAE</title></head><body><div class="container"><h1>Frequently Asked Questions - Mahraj Industries</h1><div class="faq-section"><h2>About Mahraj Industries</h2>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="description" content="Frequently Asked Questions about Mahraj Industries, the leading tents supplier in UAE. Learn about our tensile shades, prefab cabins, benefits, uses, pricing, and why choose us for your projects in Dubai and across UAE."><meta name="keywords" content="tents supplier UAE, tensile shades Dubai, prefab cabins UAE, metal fabrication UAE, civil infrastructure UAE, Mahraj Industries FAQ"><title>FAQ - Mahraj Industries | Tents and Shades Supplier in UAE</title><style id="mahraj-ticker-fix">
+#header_pop, header[data-elementor-type="header"] { top:38px !important; }
+.mahraj-navbar { position: relative; }
+@media(max-width:767px){
+  #mahraj-top-ticker { height:32px; }
+  #mahraj-top-ticker div > div { font-size:11px !important; }
+  body { padding-top:94px !important; }
+  #header_pop, header[data-elementor-type="header"] { top:32px !important; }
+}
+</style>
+</head><body><div class="container"><h1>Frequently Asked Questions - Mahraj Industries</h1><div class="faq-section"><h2>About Mahraj Industries</h2>
 <details>
 <summary>What is Mahraj Industries?</summary><div class="answer">
 Mahraj Industries is a premier tents supplier in the UAE, specializing in innovative structures including tents, tensile shades, metal works, prefabricated cabins, and civil infrastructure solutions. Based in Dubai, we deliver durable, weather-resistant designs tailored for the UAE environment, ensuring quality, innovation, and trust in every project.</div>
@@ -1877,7 +1966,7 @@ Sat : 9:00am to 4:00pm</p></div></div></div></div></div></div></div></div></div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;">
       <!-- Col 1: About -->
       <div>
-        <img decoding="async" loading="lazy" src="/wp-content/uploads/2025/10/LOGO-INDUSTRIES.png" alt="Mahraj Industries" style="max-width:220px;margin-bottom:18px;" />
+        <img decoding="async" loading="lazy" src="/wp-content/uploads/2025/10/new-logo.png" alt="Mahraj Tents and Metal Industries LLC" style="max-width:260px;margin-bottom:18px;" />
         <p style="font-size:14px;line-height:1.7;color:#999;margin:0 0 20px;">Mahraj Industries is a UAE-based tents manufacturer, tents supplier, and tents fabricator providing tensile shades, modular cabins, metal works, and civil projects. Quality, reliability, and performance in every structure.</p>
         <div style="display:flex;gap:12px;margin-top:15px;">
           <a href="https://www.facebook.com/profile.php?id=61578032726877" target="_blank" rel="noopener" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;transition:all 0.3s;text-decoration:none;" onmouseover="this.style.background='#e63946'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">
