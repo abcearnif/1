@@ -2003,7 +2003,9 @@ function createPartnersGridSlider() {
   }
 
   wrap.appendChild(track);
-  partnersSection.querySelector('.e-con-inner').appendChild(wrap);
+  var faqWidget = partnersSection.querySelector('.elementor-element-6679f33');
+  var conInner = partnersSection.querySelector('.e-con-inner');
+  if (faqWidget && conInner) { conInner.insertBefore(wrap, faqWidget); } else if (conInner) { conInner.appendChild(wrap); }
 
   // Auto-slide pages
   var pageIndex = 0;
