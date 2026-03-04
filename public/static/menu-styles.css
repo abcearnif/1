@@ -40,7 +40,7 @@
 .mahraj-dropdown {
   position:absolute; top:100%; left:0; background:#1a1a1a; border:1px solid rgba(255,255,255,0.06);
   min-width:240px; border-radius:8px; padding:8px 0; opacity:0; visibility:hidden;
-  transform:translateY(10px); transition:all 0.25s ease; z-index:99999;
+  transform:translateY(10px); transition:all 0.25s ease; z-index:9999991;
   box-shadow:0 15px 40px rgba(0,0,0,0.5); max-height:400px; overflow-y:auto;
 }
 .mahraj-nav-links > li:hover > .mahraj-dropdown { opacity:1; visibility:visible; transform:translateY(0); }
@@ -55,7 +55,7 @@
 .mahraj-dropdown .mahraj-sub-parent > .mahraj-sub-dropdown {
   position:absolute; left:100%; top:0; background:#1a1a1a; border:1px solid rgba(255,255,255,0.06);
   min-width:220px; border-radius:8px; padding:8px 0; opacity:0; visibility:hidden;
-  transform:translateX(10px); transition:all 0.25s; z-index:99999;
+  transform:translateX(10px); transition:all 0.25s; z-index:9999992;
   box-shadow:0 15px 40px rgba(0,0,0,0.5); max-height:350px; overflow-y:auto;
 }
 .mahraj-dropdown .mahraj-sub-parent:hover > .mahraj-sub-dropdown { opacity:1; visibility:visible; transform:translateX(0); }
