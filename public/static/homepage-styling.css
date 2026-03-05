@@ -166,6 +166,47 @@
 }
 
 /* ==========================================================
+   DESKTOP FIX: Force full-width layout when images are hidden
+   The About section parent uses flex-direction:row from Elementor.
+   With the left image column hidden, the right column stays offset.
+   These rules force the content to fill the entire width properly.
+   Only targets desktop (min-width: 768px) to avoid touching mobile.
+   ========================================================== */
+@media (min-width: 768px) {
+  /* Main About section outer container - ensure full width and centering */
+  .elementor-element-490a6d4 {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* The row container that held image + text side by side */
+  .elementor-element-490a6d4 .elementor-element-cf18723 {
+    --flex-direction: column !important;
+    flex-direction: column !important;
+    --padding-top: 60px !important;
+    --padding-bottom: 60px !important;
+    padding-top: 60px !important;
+    padding-bottom: 60px !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+
+  /* The wrapper that contained the image column - now hidden, but ensure it collapses */
+  .elementor-element-490a6d4 .elementor-element-9b6caab {
+    display: none !important;
+  }
+
+  /* The About text column - force full width */
+  .elementor-element-490a6d4 .elementor-element-a304fab {
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    --flex-grow: 1 !important;
+    flex-grow: 1 !important;
+  }
+}
+
+/* ==========================================================
    SECTION 2: ABOUT MAHRAJ INDUSTRIES - Card Style
    ========================================================== */
 .elementor-element-a304fab {
