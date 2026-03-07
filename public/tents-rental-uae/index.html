@@ -73,97 +73,226 @@ tailwind.config = {
   "serviceType": "Tent Rental"
 }
 </script>
+<!-- MAHRAJ REDESIGNED MENU STYLES START -->
+<style id="mahraj-menu-redesign">
+.elementor-menu-toggle,.elementor-nav-menu--dropdown,.elementor-nav-menu__container{display:none!important}
+#header_pop{position:fixed!important;top:38px;left:0;right:0;z-index:99990!important;background:rgba(10,10,10,.95)!important;padding:0!important;margin:0!important}
+#header_pop .e-con-inner{padding:0!important}
+.mahraj-navbar{display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:10px 20px;position:relative}
+.mahraj-navbar .mahraj-logo img{height:42px;width:auto;display:block}
+.mahraj-navbar .mahraj-logo{text-decoration:none;flex-shrink:0}
+.mahraj-nav-links{display:flex;align-items:center;gap:0;list-style:none;margin:0;padding:0}
+.mahraj-nav-links>li{position:relative}
+.mahraj-nav-links>li>a{color:#e0e0e0;text-decoration:none;font-size:14px;font-weight:500;padding:12px 14px;display:flex;align-items:center;gap:4px;font-family:'Inter',sans-serif;white-space:nowrap}
+.mahraj-hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px;flex-direction:column;gap:5px;z-index:99999}
+.mahraj-hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px}
+.mahraj-cta-btn{background:linear-gradient(135deg,#e63946,#c62828);color:#fff!important;padding:8px 20px!important;border-radius:5px;font-size:13px!important;font-weight:600!important}
+.mahraj-mobile-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:99995}
+.mahraj-mobile-overlay.active{display:block;z-index:9999991}
+.mahraj-mobile-sidebar{position:fixed;top:0;right:-320px;width:300px;max-width:85vw;height:100%;background:#111;z-index:99996;transition:right .35s ease;overflow-y:auto;padding:0}
+.mahraj-mobile-sidebar.active{right:0;z-index:9999992}
+body{padding-top:100px!important}
+@media(max-width:1024px){.mahraj-nav-links,.mahraj-navbar>.mahraj-cta-btn{display:none!important}.mahraj-hamburger{display:flex!important}}
+@media(min-width:1025px){.mahraj-mobile-sidebar,.mahraj-mobile-overlay{display:none!important}}
+</style>
+<link rel="stylesheet" href="/static/menu-styles.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/static/menu-styles.css"></noscript>
+<!-- MAHRAJ REDESIGNED MENU STYLES END -->
+<style id="mahraj-ticker-fix">
+#header_pop, header[data-elementor-type="header"] { top:38px !important; }
+.mahraj-navbar { position: relative; }
+@media(max-width:767px){
+  #mahraj-top-ticker { height:32px; }
+  #mahraj-top-ticker div > div { font-size:11px !important; }
+  body { padding-top:94px !important; }
+  #header_pop, header[data-elementor-type="header"] { top:32px !important; }
+}
+</style>
 </head>
 <body class="font-sans bg-white text-dark-700 antialiased">
-
-<!-- TOP CONTACT BAR -->
-<div id="topBar" class="fixed top-0 left-0 right-0 z-[99999] bg-gradient-to-r from-brand-700 via-brand-500 to-brand-700 h-[38px] flex items-center overflow-hidden shadow-lg">
-  <div class="flex items-center whitespace-nowrap animate-ticker pl-[100%]">
-    <span class="text-white text-[13px] font-semibold mr-14 inline-flex items-center gap-2">
+<!-- MAHRAJ TOP HEADLINE TICKER START -->
+<div id="mahraj-top-ticker" style="position:fixed;top:0;left:0;right:0;z-index:999990;background:linear-gradient(90deg,#b71c1c,#e63946,#b71c1c);height:38px;display:flex;align-items:center;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.3);font-family:'Inter','Segoe UI',sans-serif;">
+  <div style="display:flex;align-items:center;white-space:nowrap;animation:mahrajTickerScroll 28s linear infinite;padding-left:100%;">
+    <span style="color:#fff;font-size:13px;font-weight:600;margin-right:60px;display:inline-flex;align-items:center;gap:8px;">
       <svg width="14" height="14" fill="#FFD700" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-      Call Us: <a href="tel:+971545424920" class="text-yellow-300 font-bold hover:underline">+971 54 542 4920</a> &nbsp;|&nbsp; <a href="tel:+971522192226" class="text-yellow-300 font-bold hover:underline">+971 52 219 2226</a>
+      Call Us: <a href="tel:+971545424920" style="color:#FFD700;text-decoration:none;font-weight:700;">+971 54 542 4920</a> &nbsp;|&nbsp; <a href="tel:+971522192226" style="color:#FFD700;text-decoration:none;font-weight:700;">+971 52 219 2226</a>
     </span>
-    <span class="text-white text-[13px] font-bold mr-14 inline-flex items-center gap-2 bg-white/15 px-4 py-1 rounded-full">
-      <svg width="14" height="14" fill="#FFD700" viewBox="0 0 24 24"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg>
+    <span style="color:#fff;font-size:13px;font-weight:700;margin-right:60px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);padding:4px 16px;border-radius:20px;">
+      <svg width="14" height="14" fill="#FFD700" viewBox="0 0 24 24"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg>
       UP TO 20% OFF ON ALL ITEMS &mdash; LIMITED TIME OFFER!
     </span>
-    <span class="text-white text-[13px] font-semibold mr-14 inline-flex items-center gap-2">
+    <span style="color:#fff;font-size:13px;font-weight:600;margin-right:60px;display:inline-flex;align-items:center;gap:8px;">
+      <svg width="14" height="14" fill="#FFD700" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+      Offer Ends In: <span id="mahraj-countdown" style="color:#FFD700;font-weight:800;font-size:14px;letter-spacing:1px;background:rgba(0,0,0,0.3);padding:2px 10px;border-radius:4px;">2:55:25</span>
+    </span>
+    <span style="color:#fff;font-size:13px;font-weight:600;margin-right:60px;display:inline-flex;align-items:center;gap:8px;">
       <svg width="14" height="14" fill="#FFD700" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-      Email: <a href="mailto:sales@mahrajindustries.com" class="text-yellow-300 font-bold hover:underline">sales@mahrajindustries.com</a>
+      Email: <a href="mailto:sales@mahrajindustries.com" style="color:#FFD700;text-decoration:none;font-weight:700;">sales@mahrajindustries.com</a>
     </span>
-    <span class="text-white text-[13px] font-semibold mr-14 inline-flex items-center gap-2">
+    <span style="color:#fff;font-size:13px;font-weight:600;margin-right:60px;display:inline-flex;align-items:center;gap:8px;">
       <svg width="14" height="14" fill="#FFD700" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-      Call Us: <a href="tel:+971545424920" class="text-yellow-300 font-bold hover:underline">+971 54 542 4920</a> &nbsp;|&nbsp; <a href="tel:+971522192226" class="text-yellow-300 font-bold hover:underline">+971 52 219 2226</a>
+      Call Us: <a href="tel:+971545424920" style="color:#FFD700;text-decoration:none;font-weight:700;">+971 54 542 4920</a> &nbsp;|&nbsp; <a href="tel:+971522192226" style="color:#FFD700;text-decoration:none;font-weight:700;">+971 52 219 2226</a>
     </span>
-    <span class="text-white text-[13px] font-bold mr-14 inline-flex items-center gap-2 bg-white/15 px-4 py-1 rounded-full">UP TO 20% OFF ON ALL ITEMS &mdash; LIMITED TIME OFFER!</span>
+    <span style="color:#fff;font-size:13px;font-weight:700;margin-right:60px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);padding:4px 16px;border-radius:20px;">
+      <svg width="14" height="14" fill="#FFD700" viewBox="0 0 24 24"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg>
+      UP TO 20% OFF ON ALL ITEMS &mdash; LIMITED TIME OFFER!
+    </span>
+    <span style="color:#fff;font-size:13px;font-weight:600;margin-right:60px;display:inline-flex;align-items:center;gap:8px;">
+      <svg width="14" height="14" fill="#FFD700" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+      Offer Ends In: <span class="mahraj-countdown-mirror" style="color:#FFD700;font-weight:800;font-size:14px;letter-spacing:1px;background:rgba(0,0,0,0.3);padding:2px 10px;border-radius:4px;">2:55:25</span>
+    </span>
   </div>
 </div>
-<style>@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}.animate-ticker{animation:ticker 28s linear infinite;}</style>
+<style>
+@keyframes mahrajTickerScroll{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
+#mahraj-top-ticker{-webkit-font-smoothing:antialiased;}
+#mahraj-top-ticker a:hover{text-decoration:underline !important;}
+</style>
+<script>
+(function(){
+  var totalSeconds = 2*3600 + 55*60 + 25;
+  var storageKey = 'mahraj_countdown_end';
+  var stored = sessionStorage.getItem(storageKey);
+  var endTime;
+  if(stored){
+    endTime = parseInt(stored,10);
+  } else {
+    endTime = Date.now() + totalSeconds*1000;
+    sessionStorage.setItem(storageKey, endTime.toString());
+  }
+  function pad(n){return n<10?'0'+n:''+n;}
+  function updateCountdown(){
+    var remaining = Math.max(0, Math.floor((endTime - Date.now())/1000));
+    var h = Math.floor(remaining/3600);
+    var m = Math.floor((remaining%3600)/60);
+    var s = remaining%60;
+    var text = h+':'+pad(m)+':'+pad(s);
+    var el = document.getElementById('mahraj-countdown');
+    if(el) el.textContent = text;
+    var mirrors = document.querySelectorAll('.mahraj-countdown-mirror');
+    mirrors.forEach(function(mir){mir.textContent = text;});
+    if(remaining > 0) setTimeout(updateCountdown, 1000);
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', updateCountdown);
+  } else {
+    updateCountdown();
+  }
+})();
+</script>
+<!-- MAHRAJ TOP HEADLINE TICKER END -->
 
-<!-- HEADER -->
-<header class="fixed top-[38px] left-0 right-0 z-[9999] bg-dark-900/95 backdrop-blur-xl shadow-2xl">
-  <nav class="max-w-7xl mx-auto px-5 py-2.5 flex items-center justify-between">
-    <a href="/" class="flex-shrink-0"><img src="/wp-content/uploads/2025/10/new-logo.png" alt="Mahraj Tents and Metal Industries LLC" class="h-[46px] w-auto"></a>
-    <ul class="hidden lg:flex items-center gap-0">
-      <li><a href="/" class="text-gray-300 hover:text-brand-500 text-sm font-medium px-3.5 py-3 transition-colors">Home</a></li>
-      <li><a href="/about/" class="text-gray-300 hover:text-brand-500 text-sm font-medium px-3.5 py-3 transition-colors">About Us</a></li>
-      <li class="relative group">
-        <a href="/our-services/" class="text-gray-300 hover:text-brand-500 text-sm font-medium px-3.5 py-3 transition-colors inline-flex items-center gap-1">Services &amp; Products <svg class="w-3 h-3 transition-transform group-hover:rotate-180" fill="currentColor" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg></a>
-        <div class="absolute top-full left-0 bg-dark-900 border border-white/5 min-w-[250px] rounded-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-200 shadow-2xl z-50">
-          <a href="/" class="block px-5 py-2.5 text-gray-400 hover:text-brand-500 hover:bg-brand-500/5 text-sm transition-all">Tents Manufacturer/Supplier</a>
-          <a href="/tents-rental-uae/" class="block px-5 py-2.5 text-gray-400 hover:text-brand-500 hover:bg-brand-500/5 text-sm transition-all">Tents Rental</a>
-          <a href="/events-managment/" class="block px-5 py-2.5 text-gray-400 hover:text-brand-500 hover:bg-brand-500/5 text-sm transition-all">Events Management</a>
-          <a href="/car-parking-shades-uae/" class="block px-5 py-2.5 text-gray-400 hover:text-brand-500 hover:bg-brand-500/5 text-sm transition-all">Car Parking Shades</a>
-          <a href="/tensile-shades-uae/" class="block px-5 py-2.5 text-gray-400 hover:text-brand-500 hover:bg-brand-500/5 text-sm transition-all">Tensile Shades</a>
-          <a href="/steel-works-uae/" class="block px-5 py-2.5 text-gray-400 hover:text-brand-500 hover:bg-brand-500/5 text-sm transition-all">Steel &amp; Metal Works</a>
-          <a href="/civil-works-uae/" class="block px-5 py-2.5 text-gray-400 hover:text-brand-500 hover:bg-brand-500/5 text-sm transition-all">Civil Works</a>
-        </div>
-      </li>
-      <li><a href="/tents-rental-uae/" class="text-brand-500 text-sm font-medium px-3.5 py-3">Tents Rental</a></li>
-      <li><a href="/projects-clients/" class="text-gray-300 hover:text-brand-500 text-sm font-medium px-3.5 py-3 transition-colors">Projects</a></li>
-      <li><a href="/our-team/" class="text-gray-300 hover:text-brand-500 text-sm font-medium px-3.5 py-3 transition-colors">Our Team</a></li>
-      <li><a href="/events-managment/" class="text-gray-300 hover:text-brand-500 text-sm font-medium px-3.5 py-3 transition-colors">Events</a></li>
-      <li><a href="/contact-us/" class="ml-3 bg-gradient-to-r from-brand-500 to-brand-600 text-white px-5 py-2 rounded-md text-sm font-semibold hover:shadow-lg hover:shadow-brand-500/30 hover:-translate-y-0.5 transition-all">Contact Us</a></li>
-    </ul>
-    <button id="mobileMenuBtn" class="lg:hidden flex flex-col gap-[5px] p-2" onclick="toggleMobileMenu()">
-      <span class="block w-6 h-0.5 bg-white rounded transition-all"></span>
-      <span class="block w-6 h-0.5 bg-white rounded transition-all"></span>
-      <span class="block w-6 h-0.5 bg-white rounded transition-all"></span>
-    </button>
-  </nav>
-</header>
-
-<!-- MOBILE MENU -->
-<div id="mobileOverlay" class="fixed inset-0 bg-black/60 z-[9998] hidden backdrop-blur-sm" onclick="toggleMobileMenu()"></div>
-<div id="mobileSidebar" class="fixed top-0 -right-[320px] w-[300px] max-w-[85vw] h-full bg-dark-900 z-[9999] transition-all duration-300 overflow-y-auto shadow-2xl">
-  <div class="flex items-center justify-between p-4 border-b border-white/10">
-    <a href="/"><img src="/wp-content/uploads/2025/10/new-logo.png" alt="Mahraj Industries" class="h-8 w-auto"></a>
-    <button onclick="toggleMobileMenu()" class="text-white text-2xl w-9 h-9 flex items-center justify-center rounded-full hover:bg-brand-500/20 transition-colors">&times;</button>
+<!-- MAHRAJ LOADING SCREEN START -->
+<div id="mahraj-loader" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#0a0a0a;z-index:999999;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+  <div style="text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+    <img src="/wp-content/uploads/2025/10/new-logo.png" alt="Mahraj Industries" width="180" height="49" style="height:50px;width:auto;display:block;margin:0 auto;" />
+    <div style="margin-top:14px;width:140px;height:2px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;">
+      <div id="mahraj-loader-bar" style="width:0%;height:100%;background:#e63946;border-radius:2px;transition:width 0.1s linear;"></div>
+    </div>
+    <div style="margin-top:10px;color:rgba(230,57,70,0.85);font-family:Inter,sans-serif;font-size:10px;letter-spacing:1.5px;font-weight:600;">QUALITY, AFFORDABLE 24/7 SUPPORT</div>
   </div>
-  <nav class="py-3">
-    <a href="/" class="block px-5 py-3 text-gray-300 hover:text-brand-500 text-[15px] border-b border-white/5 transition-colors">Home</a>
-    <a href="/about/" class="block px-5 py-3 text-gray-300 hover:text-brand-500 text-[15px] border-b border-white/5 transition-colors">About Us</a>
-    <a href="/our-services/" class="block px-5 py-3 text-gray-300 hover:text-brand-500 text-[15px] border-b border-white/5 transition-colors">Services &amp; Products</a>
-    <a href="/tents-rental-uae/" class="block px-5 py-3 text-brand-500 font-semibold text-[15px] border-b border-white/5">Tents Rental</a>
-    <a href="/projects-clients/" class="block px-5 py-3 text-gray-300 hover:text-brand-500 text-[15px] border-b border-white/5 transition-colors">Projects &amp; Clients</a>
-    <a href="/our-team/" class="block px-5 py-3 text-gray-300 hover:text-brand-500 text-[15px] border-b border-white/5 transition-colors">Our Team</a>
-    <a href="/events-managment/" class="block px-5 py-3 text-gray-300 hover:text-brand-500 text-[15px] border-b border-white/5 transition-colors">Events Management</a>
-    <div class="px-5 pt-5 pb-3">
-      <a href="/contact-us/" class="block text-center bg-gradient-to-r from-brand-500 to-brand-600 text-white py-3 rounded-lg font-semibold text-sm hover:shadow-lg transition-all">Contact Us</a>
-    </div>
-    <div class="px-5 py-2 space-y-2.5 text-sm text-gray-400">
-      <a href="tel:+971545424920" class="flex items-center gap-2 hover:text-brand-500 transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> +971 54 542 4920</a>
-      <a href="mailto:sales@mahrajindustries.com" class="flex items-center gap-2 hover:text-brand-500 transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> sales@mahrajindustries.com</a>
-    </div>
-  </nav>
 </div>
 <script>
-function toggleMobileMenu(){
-  document.getElementById('mobileOverlay').classList.toggle('hidden');
-  var sb=document.getElementById('mobileSidebar');
-  sb.style.right=sb.style.right==='0px'?'-320px':'0px';
+!function(){
+  var loader=document.getElementById('mahraj-loader');
+  var bar=document.getElementById('mahraj-loader-bar');
+  var startTime=Date.now();
+  var duration=3000;
+  function animate(){
+    var elapsed=Date.now()-startTime;
+    var progress=Math.min((elapsed/duration)*100,100);
+    if(bar)bar.style.width=progress+'%';
+    if(elapsed<duration){
+      requestAnimationFrame(animate);
+    } else {
+      if(loader){
+        loader.style.opacity='0';
+        loader.style.transition='opacity 0.3s';
+        setTimeout(function(){loader.style.display='none';},300);
+      }
+    }
+  }
+  animate();
+}();
+</script>
+<!-- MAHRAJ LOADING SCREEN END -->
+<header data-elementor-type="header" class="elementor elementor-location-header" id="header_pop" style="position:fixed;top:0;left:0;right:0;z-index:99990;background:rgba(10,10,10,0.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(0,0,0,0.3);">
+<nav class="mahraj-navbar">
+  <a href="/" class="mahraj-logo"><img decoding="async" fetchpriority="high" loading="eager" src="/wp-content/uploads/2025/10/new-logo.png" alt="Mahraj Tents and Metal Industries LLC" width="184" height="50" style="height:50px;width:auto;" /></a>
+    <ul class="mahraj-nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/about/">About Us</a></li>
+    <li>
+      <a href="/our-services/">Services &amp; Products <span class="mahraj-arrow">&#9660;</span></a>
+      <div class="mahraj-dropdown">
+        <a href="/">Tents Manufacturer/Supplier</a>
+        <a href="/tents-rental-uae/">Tents Rental</a>
+        <a href="/events-managment/">Events Management</a>
+        <a href="/car-parking-shades-uae/">Car Parking Shades</a>
+        <a href="/tensile-shades-uae/">Tensile Shades</a>
+        <a href="/steel-works-uae/">Steel &amp; Metal Works</a>
+        <a href="/civil-works-uae/">Civil Works</a>
+      </div>
+    </li>
+    <li><a href="/projects-clients/">Projects &amp; Clients</a></li>
+    <li><a href="/our-team/">Our Team</a></li>
+    <li><a href="/contact-us/" class="mahraj-cta-btn">Contact Us</a></li>
+  </ul>
+  <button class="mahraj-hamburger" onclick="toggleMahrajMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+</header>
+
+<!-- Mobile Sidebar -->
+<div class="mahraj-mobile-overlay" id="mahrajOverlay" onclick="toggleMahrajMenu()"></div>
+<div class="mahraj-mobile-sidebar" id="mahrajSidebar">
+  <div class="mahraj-mobile-header">
+    <a href="/"><img decoding="async" fetchpriority="high" src="/wp-content/uploads/2025/10/new-logo.png" alt="Mahraj Tents and Metal Industries LLC" /></a>
+    <button class="mahraj-mobile-close" onclick="toggleMahrajMenu()">&times;</button>
+  </div>
+    <div class="mahraj-mobile-nav">
+    <a href="/" class="mahraj-m-item">Home</a>
+    <a href="/about/" class="mahraj-m-item">About Us</a>
+    <div>
+      <div style="display:flex;align-items:center;">
+        <a href="/our-services/" class="mahraj-m-item" style="flex:1;">Services &amp; Products</a>
+        <button class="mahraj-m-toggle" onclick="toggleMahrajSub(this)" style="margin-right:15px;">&#9660;</button>
+      </div>
+      <div class="mahraj-m-sub">
+        <a href="/">Tents Manufacturer/Supplier</a>
+        <a href="/tents-rental-uae/">Tents Rental</a>
+        <a href="/events-managment/">Events Management</a>
+        <a href="/car-parking-shades-uae/">Car Parking Shades</a>
+        <a href="/tensile-shades-uae/">Tensile Shades</a>
+        <a href="/steel-works-uae/">Steel &amp; Metal Works</a>
+        <a href="/civil-works-uae/">Civil Works</a>
+      </div>
+    </div>
+    <a href="/projects-clients/" class="mahraj-m-item">Projects &amp; Clients</a>
+    <a href="/our-team/" class="mahraj-m-item">Our Team</a>
+    <a href="/contact-us/" class="mahraj-m-item" style="color:#e63946;">Contact Us</a>
+  </div>
+  <div class="mahraj-mobile-contact">
+    <a href="tel:+971545424920"><svg width="16" height="16" fill="#e63946" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> +971 54 542 4920</a>
+    <a href="mailto:sales@mahrajindustries.com"><svg width="16" height="16" fill="#e63946" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> sales@mahrajindustries.com</a>
+    <a href="/wp-content/uploads/2025/10/Mahraj-Industries_llc.pdf" target="_blank" class="mahraj-m-cta">Download Brochure</a>
+  </div>
+</div>
+<script>
+function toggleMahrajMenu(){
+  document.getElementById('mahrajSidebar').classList.toggle('active');
+  document.getElementById('mahrajOverlay').classList.toggle('active');
+  document.querySelector('.mahraj-hamburger').classList.toggle('active');
+  document.body.style.overflow=document.getElementById('mahrajSidebar').classList.contains('active')?'hidden':'';
+}
+function toggleMahrajSub(btn){
+  btn.classList.toggle('open');
+  var sub=btn.closest('div').querySelector(':scope > .mahraj-m-sub') || btn.parentElement.nextElementSibling;
+  if(sub && sub.classList.contains('mahraj-m-sub')){sub.classList.toggle('open');}
 }
 </script>
+
 
 <div class="pt-[100px]">
 
@@ -1557,5 +1686,135 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 </div><!-- end pt-[100px] wrapper -->
+<!-- MAHRAJ BEAUTIFUL CONTACT POPUPS START -->
+<style id="mahraj-contact-popups-css">
+.mahraj-float-btns{position:fixed;bottom:25px;left:25px;z-index:99999999;display:flex;flex-direction:column;gap:12px;align-items:flex-start;}
+.mahraj-float-btn{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);box-shadow:0 4px 15px rgba(0,0,0,.25);border:none;outline:none;position:relative;}
+.mahraj-float-btn:hover{transform:scale(1.1);box-shadow:0 6px 25px rgba(0,0,0,.35);}
+.mahraj-float-btn.whatsapp-btn{background:linear-gradient(135deg,#25D366,#128C7E);}
+.mahraj-float-btn.call-btn{background:linear-gradient(135deg,#e63946,#c62828);}
+.mahraj-float-btn svg{pointer-events:none;}
+.mahraj-float-btn .mahraj-btn-pulse{position:absolute;width:100%;height:100%;border-radius:50%;animation:mahrajPulse 2s ease-out infinite;pointer-events:none;}
+.mahraj-float-btn.whatsapp-btn .mahraj-btn-pulse{background:rgba(37,211,102,.3);}
+.mahraj-float-btn.call-btn .mahraj-btn-pulse{background:rgba(230,57,70,.3);}
+@keyframes mahrajPulse{0%{transform:scale(1);opacity:.6;}100%{transform:scale(1.8);opacity:0;}}
+
+/* Call Popup */
+.mahraj-call-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:999999990;align-items:center;justify-content:center;}
+.mahraj-call-overlay.active{display:flex;}
+.mahraj-call-popup{background:#fff;border-radius:20px;padding:0;max-width:380px;width:90%;box-shadow:0 25px 60px rgba(0,0,0,.3);animation:mahrajPopIn .35s cubic-bezier(.4,0,.2,1);overflow:hidden;}
+@keyframes mahrajPopIn{from{opacity:0;transform:scale(.85) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.mahraj-call-popup-header{background:linear-gradient(135deg,#e63946,#c62828);padding:28px 24px 22px;text-align:center;position:relative;}
+.mahraj-call-popup-header::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:20px;background:#fff;border-radius:20px 20px 0 0;}
+.mahraj-call-popup-avatar{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;border:3px solid rgba(255,255,255,.3);}
+.mahraj-call-popup-header h3{color:#fff;font-size:20px;font-weight:700;margin:0 0 4px;font-family:'Inter',sans-serif;}
+.mahraj-call-popup-header p{color:rgba(255,255,255,.85);font-size:13px;margin:0;font-family:'Inter',sans-serif;}
+.mahraj-call-popup-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);padding:5px 14px;border-radius:20px;margin-top:10px;}
+.mahraj-call-popup-badge span{color:#fff;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;}
+.mahraj-call-popup-badge .mahraj-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:mahrajDotBlink 1.5s ease-in-out infinite;}
+@keyframes mahrajDotBlink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.mahraj-call-popup-body{padding:24px 24px 20px;text-align:center;}
+.mahraj-call-popup-body p{color:#555;font-size:14px;line-height:1.6;margin:0 0 20px;font-family:'Inter',sans-serif;}
+.mahraj-call-number-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;border-radius:12px;text-decoration:none;font-size:15px;font-weight:700;transition:all .2s;margin-bottom:10px;font-family:'Inter',sans-serif;border:none;cursor:pointer;}
+.mahraj-call-number-btn.primary{background:linear-gradient(135deg,#e63946,#c62828);color:#fff;box-shadow:0 4px 15px rgba(230,57,70,.3);}
+.mahraj-call-number-btn.primary:hover{transform:translateY(-2px);box-shadow:0 6px 25px rgba(230,57,70,.4);}
+.mahraj-call-number-btn.secondary{background:#f5f5f5;color:#333;}
+.mahraj-call-number-btn.secondary:hover{background:#eee;transform:translateY(-2px);}
+.mahraj-call-popup-close{position:absolute;top:12px;right:14px;background:rgba(255,255,255,.2);border:none;color:#fff;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;line-height:1;}
+.mahraj-call-popup-close:hover{background:rgba(255,255,255,.35);transform:rotate(90deg);}
+
+/* WhatsApp Popup */
+.mahraj-wa-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:999999990;align-items:center;justify-content:center;}
+.mahraj-wa-overlay.active{display:flex;}
+.mahraj-wa-popup{background:#fff;border-radius:20px;padding:0;max-width:380px;width:90%;box-shadow:0 25px 60px rgba(0,0,0,.3);animation:mahrajPopIn .35s cubic-bezier(.4,0,.2,1);overflow:hidden;}
+.mahraj-wa-popup-header{background:linear-gradient(135deg,#25D366,#128C7E);padding:28px 24px 22px;text-align:center;position:relative;}
+.mahraj-wa-popup-header::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:20px;background:#fff;border-radius:20px 20px 0 0;}
+.mahraj-wa-popup-header h3{color:#fff;font-size:20px;font-weight:700;margin:0 0 4px;font-family:'Inter',sans-serif;}
+.mahraj-wa-popup-header p{color:rgba(255,255,255,.85);font-size:13px;margin:0;font-family:'Inter',sans-serif;}
+.mahraj-wa-popup-body{padding:24px 24px 20px;text-align:center;}
+.mahraj-wa-popup-body p{color:#555;font-size:14px;line-height:1.6;margin:0 0 20px;font-family:'Inter',sans-serif;}
+.mahraj-wa-chat-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;border-radius:12px;text-decoration:none;font-size:15px;font-weight:700;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;box-shadow:0 4px 15px rgba(37,211,102,.3);transition:all .2s;font-family:'Inter',sans-serif;border:none;cursor:pointer;}
+.mahraj-wa-chat-btn:hover{transform:translateY(-2px);box-shadow:0 6px 25px rgba(37,211,102,.4);color:#fff;text-decoration:none;}
+.mahraj-wa-popup-close{position:absolute;top:12px;right:14px;background:rgba(255,255,255,.2);border:none;color:#fff;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;line-height:1;}
+.mahraj-wa-popup-close:hover{background:rgba(255,255,255,.35);transform:rotate(90deg);}
+.mahraj-float-btn .mahraj-tooltip{position:absolute;left:calc(100% + 10px);background:#333;color:#fff;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:all .2s;font-family:'Inter',sans-serif;}
+.mahraj-float-btn:hover .mahraj-tooltip{opacity:1;}
+</style>
+
+<!-- Floating Buttons -->
+<div class="mahraj-float-btns">
+  <div class="mahraj-float-btn whatsapp-btn" onclick="openMahrajWaPopup()" title="WhatsApp">
+    <div class="mahraj-btn-pulse"></div>
+    <svg width="28" height="28" fill="#fff" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="mahraj-tooltip">Chat on WhatsApp</span>
+  </div>
+  <div class="mahraj-float-btn call-btn" onclick="openMahrajCallPopup()" title="Call Us">
+    <div class="mahraj-btn-pulse"></div>
+    <svg width="24" height="24" fill="#fff" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+    <span class="mahraj-tooltip">Call Us Now</span>
+  </div>
+</div>
+
+<!-- Call Popup -->
+<div class="mahraj-call-overlay" id="mahrajCallOverlay" onclick="if(event.target===this)closeMahrajCallPopup();">
+  <div class="mahraj-call-popup">
+    <div class="mahraj-call-popup-header">
+      <button class="mahraj-call-popup-close" onclick="closeMahrajCallPopup()">&times;</button>
+      <div class="mahraj-call-popup-avatar">
+        <svg width="34" height="34" fill="#fff" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      </div>
+      <h3>Contact Mahraj Industries</h3>
+      <p>We're here to help with your project</p>
+      <div class="mahraj-call-popup-badge">
+        <span class="mahraj-dot"></span>
+        <span>24/7 Available</span>
+      </div>
+    </div>
+    <div class="mahraj-call-popup-body">
+      <p>Speak directly with our team for quotes, consultations, or project inquiries. We're just one call away!</p>
+      <a href="tel:+971545424920" class="mahraj-call-number-btn primary">
+        <svg width="20" height="20" fill="#fff" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        +971 54 542 4920
+      </a>
+      <a href="tel:+971522192226" class="mahraj-call-number-btn secondary">
+        <svg width="20" height="20" fill="#333" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        +971 52 219 2226
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- WhatsApp Popup -->
+<div class="mahraj-wa-overlay" id="mahrajWaOverlay" onclick="if(event.target===this)closeMahrajWaPopup();">
+  <div class="mahraj-wa-popup">
+    <div class="mahraj-wa-popup-header">
+      <button class="mahraj-wa-popup-close" onclick="closeMahrajWaPopup()">&times;</button>
+      <div class="mahraj-call-popup-avatar">
+        <svg width="34" height="34" fill="#fff" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </div>
+      <h3>Chat with Us</h3>
+      <p>Get instant response on WhatsApp</p>
+      <div class="mahraj-call-popup-badge">
+        <span class="mahraj-dot"></span>
+        <span>Online Now</span>
+      </div>
+    </div>
+    <div class="mahraj-wa-popup-body">
+      <p>Send us a message for quick quotes, project details, or any questions. We typically respond within minutes!</p>
+      <a href="https://wa.me/971545424920?text=Hello%20Mahraj%20Tents%20and%20Metal%20Works%20Industries%20LLC%0AWould%20like%20to%20have%20an%20inquiry" target="_blank" rel="noopener" class="mahraj-wa-chat-btn">
+        <svg width="20" height="20" fill="#fff" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Start WhatsApp Chat
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+function openMahrajCallPopup(){document.getElementById('mahrajCallOverlay').classList.add('active');document.body.style.overflow='hidden';}
+function closeMahrajCallPopup(){document.getElementById('mahrajCallOverlay').classList.remove('active');document.body.style.overflow='';}
+function openMahrajWaPopup(){document.getElementById('mahrajWaOverlay').classList.add('active');document.body.style.overflow='hidden';}
+function closeMahrajWaPopup(){document.getElementById('mahrajWaOverlay').classList.remove('active');document.body.style.overflow='';}
+</script>
+<!-- MAHRAJ BEAUTIFUL CONTACT POPUPS END -->
 </body>
 </html>

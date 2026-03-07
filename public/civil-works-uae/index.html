@@ -395,25 +395,71 @@ body{padding-top:100px!important}
   var storageKey = 'mahraj_countdown_end';
   var stored = sessionStorage.getItem(storageKey);
   var endTime;
-  if(stored){ endTime = parseInt(stored,10); } else { endTime = Date.now() + totalSeconds*1000; sessionStorage.setItem(storageKey, endTime.toString()); }
+  if(stored){
+    endTime = parseInt(stored,10);
+  } else {
+    endTime = Date.now() + totalSeconds*1000;
+    sessionStorage.setItem(storageKey, endTime.toString());
+  }
   function pad(n){return n<10?'0'+n:''+n;}
   function updateCountdown(){
     var remaining = Math.max(0, Math.floor((endTime - Date.now())/1000));
-    var h = Math.floor(remaining/3600); var m = Math.floor((remaining%3600)/60); var s = remaining%60;
+    var h = Math.floor(remaining/3600);
+    var m = Math.floor((remaining%3600)/60);
+    var s = remaining%60;
     var text = h+':'+pad(m)+':'+pad(s);
-    var el = document.getElementById('mahraj-countdown'); if(el) el.textContent = text;
-    var mirrors = document.querySelectorAll('.mahraj-countdown-mirror'); mirrors.forEach(function(mir){mir.textContent = text;});
+    var el = document.getElementById('mahraj-countdown');
+    if(el) el.textContent = text;
+    var mirrors = document.querySelectorAll('.mahraj-countdown-mirror');
+    mirrors.forEach(function(mir){mir.textContent = text;});
     if(remaining > 0) setTimeout(updateCountdown, 1000);
   }
-  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', updateCountdown); } else { updateCountdown(); }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', updateCountdown);
+  } else {
+    updateCountdown();
+  }
 })();
 </script>
 <!-- MAHRAJ TOP HEADLINE TICKER END -->
 
-<!-- HEADER (Same as main page) -->
+<!-- MAHRAJ LOADING SCREEN START -->
+<div id="mahraj-loader" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#0a0a0a;z-index:999999;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+  <div style="text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+    <img src="/wp-content/uploads/2025/10/new-logo.png" alt="Mahraj Industries" width="180" height="49" style="height:50px;width:auto;display:block;margin:0 auto;" />
+    <div style="margin-top:14px;width:140px;height:2px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;">
+      <div id="mahraj-loader-bar" style="width:0%;height:100%;background:#e63946;border-radius:2px;transition:width 0.1s linear;"></div>
+    </div>
+    <div style="margin-top:10px;color:rgba(230,57,70,0.85);font-family:Inter,sans-serif;font-size:10px;letter-spacing:1.5px;font-weight:600;">QUALITY, AFFORDABLE 24/7 SUPPORT</div>
+  </div>
+</div>
+<script>
+!function(){
+  var loader=document.getElementById('mahraj-loader');
+  var bar=document.getElementById('mahraj-loader-bar');
+  var startTime=Date.now();
+  var duration=3000;
+  function animate(){
+    var elapsed=Date.now()-startTime;
+    var progress=Math.min((elapsed/duration)*100,100);
+    if(bar)bar.style.width=progress+'%';
+    if(elapsed<duration){
+      requestAnimationFrame(animate);
+    } else {
+      if(loader){
+        loader.style.opacity='0';
+        loader.style.transition='opacity 0.3s';
+        setTimeout(function(){loader.style.display='none';},300);
+      }
+    }
+  }
+  animate();
+}();
+</script>
+<!-- MAHRAJ LOADING SCREEN END -->
 <header data-elementor-type="header" class="elementor elementor-location-header" id="header_pop" style="position:fixed;top:0;left:0;right:0;z-index:99990;background:rgba(10,10,10,0.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(0,0,0,0.3);">
 <nav class="mahraj-navbar">
-  <a href="/" class="mahraj-logo"><img decoding="async" fetchpriority="high" loading="eager" src="/wp-content/uploads/2025/10/new-logo.png" alt="Mahraj Tents and Metal Industries LLC - Civil Work Contractor UAE" width="184" height="50" style="height:50px;width:auto;" /></a>
+  <a href="/" class="mahraj-logo"><img decoding="async" fetchpriority="high" loading="eager" src="/wp-content/uploads/2025/10/new-logo.png" alt="Mahraj Tents and Metal Industries LLC" width="184" height="50" style="height:50px;width:auto;" /></a>
     <ul class="mahraj-nav-links">
     <li><a href="/">Home</a></li>
     <li><a href="/about/">About Us</a></li>
@@ -439,7 +485,7 @@ body{padding-top:100px!important}
 </nav>
 </header>
 
-<!-- Mobile Sidebar (Same as main page) -->
+<!-- Mobile Sidebar -->
 <div class="mahraj-mobile-overlay" id="mahrajOverlay" onclick="toggleMahrajMenu()"></div>
 <div class="mahraj-mobile-sidebar" id="mahrajSidebar">
   <div class="mahraj-mobile-header">
@@ -487,6 +533,13 @@ function toggleMahrajSub(btn){
   if(sub && sub.classList.contains('mahraj-m-sub')){sub.classList.toggle('open');}
 }
 </script>
+
+
+<!-- HEADER (Same as main page) -->
+
+
+<!-- Mobile Sidebar (Same as main page) -->
+
 
 <!-- ============================================================ -->
 <!-- HERO SECTION - Same style as home page with scrolling images -->
@@ -926,4 +979,134 @@ function toggleMahrajSub(btn){
 
 <!-- Lazy load stylesheet -->
 <link rel="stylesheet" href="/static/litespeed-ucss.css" media="print" onload="this.media='all'">
+<!-- MAHRAJ BEAUTIFUL CONTACT POPUPS START -->
+<style id="mahraj-contact-popups-css">
+.mahraj-float-btns{position:fixed;bottom:25px;left:25px;z-index:99999999;display:flex;flex-direction:column;gap:12px;align-items:flex-start;}
+.mahraj-float-btn{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);box-shadow:0 4px 15px rgba(0,0,0,.25);border:none;outline:none;position:relative;}
+.mahraj-float-btn:hover{transform:scale(1.1);box-shadow:0 6px 25px rgba(0,0,0,.35);}
+.mahraj-float-btn.whatsapp-btn{background:linear-gradient(135deg,#25D366,#128C7E);}
+.mahraj-float-btn.call-btn{background:linear-gradient(135deg,#e63946,#c62828);}
+.mahraj-float-btn svg{pointer-events:none;}
+.mahraj-float-btn .mahraj-btn-pulse{position:absolute;width:100%;height:100%;border-radius:50%;animation:mahrajPulse 2s ease-out infinite;pointer-events:none;}
+.mahraj-float-btn.whatsapp-btn .mahraj-btn-pulse{background:rgba(37,211,102,.3);}
+.mahraj-float-btn.call-btn .mahraj-btn-pulse{background:rgba(230,57,70,.3);}
+@keyframes mahrajPulse{0%{transform:scale(1);opacity:.6;}100%{transform:scale(1.8);opacity:0;}}
+
+/* Call Popup */
+.mahraj-call-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:999999990;align-items:center;justify-content:center;}
+.mahraj-call-overlay.active{display:flex;}
+.mahraj-call-popup{background:#fff;border-radius:20px;padding:0;max-width:380px;width:90%;box-shadow:0 25px 60px rgba(0,0,0,.3);animation:mahrajPopIn .35s cubic-bezier(.4,0,.2,1);overflow:hidden;}
+@keyframes mahrajPopIn{from{opacity:0;transform:scale(.85) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.mahraj-call-popup-header{background:linear-gradient(135deg,#e63946,#c62828);padding:28px 24px 22px;text-align:center;position:relative;}
+.mahraj-call-popup-header::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:20px;background:#fff;border-radius:20px 20px 0 0;}
+.mahraj-call-popup-avatar{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;border:3px solid rgba(255,255,255,.3);}
+.mahraj-call-popup-header h3{color:#fff;font-size:20px;font-weight:700;margin:0 0 4px;font-family:'Inter',sans-serif;}
+.mahraj-call-popup-header p{color:rgba(255,255,255,.85);font-size:13px;margin:0;font-family:'Inter',sans-serif;}
+.mahraj-call-popup-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);padding:5px 14px;border-radius:20px;margin-top:10px;}
+.mahraj-call-popup-badge span{color:#fff;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;}
+.mahraj-call-popup-badge .mahraj-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:mahrajDotBlink 1.5s ease-in-out infinite;}
+@keyframes mahrajDotBlink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.mahraj-call-popup-body{padding:24px 24px 20px;text-align:center;}
+.mahraj-call-popup-body p{color:#555;font-size:14px;line-height:1.6;margin:0 0 20px;font-family:'Inter',sans-serif;}
+.mahraj-call-number-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;border-radius:12px;text-decoration:none;font-size:15px;font-weight:700;transition:all .2s;margin-bottom:10px;font-family:'Inter',sans-serif;border:none;cursor:pointer;}
+.mahraj-call-number-btn.primary{background:linear-gradient(135deg,#e63946,#c62828);color:#fff;box-shadow:0 4px 15px rgba(230,57,70,.3);}
+.mahraj-call-number-btn.primary:hover{transform:translateY(-2px);box-shadow:0 6px 25px rgba(230,57,70,.4);}
+.mahraj-call-number-btn.secondary{background:#f5f5f5;color:#333;}
+.mahraj-call-number-btn.secondary:hover{background:#eee;transform:translateY(-2px);}
+.mahraj-call-popup-close{position:absolute;top:12px;right:14px;background:rgba(255,255,255,.2);border:none;color:#fff;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;line-height:1;}
+.mahraj-call-popup-close:hover{background:rgba(255,255,255,.35);transform:rotate(90deg);}
+
+/* WhatsApp Popup */
+.mahraj-wa-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:999999990;align-items:center;justify-content:center;}
+.mahraj-wa-overlay.active{display:flex;}
+.mahraj-wa-popup{background:#fff;border-radius:20px;padding:0;max-width:380px;width:90%;box-shadow:0 25px 60px rgba(0,0,0,.3);animation:mahrajPopIn .35s cubic-bezier(.4,0,.2,1);overflow:hidden;}
+.mahraj-wa-popup-header{background:linear-gradient(135deg,#25D366,#128C7E);padding:28px 24px 22px;text-align:center;position:relative;}
+.mahraj-wa-popup-header::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:20px;background:#fff;border-radius:20px 20px 0 0;}
+.mahraj-wa-popup-header h3{color:#fff;font-size:20px;font-weight:700;margin:0 0 4px;font-family:'Inter',sans-serif;}
+.mahraj-wa-popup-header p{color:rgba(255,255,255,.85);font-size:13px;margin:0;font-family:'Inter',sans-serif;}
+.mahraj-wa-popup-body{padding:24px 24px 20px;text-align:center;}
+.mahraj-wa-popup-body p{color:#555;font-size:14px;line-height:1.6;margin:0 0 20px;font-family:'Inter',sans-serif;}
+.mahraj-wa-chat-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;border-radius:12px;text-decoration:none;font-size:15px;font-weight:700;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;box-shadow:0 4px 15px rgba(37,211,102,.3);transition:all .2s;font-family:'Inter',sans-serif;border:none;cursor:pointer;}
+.mahraj-wa-chat-btn:hover{transform:translateY(-2px);box-shadow:0 6px 25px rgba(37,211,102,.4);color:#fff;text-decoration:none;}
+.mahraj-wa-popup-close{position:absolute;top:12px;right:14px;background:rgba(255,255,255,.2);border:none;color:#fff;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;line-height:1;}
+.mahraj-wa-popup-close:hover{background:rgba(255,255,255,.35);transform:rotate(90deg);}
+.mahraj-float-btn .mahraj-tooltip{position:absolute;left:calc(100% + 10px);background:#333;color:#fff;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:all .2s;font-family:'Inter',sans-serif;}
+.mahraj-float-btn:hover .mahraj-tooltip{opacity:1;}
+</style>
+
+<!-- Floating Buttons -->
+<div class="mahraj-float-btns">
+  <div class="mahraj-float-btn whatsapp-btn" onclick="openMahrajWaPopup()" title="WhatsApp">
+    <div class="mahraj-btn-pulse"></div>
+    <svg width="28" height="28" fill="#fff" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="mahraj-tooltip">Chat on WhatsApp</span>
+  </div>
+  <div class="mahraj-float-btn call-btn" onclick="openMahrajCallPopup()" title="Call Us">
+    <div class="mahraj-btn-pulse"></div>
+    <svg width="24" height="24" fill="#fff" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+    <span class="mahraj-tooltip">Call Us Now</span>
+  </div>
+</div>
+
+<!-- Call Popup -->
+<div class="mahraj-call-overlay" id="mahrajCallOverlay" onclick="if(event.target===this)closeMahrajCallPopup();">
+  <div class="mahraj-call-popup">
+    <div class="mahraj-call-popup-header">
+      <button class="mahraj-call-popup-close" onclick="closeMahrajCallPopup()">&times;</button>
+      <div class="mahraj-call-popup-avatar">
+        <svg width="34" height="34" fill="#fff" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      </div>
+      <h3>Contact Mahraj Industries</h3>
+      <p>We're here to help with your project</p>
+      <div class="mahraj-call-popup-badge">
+        <span class="mahraj-dot"></span>
+        <span>24/7 Available</span>
+      </div>
+    </div>
+    <div class="mahraj-call-popup-body">
+      <p>Speak directly with our team for quotes, consultations, or project inquiries. We're just one call away!</p>
+      <a href="tel:+971545424920" class="mahraj-call-number-btn primary">
+        <svg width="20" height="20" fill="#fff" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        +971 54 542 4920
+      </a>
+      <a href="tel:+971522192226" class="mahraj-call-number-btn secondary">
+        <svg width="20" height="20" fill="#333" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        +971 52 219 2226
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- WhatsApp Popup -->
+<div class="mahraj-wa-overlay" id="mahrajWaOverlay" onclick="if(event.target===this)closeMahrajWaPopup();">
+  <div class="mahraj-wa-popup">
+    <div class="mahraj-wa-popup-header">
+      <button class="mahraj-wa-popup-close" onclick="closeMahrajWaPopup()">&times;</button>
+      <div class="mahraj-call-popup-avatar">
+        <svg width="34" height="34" fill="#fff" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </div>
+      <h3>Chat with Us</h3>
+      <p>Get instant response on WhatsApp</p>
+      <div class="mahraj-call-popup-badge">
+        <span class="mahraj-dot"></span>
+        <span>Online Now</span>
+      </div>
+    </div>
+    <div class="mahraj-wa-popup-body">
+      <p>Send us a message for quick quotes, project details, or any questions. We typically respond within minutes!</p>
+      <a href="https://wa.me/971545424920?text=Hello%20Mahraj%20Tents%20and%20Metal%20Works%20Industries%20LLC%0AWould%20like%20to%20have%20an%20inquiry" target="_blank" rel="noopener" class="mahraj-wa-chat-btn">
+        <svg width="20" height="20" fill="#fff" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Start WhatsApp Chat
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+function openMahrajCallPopup(){document.getElementById('mahrajCallOverlay').classList.add('active');document.body.style.overflow='hidden';}
+function closeMahrajCallPopup(){document.getElementById('mahrajCallOverlay').classList.remove('active');document.body.style.overflow='';}
+function openMahrajWaPopup(){document.getElementById('mahrajWaOverlay').classList.add('active');document.body.style.overflow='hidden';}
+function closeMahrajWaPopup(){document.getElementById('mahrajWaOverlay').classList.remove('active');document.body.style.overflow='';}
+</script>
+<!-- MAHRAJ BEAUTIFUL CONTACT POPUPS END -->
 </body></html>
