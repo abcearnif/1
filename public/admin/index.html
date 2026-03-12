@@ -388,17 +388,20 @@ async function loadAdminPosts() {
     tbody.innerHTML = filtered.map(p => {
       const date = p.published_at ? new Date(p.published_at).toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'}) : 'Not published';
       const catLabel = p.category === 'blog' ? 'Article' : p.category === 'news' ? 'News' : 'Press Release';
+      const postBase = p.category === 'blog' ? 'blogs' : 'news-press';
+      const viewUrl = `/${postBase}/${p.slug}`;
       return `<tr>
         <td>
           ${p.featured ? '<span class="featured-star">&#9733;</span> ' : ''}
           <strong>${p.title}</strong><br>
-          <small style="color:#888">/${p.category === 'blog' ? 'blogs' : 'news-press'}/${p.slug}/</small>
+          <small style="color:#888">${viewUrl}</small>
         </td>
         <td>${catLabel}</td>
         <td><span class="status-badge ${p.status}">${p.status}</span></td>
         <td>${p.views || 0}</td>
         <td>${date}</td>
         <td class="actions">
+          ${p.status === 'published' ? `<a href="${viewUrl}" target="_blank" style="display:inline-block;background:#00802b;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:500;text-decoration:none;margin-right:2px;">View</a>` : ''}
           <button class="btn-edit" onclick="editPost(${p.id})">Edit</button>
           <button class="btn-danger" onclick="deletePost(${p.id},'${p.title.replace(/'/g,"\\'")}')">Delete</button>
         </td>

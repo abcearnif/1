@@ -2,7 +2,14 @@
   "version": 1,
   "include": [
     "/api/*",
-    "/wp-json/*"
+    "/wp-json/*",
+    "/blogs/*",
+    "/news-press/*"
   ],
-  "exclude": []
+  "exclude": [
+    "/blogs/",
+    "/blogs/index.html",
+    "/news-press/",
+    "/news-press/index.html"
+  ]
 }

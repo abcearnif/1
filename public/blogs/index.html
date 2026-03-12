@@ -328,13 +328,7 @@ function toggleMahrajSub(btn){
   </div>
 </div>
 
-<!-- Single Post View -->
-<div class="single-post-view" id="singlePostView">
-  <a href="#" class="single-post-back" onclick="goBack(event)">&larr; Back to Blog</a>
-  <article id="postContent"></article>
-  <div class="post-tags" id="postTags"></div>
-  <div class="related-posts" id="relatedPosts"></div>
-</div>
+<!-- Single Post View removed - posts now open as separate server-rendered pages -->
 
 <script>
 let currentCategory = '';
@@ -343,15 +337,8 @@ let searchTimeout = null;
 
 // Initialize
 document.addEventListener('DOMContentLoaded', function() {
-  // Check if URL has a slug
-  const path = window.location.pathname;
-  const match = path.match(/\/blogs\/([^\/]+)\/?$/);
-  if (match && match[1] !== '') {
-    loadSinglePost(match[1]);
-  } else {
-    loadPosts();
-    loadTags();
-  }
+  loadPosts();
+  loadTags();
 });
 
 function filterPosts(category) {
@@ -400,9 +387,10 @@ async function loadPosts() {
       const date = post.published_at ? new Date(post.published_at).toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'}) : '';
       const catClass = post.category === 'news' ? 'news' : post.category === 'press-release' ? 'press-release' : '';
       const catLabel = post.category === 'blog' ? 'Article' : post.category === 'news' ? 'News' : 'Press Release';
+      const postBase = post.category === 'blog' ? 'blogs' : 'news-press';
       
       grid.innerHTML += `
-        <div class="blog-card" onclick="loadSinglePost('${post.slug}')">
+        <a href="/${postBase}/${post.slug}" class="blog-card" style="text-decoration:none;color:inherit;">
           <div class="blog-card-img">
             ${post.featured_image ? `<img src="${post.featured_image}" alt="${post.title}" loading="lazy">` : '<div class="placeholder-icon">&#128196;</div>'}
           </div>
@@ -412,10 +400,10 @@ async function loadPosts() {
             <p>${post.excerpt || ''}</p>
             <div class="blog-card-meta">
               <span>${date} &bull; ${post.views || 0} views</span>
-              <a href="/blogs/${post.slug}/" class="read-more" onclick="event.stopPropagation()">Read More &rarr;</a>
+              <span class="read-more">Read More &rarr;</span>
             </div>
           </div>
-        </div>`;
+        </a>`;
     });
 
     renderPagination(data.pagination);
@@ -462,92 +450,6 @@ function searchByTag(tag, e) {
   loadPosts();
   window.scrollTo({top: 300, behavior: 'smooth'});
 }
-
-async function loadSinglePost(slug) {
-  document.getElementById('blogListView').style.display = 'none';
-  document.getElementById('singlePostView').classList.add('active');
-  
-  try {
-    const res = await fetch(`/api/posts/${slug}`);
-    const data = await res.json();
-
-    if (!data.post) {
-      document.getElementById('postContent').innerHTML = '<h1>Post Not Found</h1><p>The post you are looking for does not exist.</p>';
-      return;
-    }
-
-    const post = data.post;
-    const date = post.published_at ? new Date(post.published_at).toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'}) : '';
-    const catLabel = post.category === 'blog' ? 'Article' : post.category === 'news' ? 'News' : 'Press Release';
-
-    // Update page title and meta for SEO
-    document.title = post.meta_title || post.title + ' | Mahraj Industries';
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.content = post.meta_description || post.excerpt || '';
-    let metaKeys = document.querySelector('meta[name="keywords"]');
-    if (metaKeys) metaKeys.content = post.meta_keywords || '';
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.content = post.meta_title || post.title;
-    let ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.content = post.meta_description || post.excerpt || '';
-
-    // Update URL without reload
-    history.pushState({slug}, post.title, `/blogs/${slug}/`);
-
-    document.getElementById('postContent').innerHTML = `
-      <h1>${post.title}</h1>
-      <div class="post-meta">
-        <span class="cat-badge">${catLabel}</span>
-        <span>${date}</span>
-        <span>By ${post.author}</span>
-        <span>${post.views || 0} views</span>
-      </div>
-      ${post.featured_image ? `<img src="${post.featured_image}" alt="${post.title}" style="width:100%;border-radius:8px;margin-bottom:24px">` : ''}
-      <div class="post-content">${post.content}</div>
-    `;
-
-    // Tags
-    if (post.tags) {
-      document.getElementById('postTags').innerHTML = '<strong>Tags: </strong>' + 
-        post.tags.split(',').map(t => `<span>${t.trim()}</span>`).join('');
-    }
-
-    // Related posts
-    if (data.related && data.related.length > 0) {
-      document.getElementById('relatedPosts').innerHTML = '<h3>Related Articles</h3><div class="related-grid">' +
-        data.related.map(r => `
-          <div class="related-card" onclick="loadSinglePost('${r.slug}')">
-            <h4>${r.title}</h4>
-            <p>${r.published_at ? new Date(r.published_at).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}) : ''}</p>
-          </div>`).join('') + '</div>';
-    }
-
-    window.scrollTo({top: 0, behavior: 'smooth'});
-  } catch (e) {
-    document.getElementById('postContent').innerHTML = '<h1>Error Loading Post</h1><p>Please try again later.</p>';
-  }
-}
-
-function goBack(e) {
-  e.preventDefault();
-  document.getElementById('singlePostView').classList.remove('active');
-  document.getElementById('blogListView').style.display = '';
-  history.pushState({}, 'Blog', '/blogs/');
-  document.title = 'Blog | Industry Insights & Expert Guides | Mahraj Industries UAE';
-  window.scrollTo({top: 0, behavior: 'smooth'});
-}
-
-// Handle browser back/forward
-window.addEventListener('popstate', function(e) {
-  const path = window.location.pathname;
-  const match = path.match(/\/blogs\/([^\/]+)\/?$/);
-  if (match && match[1] !== '') {
-    loadSinglePost(match[1]);
-  } else {
-    document.getElementById('singlePostView').classList.remove('active');
-    document.getElementById('blogListView').style.display = '';
-  }
-});
 </script>
 
 </body>

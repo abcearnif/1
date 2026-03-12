@@ -240,21 +240,14 @@ function toggleMahrajSub(btn){btn.classList.toggle('open');var sub=btn.closest('
   </div>
 </div>
 
-<div class="single-post-view" id="singlePostView">
-  <a href="#" class="single-post-back" onclick="goBack(event)">&larr; Back to News</a>
-  <article id="postContent"></article>
-  <div class="post-tags" id="postTags"></div>
-</div>
+<!-- Single post pages are now server-rendered at /news-press/:slug/ -->
 
 <script>
 let currentCat = '';
 let currentPage = 1;
 
 document.addEventListener('DOMContentLoaded', function() {
-  const path = window.location.pathname;
-  const match = path.match(/\/news-press\/([^\/]+)\/?$/);
-  if (match && match[1] !== '') { loadSinglePost(match[1]); }
-  else { loadNews(); }
+  loadNews();
 });
 
 function filterNews(cat, btn) {
@@ -312,7 +305,7 @@ function renderNews(posts) {
     const catClass = post.category === 'press-release' ? 'press' : '';
     const catLabel = post.category === 'press-release' ? 'Press Release' : 'News';
     return `
-      <div class="news-item" onclick="loadSinglePost('${post.slug}')">
+      <a href="/news-press/${post.slug}" class="news-item" style="text-decoration:none;color:inherit;">
         <div class="news-item-date">
           <div class="day">${d.getDate()}</div>
           <div class="month">${d.toLocaleString('en',{month:'short'})} ${d.getFullYear()}</div>
@@ -323,9 +316,10 @@ function renderNews(posts) {
           <div class="news-meta">
             <span class="cat-badge ${catClass}">${catLabel}</span>
             <span>${post.views || 0} views</span>
+            <span style="color:#ea5501;font-weight:600;">Read More &rarr;</span>
           </div>
         </div>
-      </div>`;
+      </a>`;
   }).join('');
 }
 
@@ -339,43 +333,6 @@ function renderPagination(pg) {
 }
 
 function goToPage(p) { currentPage = p; loadNews(); window.scrollTo({top:300,behavior:'smooth'}); }
-
-async function loadSinglePost(slug) {
-  document.getElementById('newsListView').style.display = 'none';
-  document.getElementById('singlePostView').classList.add('active');
-  try {
-    const res = await fetch(`/api/posts/${slug}`);
-    const data = await res.json();
-    if (!data.post) { document.getElementById('postContent').innerHTML = '<h1>Not Found</h1>'; return; }
-    const post = data.post;
-    const date = post.published_at ? new Date(post.published_at).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}) : '';
-    document.title = post.meta_title || post.title + ' | Mahraj Industries';
-    history.pushState({slug}, post.title, `/news-press/${slug}/`);
-    document.getElementById('postContent').innerHTML = `
-      <h1>${post.title}</h1>
-      <div class="post-meta"><span>${date}</span><span>By ${post.author}</span></div>
-      <div class="post-content">${post.content}</div>`;
-    if (post.tags) {
-      document.getElementById('postTags').innerHTML = '<strong>Tags: </strong>' + post.tags.split(',').map(t => `<span>${t.trim()}</span>`).join('');
-    }
-    window.scrollTo({top:0,behavior:'smooth'});
-  } catch(e) { document.getElementById('postContent').innerHTML = '<h1>Error</h1><p>Please try again.</p>'; }
-}
-
-function goBack(e) {
-  e.preventDefault();
-  document.getElementById('singlePostView').classList.remove('active');
-  document.getElementById('newsListView').style.display = '';
-  history.pushState({}, 'News', '/news-press/');
-  document.title = 'News & Press Releases | Mahraj Industries UAE';
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-window.addEventListener('popstate', function() {
-  const match = window.location.pathname.match(/\/news-press\/([^\/]+)\/?$/);
-  if (match && match[1]) { loadSinglePost(match[1]); }
-  else { document.getElementById('singlePostView').classList.remove('active'); document.getElementById('newsListView').style.display = ''; }
-});
 </script>
 
 </body>
