@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Panel | Mahraj Industries CMS</title>
+<link rel="icon" href="/wp-content/uploads/2025/10/logo-100x100.png" sizes="32x32">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#f0f2f5;color:#333;min-height:100vh}
+
+/* Login */
+.login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#1a1a2e,#16213e)}
+.login-box{background:#fff;padding:40px;border-radius:16px;width:400px;max-width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.login-box img{height:40px;margin-bottom:24px}
+.login-box h1{font-size:1.5rem;margin-bottom:8px;color:#1a1a2e}
+.login-box p{color:#888;font-size:14px;margin-bottom:24px}
+.login-box input{width:100%;padding:12px 16px;border:2px solid #e0e0e0;border-radius:8px;font-size:14px;margin-bottom:16px;outline:none;transition:border 0.3s}
+.login-box input:focus{border-color:#ea5501}
+.login-box button{width:100%;padding:14px;background:#ea5501;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:background 0.3s}
+.login-box button:hover{background:#d44a00}
+.login-error{color:#e63946;font-size:13px;margin-top:8px;display:none}
+
+/* Dashboard */
+.dashboard{display:none}
+.dash-header{background:#1a1a2e;color:#fff;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.dash-header .logo{display:flex;align-items:center;gap:12px}
+.dash-header img{height:32px}
+.dash-header h2{font-size:1.1rem;font-weight:600}
+.dash-header .user-info{display:flex;align-items:center;gap:16px;font-size:14px}
+.dash-header .logout-btn{background:rgba(234,85,1,0.2);color:#ea5501;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:500;font-size:13px}
+.dash-header .logout-btn:hover{background:#ea5501;color:#fff}
+
+.dash-body{max-width:1200px;margin:0 auto;padding:24px}
+
+/* Stats */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px}
+.stat-card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.stat-card .stat-value{font-size:2rem;font-weight:700;color:#ea5501}
+.stat-card .stat-label{font-size:13px;color:#888;margin-top:4px}
+
+/* Tabs */
+.admin-tabs{display:flex;gap:8px;margin-bottom:24px;background:#fff;padding:8px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.admin-tabs button{padding:10px 20px;border:none;background:none;cursor:pointer;font-size:14px;font-weight:500;color:#888;border-radius:8px;transition:all 0.3s}
+.admin-tabs button.active{background:#ea5501;color:#fff}
+
+/* Posts List */
+.posts-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px}
+.posts-toolbar .search-input{padding:10px 16px;border:2px solid #e0e0e0;border-radius:8px;font-size:14px;width:250px;outline:none}
+.posts-toolbar .search-input:focus{border-color:#ea5501}
+.btn-primary{background:#ea5501;color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px;transition:background 0.3s}
+.btn-primary:hover{background:#d44a00}
+.btn-danger{background:#e63946;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:500}
+.btn-edit{background:#0066cc;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:500}
+.btn-sm{padding:6px 12px;font-size:12px}
+
+.posts-table{width:100%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.posts-table table{width:100%;border-collapse:collapse}
+.posts-table th{background:#f8f9fa;padding:12px 16px;text-align:left;font-size:13px;font-weight:600;color:#555;border-bottom:2px solid #eee}
+.posts-table td{padding:12px 16px;border-bottom:1px solid #f0f0f0;font-size:14px}
+.posts-table tr:hover{background:#fafafa}
+.status-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;text-transform:uppercase}
+.status-badge.published{background:#e6ffe6;color:#00802b}
+.status-badge.draft{background:#fff3e6;color:#cc6600}
+.featured-star{color:#f5a623;font-size:16px}
+.actions{display:flex;gap:6px}
+
+/* Editor Form */
+.editor-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:200;overflow-y:auto;padding:24px}
+.editor-overlay.active{display:block}
+.editor-form{background:#fff;max-width:900px;margin:0 auto;border-radius:16px;overflow:hidden}
+.editor-header{background:#1a1a2e;color:#fff;padding:20px 24px;display:flex;justify-content:space-between;align-items:center}
+.editor-header h3{font-size:1.2rem}
+.editor-close{background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
+.editor-body{padding:24px;display:grid;gap:20px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:13px;font-weight:600;color:#555}
+.form-group input,.form-group select,.form-group textarea{padding:10px 14px;border:2px solid #e0e0e0;border-radius:8px;font-size:14px;font-family:inherit;outline:none;transition:border 0.3s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#ea5501}
+.form-group textarea{min-height:300px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.seo-section{background:#f8f9fa;padding:20px;border-radius:12px;border:2px dashed #e0e0e0}
+.seo-section h4{font-size:14px;color:#ea5501;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.editor-footer{padding:16px 24px;background:#f8f9fa;display:flex;justify-content:flex-end;gap:12px}
+.btn-secondary{background:#e0e0e0;color:#555;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px}
+
+/* Content editor toolbar */
+.editor-toolbar{display:flex;gap:4px;padding:8px;background:#f8f9fa;border:2px solid #e0e0e0;border-bottom:none;border-radius:8px 8px 0 0;flex-wrap:wrap}
+.editor-toolbar button{background:#fff;border:1px solid #ddd;padding:6px 10px;cursor:pointer;border-radius:4px;font-size:13px;font-weight:600;transition:all 0.2s}
+.editor-toolbar button:hover{background:#ea5501;color:#fff;border-color:#ea5501}
+.content-editor{border-radius:0 0 8px 8px!important;border-top:none!important}
+
+.toast{position:fixed;top:20px;right:20px;background:#333;color:#fff;padding:14px 24px;border-radius:8px;z-index:999;display:none;font-size:14px;box-shadow:0 4px 20px rgba(0,0,0,0.2)}
+.toast.success{background:#00802b}
+.toast.error{background:#e63946}
+
+@media(max-width:768px){
+  .form-row,.form-row-3{grid-template-columns:1fr}
+  .posts-table{overflow-x:auto}
+  .stats-row{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- Login Screen -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <img src="/wp-content/uploads/2025/10/new-logo.png" alt="Mahraj Industries">
+    <h1>Admin Panel</h1>
+    <p>Login to manage blog posts, news, and press releases.</p>
+    <input type="text" id="loginUser" placeholder="Username" value="admin">
+    <input type="password" id="loginPass" placeholder="Password" onkeyup="if(event.key==='Enter')doLogin()">
+    <button onclick="doLogin()">Login</button>
+    <div class="login-error" id="loginError">Invalid credentials. Please try again.</div>
+  </div>
+</div>
+
+<!-- Dashboard -->
+<div class="dashboard" id="dashboard">
+  <div class="dash-header">
+    <div class="logo">
+      <img src="/wp-content/uploads/2025/10/new-logo.png" alt="Mahraj">
+      <h2>Blog &amp; News Admin</h2>
+    </div>
+    <div class="user-info">
+      <span id="adminUser">admin</span>
+      <button class="logout-btn" onclick="doLogout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="dash-body">
+    <!-- Stats -->
+    <div class="stats-row" id="statsRow">
+      <div class="stat-card"><div class="stat-value" id="statTotal">0</div><div class="stat-label">Total Posts</div></div>
+      <div class="stat-card"><div class="stat-value" id="statPublished">0</div><div class="stat-label">Published</div></div>
+      <div class="stat-card"><div class="stat-value" id="statDrafts">0</div><div class="stat-label">Drafts</div></div>
+      <div class="stat-card"><div class="stat-value" id="statViews">0</div><div class="stat-label">Total Views</div></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="admin-tabs">
+      <button class="active" onclick="switchTab('all',this)">All Posts</button>
+      <button onclick="switchTab('blog',this)">Blog Articles</button>
+      <button onclick="switchTab('news',this)">News</button>
+      <button onclick="switchTab('press-release',this)">Press Releases</button>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="posts-toolbar">
+      <input type="text" class="search-input" placeholder="Search posts..." id="adminSearch" onkeyup="loadAdminPosts()">
+      <button class="btn-primary" onclick="openEditor()">+ New Post</button>
+    </div>
+
+    <!-- Posts Table -->
+    <div class="posts-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Views</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="postsBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Editor Overlay -->
+<div class="editor-overlay" id="editorOverlay">
+  <div class="editor-form">
+    <div class="editor-header">
+      <h3 id="editorTitle">New Post</h3>
+      <button class="editor-close" onclick="closeEditor()">&times;</button>
+    </div>
+    <div class="editor-body">
+      <input type="hidden" id="editId">
+      
+      <div class="form-group">
+        <label>Post Title *</label>
+        <input type="text" id="postTitle" placeholder="Enter post title..." oninput="autoSlug()">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>URL Slug</label>
+          <input type="text" id="postSlug" placeholder="auto-generated-from-title">
+        </div>
+        <div class="form-group">
+          <label>Category *</label>
+          <select id="postCategory">
+            <option value="blog">Blog Article</option>
+            <option value="news">News</option>
+            <option value="press-release">Press Release</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Excerpt / Summary</label>
+        <textarea id="postExcerpt" rows="3" placeholder="Brief description for search results and social media..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Content (HTML supported) *</label>
+        <div class="editor-toolbar">
+          <button onclick="insertTag('h2')" title="Heading 2">H2</button>
+          <button onclick="insertTag('h3')" title="Heading 3">H3</button>
+          <button onclick="insertTag('p')" title="Paragraph">P</button>
+          <button onclick="insertTag('strong')" title="Bold">B</button>
+          <button onclick="insertTag('em')" title="Italic">I</button>
+          <button onclick="insertTag('ul')" title="List">UL</button>
+          <button onclick="insertTag('li')" title="List Item">LI</button>
+          <button onclick="insertTag('a')" title="Link">Link</button>
+          <button onclick="insertTag('img')" title="Image">IMG</button>
+          <button onclick="insertTag('blockquote')" title="Quote">Quote</button>
+        </div>
+        <textarea id="postContent" class="content-editor" rows="15" placeholder="Write your content here... HTML tags are supported."></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Featured Image URL</label>
+          <input type="text" id="postImage" placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label>Author</label>
+          <input type="text" id="postAuthor" value="Mahraj Industries">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Tags (comma-separated)</label>
+        <input type="text" id="postTags" placeholder="tents, UAE, construction, shades, Dubai">
+      </div>
+
+      <!-- SEO Section -->
+      <div class="seo-section">
+        <h4>&#128269; SEO Settings (Important for Search Rankings)</h4>
+        <div class="form-group">
+          <label>Meta Title (60 chars max - appears in Google search)</label>
+          <input type="text" id="seoTitle" placeholder="SEO optimized title | Mahraj Industries" maxlength="70" oninput="updateSeoCounter(this,70)">
+          <small style="color:#888" id="seoTitleCount">0/70 characters</small>
+        </div>
+        <div class="form-group">
+          <label>Meta Description (160 chars max - appears below title in Google)</label>
+          <textarea id="seoDesc" rows="2" placeholder="Compelling description with keywords for search results..." maxlength="170" oninput="updateSeoCounter(this,170)"></textarea>
+          <small style="color:#888" id="seoDescCount">0/170 characters</small>
+        </div>
+        <div class="form-group">
+          <label>Focus Keywords (comma-separated - target keywords for this post)</label>
+          <input type="text" id="seoKeywords" placeholder="tent manufacturer UAE, car parking shades Dubai, tensile structures">
+        </div>
+        <div class="form-group">
+          <label>Canonical URL (leave blank for auto)</label>
+          <input type="text" id="seoCanonical" placeholder="https://mahrajindustries.com/blogs/your-post-slug/">
+        </div>
+        <div class="form-group">
+          <label>OG Image URL (for social media sharing)</label>
+          <input type="text" id="seoOgImage" placeholder="https://... (defaults to featured image)">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Status</label>
+          <select id="postStatus">
+            <option value="draft">Draft</option>
+            <option value="published">Published</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Featured Post</label>
+          <select id="postFeatured">
+            <option value="0">No</option>
+            <option value="1">Yes - Show at top</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="editor-footer">
+      <button class="btn-secondary" onclick="closeEditor()">Cancel</button>
+      <button class="btn-primary" onclick="savePost()">Save Post</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+let authToken = localStorage.getItem('mahraj_admin_token');
+let currentTab = '';
+
+// Check auth on load
+document.addEventListener('DOMContentLoaded', function() {
+  if (authToken) {
+    showDashboard();
+  }
+});
+
+async function doLogin() {
+  const username = document.getElementById('loginUser').value;
+  const password = document.getElementById('loginPass').value;
+  const errorEl = document.getElementById('loginError');
+  errorEl.style.display = 'none';
+
+  try {
+    const res = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({username, password})
+    });
+    const data = await res.json();
+    
+    if (data.token) {
+      authToken = data.token;
+      localStorage.setItem('mahraj_admin_token', data.token);
+      localStorage.setItem('mahraj_admin_user', data.username);
+      showDashboard();
+    } else {
+      errorEl.style.display = 'block';
+    }
+  } catch (e) {
+    errorEl.textContent = 'Connection error. Please try again.';
+    errorEl.style.display = 'block';
+  }
+}
+
+function doLogout() {
+  authToken = null;
+  localStorage.removeItem('mahraj_admin_token');
+  localStorage.removeItem('mahraj_admin_user');
+  document.getElementById('loginScreen').style.display = '';
+  document.getElementById('dashboard').style.display = 'none';
+}
+
+function showDashboard() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+  document.getElementById('adminUser').textContent = localStorage.getItem('mahraj_admin_user') || 'admin';
+  loadAdminPosts();
+}
+
+function headers() {
+  return {
+    'Content-Type': 'application/json',
+    'Authorization': `Bearer ${authToken}`
+  };
+}
+
+async function loadAdminPosts() {
+  try {
+    let url = '/api/admin/posts';
+    const params = [];
+    if (currentTab) params.push(`category=${currentTab}`);
+    if (params.length) url += '?' + params.join('&');
+
+    const res = await fetch(url, {headers: headers()});
+    if (res.status === 401) { doLogout(); return; }
+    const data = await res.json();
+    
+    const posts = data.posts || [];
+    const tbody = document.getElementById('postsBody');
+    const search = (document.getElementById('adminSearch').value || '').toLowerCase();
+
+    const filtered = search ? posts.filter(p => p.title.toLowerCase().includes(search)) : posts;
+
+    // Stats
+    document.getElementById('statTotal').textContent = posts.length;
+    document.getElementById('statPublished').textContent = posts.filter(p => p.status === 'published').length;
+    document.getElementById('statDrafts').textContent = posts.filter(p => p.status === 'draft').length;
+    document.getElementById('statViews').textContent = posts.reduce((s, p) => s + (p.views || 0), 0);
+
+    if (!filtered.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:40px;color:#999">No posts found. Click "+ New Post" to create one.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(p => {
+      const date = p.published_at ? new Date(p.published_at).toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'}) : 'Not published';
+      const catLabel = p.category === 'blog' ? 'Article' : p.category === 'news' ? 'News' : 'Press Release';
+      return `<tr>
+        <td>
+          ${p.featured ? '<span class="featured-star">&#9733;</span> ' : ''}
+          <strong>${p.title}</strong><br>
+          <small style="color:#888">/${p.category === 'blog' ? 'blogs' : 'news-press'}/${p.slug}/</small>
+        </td>
+        <td>${catLabel}</td>
+        <td><span class="status-badge ${p.status}">${p.status}</span></td>
+        <td>${p.views || 0}</td>
+        <td>${date}</td>
+        <td class="actions">
+          <button class="btn-edit" onclick="editPost(${p.id})">Edit</button>
+          <button class="btn-danger" onclick="deletePost(${p.id},'${p.title.replace(/'/g,"\\'")}')">Delete</button>
+        </td>
+      </tr>`;
+    }).join('');
+  } catch (e) {
+    showToast('Error loading posts', 'error');
+  }
+}
+
+function switchTab(tab, btn) {
+  currentTab = tab === 'all' ? '' : tab;
+  document.querySelectorAll('.admin-tabs button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  loadAdminPosts();
+}
+
+function openEditor(id) {
+  document.getElementById('editorOverlay').classList.add('active');
+  document.getElementById('editorTitle').textContent = id ? 'Edit Post' : 'New Post';
+  document.getElementById('editId').value = id || '';
+  if (!id) clearForm();
+  document.body.style.overflow = 'hidden';
+}
+
+function closeEditor() {
+  document.getElementById('editorOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function clearForm() {
+  ['postTitle','postSlug','postExcerpt','postContent','postImage','postTags','seoTitle','seoDesc','seoKeywords','seoCanonical','seoOgImage'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('postAuthor').value = 'Mahraj Industries';
+  document.getElementById('postCategory').value = 'blog';
+  document.getElementById('postStatus').value = 'draft';
+  document.getElementById('postFeatured').value = '0';
+}
+
+async function editPost(id) {
+  try {
+    const res = await fetch(`/api/admin/posts/${id}`, {headers: headers()});
+    if (res.status === 401) { doLogout(); return; }
+    const data = await res.json();
+    const p = data.post;
+    
+    document.getElementById('editId').value = p.id;
+    document.getElementById('postTitle').value = p.title || '';
+    document.getElementById('postSlug').value = p.slug || '';
+    document.getElementById('postExcerpt').value = p.excerpt || '';
+    document.getElementById('postContent').value = p.content || '';
+    document.getElementById('postImage').value = p.featured_image || '';
+    document.getElementById('postAuthor').value = p.author || 'Mahraj Industries';
+    document.getElementById('postCategory').value = p.category || 'blog';
+    document.getElementById('postTags').value = p.tags || '';
+    document.getElementById('postStatus').value = p.status || 'draft';
+    document.getElementById('postFeatured').value = p.featured ? '1' : '0';
+    document.getElementById('seoTitle').value = p.meta_title || '';
+    document.getElementById('seoDesc').value = p.meta_description || '';
+    document.getElementById('seoKeywords').value = p.meta_keywords || '';
+    document.getElementById('seoCanonical').value = p.canonical_url || '';
+    document.getElementById('seoOgImage').value = p.og_image || '';
+
+    openEditor(id);
+  } catch (e) {
+    showToast('Error loading post', 'error');
+  }
+}
+
+async function savePost() {
+  const id = document.getElementById('editId').value;
+  const body = {
+    title: document.getElementById('postTitle').value,
+    slug: document.getElementById('postSlug').value,
+    excerpt: document.getElementById('postExcerpt').value,
+    content: document.getElementById('postContent').value,
+    featured_image: document.getElementById('postImage').value,
+    author: document.getElementById('postAuthor').value,
+    category: document.getElementById('postCategory').value,
+    tags: document.getElementById('postTags').value,
+    status: document.getElementById('postStatus').value,
+    featured: document.getElementById('postFeatured').value === '1',
+    meta_title: document.getElementById('seoTitle').value,
+    meta_description: document.getElementById('seoDesc').value,
+    meta_keywords: document.getElementById('seoKeywords').value,
+    canonical_url: document.getElementById('seoCanonical').value,
+    og_image: document.getElementById('seoOgImage').value
+  };
+
+  if (!body.title || !body.content) {
+    showToast('Title and content are required', 'error');
+    return;
+  }
+
+  try {
+    const url = id ? `/api/admin/posts/${id}` : '/api/admin/posts';
+    const method = id ? 'PUT' : 'POST';
+    const res = await fetch(url, {method, headers: headers(), body: JSON.stringify(body)});
+    
+    if (res.status === 401) { doLogout(); return; }
+    const data = await res.json();
+    
+    if (data.success || data.id) {
+      showToast(id ? 'Post updated successfully!' : 'Post created successfully!', 'success');
+      closeEditor();
+      loadAdminPosts();
+    } else {
+      showToast(data.error || 'Error saving post', 'error');
+    }
+  } catch (e) {
+    showToast('Error saving post: ' + e.message, 'error');
+  }
+}
+
+async function deletePost(id, title) {
+  if (!confirm(`Delete "${title}"? This action cannot be undone.`)) return;
+  
+  try {
+    const res = await fetch(`/api/admin/posts/${id}`, {method: 'DELETE', headers: headers()});
+    if (res.status === 401) { doLogout(); return; }
+    const data = await res.json();
+    if (data.success) {
+      showToast('Post deleted', 'success');
+      loadAdminPosts();
+    }
+  } catch (e) {
+    showToast('Error deleting post', 'error');
+  }
+}
+
+function autoSlug() {
+  const title = document.getElementById('postTitle').value;
+  if (!document.getElementById('editId').value) {
+    document.getElementById('postSlug').value = title.toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+  }
+}
+
+function insertTag(tag) {
+  const ta = document.getElementById('postContent');
+  const start = ta.selectionStart;
+  const end = ta.selectionEnd;
+  const text = ta.value;
+  const selected = text.substring(start, end);
+  
+  let insert = '';
+  if (tag === 'a') {
+    const url = prompt('Enter URL:', 'https://');
+    if (url) insert = `<a href="${url}">${selected || 'Link text'}</a>`;
+    else return;
+  } else if (tag === 'img') {
+    const url = prompt('Enter image URL:', 'https://');
+    if (url) insert = `<img src="${url}" alt="${selected || 'image'}" loading="lazy" style="width:100%;border-radius:8px;">`;
+    else return;
+  } else if (tag === 'ul') {
+    insert = `<ul>\n  <li>${selected || 'Item 1'}</li>\n  <li>Item 2</li>\n</ul>`;
+  } else {
+    insert = `<${tag}>${selected || ''}</${tag}>`;
+  }
+  
+  ta.value = text.substring(0, start) + insert + text.substring(end);
+  ta.focus();
+  ta.selectionStart = ta.selectionEnd = start + insert.length;
+}
+
+function updateSeoCounter(el, max) {
+  const countEl = el.id === 'seoTitle' ? document.getElementById('seoTitleCount') : document.getElementById('seoDescCount');
+  const len = el.value.length;
+  countEl.textContent = `${len}/${max} characters`;
+  countEl.style.color = len > max * 0.9 ? '#e63946' : len > max * 0.7 ? '#cc6600' : '#888';
+}
+
+function showToast(msg, type) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = `toast ${type}`;
+  toast.style.display = 'block';
+  setTimeout(() => { toast.style.display = 'none'; }, 3000);
+}
+</script>
+
+</body>
+</html>
