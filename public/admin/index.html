@@ -124,7 +124,7 @@ body{font-family:'Inter',sans-serif;background:#f0f2f5;color:#333;min-height:100
   <div class="dash-header">
     <div class="logo">
       <img src="/wp-content/uploads/2025/10/new-logo.png" alt="Mahraj">
-      <h2>Blog &amp; News Admin</h2>
+      <h2>Mahraj CMS Admin</h2>
     </div>
     <div class="user-info">
       <span id="adminUser">admin</span>
@@ -133,6 +133,15 @@ body{font-family:'Inter',sans-serif;background:#f0f2f5;color:#333;min-height:100
   </div>
 
   <div class="dash-body">
+    <!-- Main Section Tabs -->
+    <div class="admin-tabs" style="margin-bottom:24px;background:#1a1a2e;">
+      <button class="active" onclick="switchSection('posts',this)" style="color:#fff;">&#128220; Blog / News</button>
+      <button onclick="switchSection('events',this)" style="color:#fff;">&#127914; Event Products</button>
+      <button onclick="switchSection('bookings',this)" style="color:#fff;">&#128203; Bookings</button>
+    </div>
+
+    <!-- ==================== POSTS SECTION ==================== -->
+    <div id="sectionPosts">
     <!-- Stats -->
     <div class="stats-row" id="statsRow">
       <div class="stat-card"><div class="stat-value" id="statTotal">0</div><div class="stat-label">Total Posts</div></div>
@@ -170,6 +179,174 @@ body{font-family:'Inter',sans-serif;background:#f0f2f5;color:#333;min-height:100
         </thead>
         <tbody id="postsBody"></tbody>
       </table>
+    </div>
+    </div><!-- /sectionPosts -->
+
+    <!-- ==================== EVENT PRODUCTS SECTION ==================== -->
+    <div id="sectionEvents" style="display:none;">
+      <div class="stats-row" id="epStatsRow">
+        <div class="stat-card"><div class="stat-value" id="epStatTotal">0</div><div class="stat-label">Total Products</div></div>
+        <div class="stat-card"><div class="stat-value" id="epStatPublished">0</div><div class="stat-label">Published</div></div>
+        <div class="stat-card"><div class="stat-value" id="epStatHotSale">0</div><div class="stat-label">Hot Sales</div></div>
+        <div class="stat-card"><div class="stat-value" id="epStatRental">0</div><div class="stat-label">Rentals</div></div>
+      </div>
+      <div class="admin-tabs" id="epCatTabs">
+        <button class="active" onclick="switchEpCat('',this)">All Products</button>
+      </div>
+      <div class="posts-toolbar">
+        <input type="text" class="search-input" placeholder="Search event products..." id="epSearch" onkeyup="loadEventProducts()">
+        <button class="btn-primary" onclick="openEpEditor()">+ New Product</button>
+      </div>
+      <div class="posts-table">
+        <table>
+          <thead><tr><th>Image</th><th>Product</th><th>Category</th><th>Status</th><th>Stock</th><th>Tags</th><th>Actions</th></tr></thead>
+          <tbody id="epBody"></tbody>
+        </table>
+      </div>
+    </div><!-- /sectionEvents -->
+
+    <!-- ==================== BOOKINGS SECTION ==================== -->
+    <div id="sectionBookings" style="display:none;">
+      <div class="stats-row" id="bkStatsRow">
+        <div class="stat-card"><div class="stat-value" id="bkStatTotal">0</div><div class="stat-label">Total Bookings</div></div>
+        <div class="stat-card"><div class="stat-value" id="bkStatPending">0</div><div class="stat-label">Pending</div></div>
+        <div class="stat-card"><div class="stat-value" id="bkStatConfirmed">0</div><div class="stat-label">Confirmed</div></div>
+        <div class="stat-card"><div class="stat-value" id="bkStatCompleted">0</div><div class="stat-label">Completed</div></div>
+      </div>
+      <div class="posts-table">
+        <table>
+          <thead><tr><th>Ref</th><th>Customer</th><th>Product</th><th>Phone</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="bkBody"></tbody>
+        </table>
+      </div>
+    </div><!-- /sectionBookings -->
+
+  </div>
+</div>
+
+<!-- Event Product Editor Overlay -->
+<div class="editor-overlay" id="epEditorOverlay">
+  <div class="editor-form">
+    <div class="editor-header">
+      <h3 id="epEditorTitle">New Event Product</h3>
+      <button class="editor-close" onclick="closeEpEditor()">&times;</button>
+    </div>
+    <div class="editor-body">
+      <input type="hidden" id="epEditId">
+      <div class="form-group">
+        <label>Product Name *</label>
+        <input type="text" id="epName" placeholder="e.g. Mojo Barriers" oninput="autoEpSlug()">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>URL Slug</label>
+          <input type="text" id="epSlug" placeholder="auto-generated-from-name">
+        </div>
+        <div class="form-group">
+          <label>Category *</label>
+          <input type="text" id="epCategory" placeholder="e.g. crowd-control" list="epCatList">
+          <datalist id="epCatList">
+            <option value="crowd-control">Crowd Control & Barriers</option>
+            <option value="tents">Tents</option>
+            <option value="staging">Stage & Flooring</option>
+            <option value="furniture-decor">Furniture & Decor</option>
+            <option value="cabins-containers">Cabins & Containers</option>
+            <option value="power-ac">Power & AC</option>
+            <option value="lighting-branding">Lighting & Branding</option>
+          </datalist>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Short Description (shown on listing cards)</label>
+        <textarea id="epShortDesc" rows="2" placeholder="Brief description for product cards..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Full Description (HTML supported) *</label>
+        <div class="editor-toolbar">
+          <button onclick="insertEpTag('h2')">H2</button>
+          <button onclick="insertEpTag('h3')">H3</button>
+          <button onclick="insertEpTag('p')">P</button>
+          <button onclick="insertEpTag('strong')">B</button>
+          <button onclick="insertEpTag('ul')">UL</button>
+          <button onclick="insertEpTag('li')">LI</button>
+          <button onclick="insertEpTag('a')">Link</button>
+          <button onclick="insertEpTag('img')">IMG</button>
+        </div>
+        <textarea id="epDescription" class="content-editor" rows="10" placeholder="Detailed product description..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Main Image URL</label>
+          <input type="text" id="epImage" placeholder="/events-images/product.jpg">
+        </div>
+        <div class="form-group">
+          <label>Gallery Images (comma-separated URLs)</label>
+          <input type="text" id="epGallery" placeholder="/events-images/img1.jpg, /events-images/img2.jpg">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Price Info (displayed to customer)</label>
+        <input type="text" id="epPriceInfo" placeholder="Contact for pricing | Starting from AED 50/unit">
+      </div>
+      <div class="form-row-3">
+        <div class="form-group">
+          <label>Stock Status</label>
+          <select id="epStockStatus">
+            <option value="in_stock">In Stock</option>
+            <option value="out_of_stock">Out of Stock</option>
+            <option value="contact">Contact for Availability</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="epStatus">
+            <option value="published">Published</option>
+            <option value="draft">Draft</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Sort Order</label>
+          <input type="number" id="epSortOrder" value="0" min="0">
+        </div>
+      </div>
+      <div class="form-row-3">
+        <div class="form-group">
+          <label>Hot Sale?</label>
+          <select id="epHotSale"><option value="0">No</option><option value="1">Yes - Hot Sale</option></select>
+        </div>
+        <div class="form-group">
+          <label>Rental Available?</label>
+          <select id="epRental"><option value="0">No</option><option value="1">Yes - Rental</option></select>
+        </div>
+        <div class="form-group">
+          <label>Featured?</label>
+          <select id="epFeatured"><option value="0">No</option><option value="1">Yes - Featured</option></select>
+        </div>
+      </div>
+      <!-- SEO -->
+      <div class="seo-section">
+        <h4>&#128269; SEO Settings</h4>
+        <div class="form-group">
+          <label>Meta Title (appears in Google search)</label>
+          <input type="text" id="epMetaTitle" placeholder="Product Name - Mahraj Industries Event Management" maxlength="70">
+        </div>
+        <div class="form-group">
+          <label>Meta Description (appears below title in Google)</label>
+          <textarea id="epMetaDesc" rows="2" placeholder="SEO description..." maxlength="170"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Focus Keywords (comma-separated)</label>
+          <input type="text" id="epMetaKeywords" placeholder="mojo barriers UAE, crowd control barriers Dubai">
+        </div>
+        <div class="form-group">
+          <label>OG Image URL (for social media)</label>
+          <input type="text" id="epOgImage" placeholder="Defaults to main image">
+        </div>
+      </div>
+    </div>
+    <div class="editor-footer">
+      <button class="btn-secondary" onclick="closeEpEditor()">Cancel</button>
+      <button class="btn-primary" onclick="saveEventProduct()">Save Product</button>
     </div>
   </div>
 </div>
@@ -582,6 +759,269 @@ function showToast(msg, type) {
   toast.className = `toast ${type}`;
   toast.style.display = 'block';
   setTimeout(() => { toast.style.display = 'none'; }, 3000);
+}
+
+// ============================
+// SECTION SWITCHER
+// ============================
+function switchSection(section, btn) {
+  document.querySelectorAll('.dash-body > .admin-tabs:first-child button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('sectionPosts').style.display = section === 'posts' ? '' : 'none';
+  document.getElementById('sectionEvents').style.display = section === 'events' ? '' : 'none';
+  document.getElementById('sectionBookings').style.display = section === 'bookings' ? '' : 'none';
+  if (section === 'events') loadEventProducts();
+  if (section === 'bookings') loadBookings();
+  if (section === 'posts') loadAdminPosts();
+}
+
+// ============================
+// EVENT PRODUCTS ADMIN
+// ============================
+let epCurrentCat = '';
+
+async function loadEventProducts() {
+  try {
+    let url = '/api/admin/event-products';
+    if (epCurrentCat) url += '?category=' + epCurrentCat;
+    const res = await fetch(url, {headers: headers()});
+    if (res.status === 401) { doLogout(); return; }
+    const data = await res.json();
+    const products = data.products || [];
+    const search = (document.getElementById('epSearch').value || '').toLowerCase();
+    const filtered = search ? products.filter(p => p.name.toLowerCase().includes(search) || (p.category||'').toLowerCase().includes(search)) : products;
+
+    // Stats
+    document.getElementById('epStatTotal').textContent = products.length;
+    document.getElementById('epStatPublished').textContent = products.filter(p => p.status === 'published').length;
+    document.getElementById('epStatHotSale').textContent = products.filter(p => p.is_hot_sale).length;
+    document.getElementById('epStatRental').textContent = products.filter(p => p.is_rental).length;
+
+    // Category tabs
+    const cats = [...new Set(products.map(p => p.category))].sort();
+    const tabsEl = document.getElementById('epCatTabs');
+    tabsEl.innerHTML = '<button class="' + (!epCurrentCat ? 'active' : '') + '" onclick="switchEpCat(\'\',this)">All (' + products.length + ')</button>' +
+      cats.map(c => '<button class="' + (epCurrentCat === c ? 'active' : '') + '" onclick="switchEpCat(\'' + c + '\',this)">' + c.replace(/-/g,' ').replace(/\b\w/g,l=>l.toUpperCase()) + ' (' + products.filter(p=>p.category===c).length + ')</button>').join('');
+
+    const tbody = document.getElementById('epBody');
+    if (!filtered.length) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:40px;color:#999">No event products found.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(p => {
+      const stockBadge = p.stock_status === 'in_stock' ? '<span style="background:#dcfce7;color:#16a34a;padding:2px 8px;border-radius:10px;font-size:11px;">In Stock</span>' : p.stock_status === 'out_of_stock' ? '<span style="background:#fee2e2;color:#dc2626;padding:2px 8px;border-radius:10px;font-size:11px;">Out of Stock</span>' : '<span style="background:#fef3c7;color:#d97706;padding:2px 8px;border-radius:10px;font-size:11px;">Contact</span>';
+      const tags = [];
+      if (p.is_hot_sale) tags.push('<span style="background:#fef3c7;color:#d97706;padding:2px 6px;border-radius:8px;font-size:10px;">HOT</span>');
+      if (p.is_rental) tags.push('<span style="background:#dbeafe;color:#2563eb;padding:2px 6px;border-radius:8px;font-size:10px;">RENTAL</span>');
+      if (p.is_featured) tags.push('<span style="background:#f3e8ff;color:#7c3aed;padding:2px 6px;border-radius:8px;font-size:10px;">FEATURED</span>');
+      return `<tr>
+        <td><img src="${p.image || '/wp-content/uploads/2025/10/logo-100x100.png'}" alt="${p.name}" style="width:50px;height:40px;object-fit:cover;border-radius:4px;"></td>
+        <td><strong>${p.name}</strong><br><small style="color:#888">/events-managment/${p.slug}/</small></td>
+        <td style="font-size:12px;">${(p.category||'').replace(/-/g,' ')}</td>
+        <td><span class="status-badge ${p.status}">${p.status}</span></td>
+        <td>${stockBadge}</td>
+        <td>${tags.join(' ')}</td>
+        <td class="actions">
+          ${p.status === 'published' ? '<a href="/events-managment/' + p.slug + '/" target="_blank" style="display:inline-block;background:#00802b;color:#fff;padding:6px 10px;border-radius:6px;font-size:11px;text-decoration:none;margin-right:2px;">View</a>' : ''}
+          <button class="btn-edit" onclick="editEventProduct(${p.id})">Edit</button>
+          <button class="btn-danger" onclick="deleteEventProduct(${p.id},'${p.name.replace(/'/g,"\\'")}')">Del</button>
+        </td>
+      </tr>`;
+    }).join('');
+  } catch (e) {
+    showToast('Error loading event products', 'error');
+  }
+}
+
+function switchEpCat(cat, btn) {
+  epCurrentCat = cat;
+  document.querySelectorAll('#epCatTabs button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  loadEventProducts();
+}
+
+function openEpEditor(id) {
+  document.getElementById('epEditorOverlay').classList.add('active');
+  document.getElementById('epEditorTitle').textContent = id ? 'Edit Event Product' : 'New Event Product';
+  document.getElementById('epEditId').value = id || '';
+  if (!id) clearEpForm();
+  document.body.style.overflow = 'hidden';
+}
+
+function closeEpEditor() {
+  document.getElementById('epEditorOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function clearEpForm() {
+  ['epName','epSlug','epShortDesc','epDescription','epImage','epGallery','epPriceInfo','epMetaTitle','epMetaDesc','epMetaKeywords','epOgImage'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('epCategory').value = 'crowd-control';
+  document.getElementById('epStockStatus').value = 'in_stock';
+  document.getElementById('epStatus').value = 'published';
+  document.getElementById('epSortOrder').value = '0';
+  document.getElementById('epHotSale').value = '0';
+  document.getElementById('epRental').value = '0';
+  document.getElementById('epFeatured').value = '0';
+}
+
+function autoEpSlug() {
+  const name = document.getElementById('epName').value;
+  if (!document.getElementById('epEditId').value) {
+    document.getElementById('epSlug').value = name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  }
+}
+
+async function editEventProduct(id) {
+  try {
+    const res = await fetch('/api/admin/event-products/' + id, {headers: headers()});
+    if (res.status === 401) { doLogout(); return; }
+    const data = await res.json();
+    const p = data.product;
+    document.getElementById('epEditId').value = p.id;
+    document.getElementById('epName').value = p.name || '';
+    document.getElementById('epSlug').value = p.slug || '';
+    document.getElementById('epShortDesc').value = p.short_description || '';
+    document.getElementById('epDescription').value = p.description || '';
+    document.getElementById('epCategory').value = p.category || '';
+    document.getElementById('epImage').value = p.image || '';
+    document.getElementById('epGallery').value = p.gallery || '';
+    document.getElementById('epPriceInfo').value = p.price_info || '';
+    document.getElementById('epStockStatus').value = p.stock_status || 'in_stock';
+    document.getElementById('epStatus').value = p.status || 'published';
+    document.getElementById('epSortOrder').value = p.sort_order || 0;
+    document.getElementById('epHotSale').value = p.is_hot_sale ? '1' : '0';
+    document.getElementById('epRental').value = p.is_rental ? '1' : '0';
+    document.getElementById('epFeatured').value = p.is_featured ? '1' : '0';
+    document.getElementById('epMetaTitle').value = p.meta_title || '';
+    document.getElementById('epMetaDesc').value = p.meta_description || '';
+    document.getElementById('epMetaKeywords').value = p.meta_keywords || '';
+    document.getElementById('epOgImage').value = p.og_image || '';
+    openEpEditor(id);
+  } catch (e) {
+    showToast('Error loading product', 'error');
+  }
+}
+
+async function saveEventProduct() {
+  const id = document.getElementById('epEditId').value;
+  const body = {
+    name: document.getElementById('epName').value,
+    slug: document.getElementById('epSlug').value,
+    short_description: document.getElementById('epShortDesc').value,
+    description: document.getElementById('epDescription').value,
+    category: document.getElementById('epCategory').value,
+    image: document.getElementById('epImage').value,
+    gallery: document.getElementById('epGallery').value,
+    price_info: document.getElementById('epPriceInfo').value,
+    stock_status: document.getElementById('epStockStatus').value,
+    status: document.getElementById('epStatus').value,
+    sort_order: parseInt(document.getElementById('epSortOrder').value) || 0,
+    is_hot_sale: document.getElementById('epHotSale').value === '1',
+    is_rental: document.getElementById('epRental').value === '1',
+    is_featured: document.getElementById('epFeatured').value === '1',
+    meta_title: document.getElementById('epMetaTitle').value,
+    meta_description: document.getElementById('epMetaDesc').value,
+    meta_keywords: document.getElementById('epMetaKeywords').value,
+    og_image: document.getElementById('epOgImage').value
+  };
+
+  if (!body.name) { showToast('Product name is required', 'error'); return; }
+
+  try {
+    const url = id ? '/api/admin/event-products/' + id : '/api/admin/event-products';
+    const method = id ? 'PUT' : 'POST';
+    const res = await fetch(url, {method, headers: headers(), body: JSON.stringify(body)});
+    if (res.status === 401) { doLogout(); return; }
+    const data = await res.json();
+    if (data.success || data.id) {
+      showToast(id ? 'Product updated!' : 'Product created!', 'success');
+      closeEpEditor();
+      loadEventProducts();
+    } else {
+      showToast(data.error || 'Error saving product', 'error');
+    }
+  } catch (e) {
+    showToast('Error saving product: ' + e.message, 'error');
+  }
+}
+
+async function deleteEventProduct(id, name) {
+  if (!confirm('Delete "' + name + '"? This cannot be undone.')) return;
+  try {
+    const res = await fetch('/api/admin/event-products/' + id, {method:'DELETE', headers:headers()});
+    if (res.status === 401) { doLogout(); return; }
+    const data = await res.json();
+    if (data.success) { showToast('Product deleted', 'success'); loadEventProducts(); }
+  } catch (e) { showToast('Error deleting product', 'error'); }
+}
+
+function insertEpTag(tag) {
+  const ta = document.getElementById('epDescription');
+  const start = ta.selectionStart, end = ta.selectionEnd;
+  const text = ta.value, selected = text.substring(start, end);
+  let insert = '';
+  if (tag === 'a') { const url = prompt('Enter URL:', 'https://'); if (url) insert = '<a href="' + url + '">' + (selected || 'Link text') + '</a>'; else return; }
+  else if (tag === 'img') { const url = prompt('Enter image URL:', 'https://'); if (url) insert = '<img src="' + url + '" alt="' + (selected || 'image') + '" loading="lazy" style="width:100%;border-radius:8px;">'; else return; }
+  else if (tag === 'ul') { insert = '<ul>\n  <li>' + (selected || 'Item') + '</li>\n</ul>'; }
+  else { insert = '<' + tag + '>' + (selected || '') + '</' + tag + '>'; }
+  ta.value = text.substring(0, start) + insert + text.substring(end);
+  ta.focus();
+}
+
+// ============================
+// BOOKINGS ADMIN
+// ============================
+async function loadBookings() {
+  try {
+    const res = await fetch('/api/admin/bookings', {headers: headers()});
+    if (res.status === 401) { doLogout(); return; }
+    const data = await res.json();
+    const bookings = data.bookings || [];
+
+    document.getElementById('bkStatTotal').textContent = bookings.length;
+    document.getElementById('bkStatPending').textContent = bookings.filter(b => b.status === 'pending').length;
+    document.getElementById('bkStatConfirmed').textContent = bookings.filter(b => b.status === 'confirmed').length;
+    document.getElementById('bkStatCompleted').textContent = bookings.filter(b => b.status === 'completed').length;
+
+    const tbody = document.getElementById('bkBody');
+    if (!bookings.length) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:40px;color:#999">No bookings yet.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = bookings.map(b => {
+      const date = b.created_at ? new Date(b.created_at).toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'}) : '';
+      const statusColors = {pending:'#cc6600',confirmed:'#00802b',completed:'#0066cc',cancelled:'#e63946'};
+      return `<tr>
+        <td><strong style="font-size:13px;color:#ea5501">${b.booking_ref}</strong></td>
+        <td>${b.contact_name}<br><small style="color:#888">${b.contact_email}</small></td>
+        <td style="font-size:13px">${b.product_name || 'N/A'}</td>
+        <td style="font-size:13px">${b.contact_phone}</td>
+        <td style="font-size:13px">${date}${b.event_date ? '<br><small>Event: ' + b.event_date + '</small>' : ''}</td>
+        <td><span style="background:${(statusColors[b.status]||'#888')}22;color:${statusColors[b.status]||'#888'};padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;text-transform:uppercase">${b.status}</span></td>
+        <td>
+          <select onchange="updateBookingStatus(${b.id},this.value)" style="padding:4px 8px;border:1px solid #ddd;border-radius:4px;font-size:12px;">
+            <option value="pending" ${b.status==='pending'?'selected':''}>Pending</option>
+            <option value="confirmed" ${b.status==='confirmed'?'selected':''}>Confirmed</option>
+            <option value="completed" ${b.status==='completed'?'selected':''}>Completed</option>
+            <option value="cancelled" ${b.status==='cancelled'?'selected':''}>Cancelled</option>
+          </select>
+        </td>
+      </tr>`;
+    }).join('');
+  } catch (e) {
+    showToast('Error loading bookings', 'error');
+  }
+}
+
+async function updateBookingStatus(id, status) {
+  try {
+    const res = await fetch('/api/admin/bookings/' + id, {method:'PUT', headers:headers(), body:JSON.stringify({status})});
+    if (res.ok) { showToast('Booking status updated', 'success'); loadBookings(); }
+  } catch (e) { showToast('Error updating booking', 'error'); }
 }
 </script>
 

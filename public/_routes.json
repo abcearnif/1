@@ -4,12 +4,15 @@
     "/api/*",
     "/wp-json/*",
     "/blogs/*",
-    "/news-press/*"
+    "/news-press/*",
+    "/events-managment/*"
   ],
   "exclude": [
     "/blogs/",
     "/blogs/index.html",
     "/news-press/",
-    "/news-press/index.html"
+    "/news-press/index.html",
+    "/events-managment/",
+    "/events-managment/index.html"
   ]
 }

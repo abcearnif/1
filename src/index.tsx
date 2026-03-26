@@ -169,7 +169,178 @@ async function ensureDB(db: D1Database) {
   )`).run()
 
   await db.prepare(`INSERT OR IGNORE INTO admin_users (username, password_hash) VALUES ('admin', 'mahraj2026')`).run()
+
+  // Event Products table
+  await db.prepare(`CREATE TABLE IF NOT EXISTS event_products (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    slug TEXT UNIQUE NOT NULL,
+    description TEXT,
+    short_description TEXT,
+    category TEXT NOT NULL DEFAULT 'general',
+    image TEXT,
+    gallery TEXT,
+    price_info TEXT,
+    meta_title TEXT,
+    meta_description TEXT,
+    meta_keywords TEXT,
+    og_image TEXT,
+    stock_status TEXT DEFAULT 'in_stock',
+    is_hot_sale INTEGER DEFAULT 0,
+    is_rental INTEGER DEFAULT 0,
+    is_featured INTEGER DEFAULT 0,
+    sort_order INTEGER DEFAULT 0,
+    status TEXT NOT NULL DEFAULT 'published',
+    views INTEGER DEFAULT 0,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  )`).run()
+
+  await db.prepare(`CREATE INDEX IF NOT EXISTS idx_ep_slug ON event_products(slug)`).run()
+  await db.prepare(`CREATE INDEX IF NOT EXISTS idx_ep_category ON event_products(category)`).run()
+  await db.prepare(`CREATE INDEX IF NOT EXISTS idx_ep_status ON event_products(status)`).run()
+
+  // Bookings table
+  await db.prepare(`CREATE TABLE IF NOT EXISTS bookings (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    booking_ref TEXT UNIQUE NOT NULL,
+    product_id INTEGER,
+    product_name TEXT,
+    contact_name TEXT NOT NULL,
+    contact_email TEXT NOT NULL,
+    contact_phone TEXT NOT NULL,
+    company_name TEXT,
+    client_type TEXT DEFAULT 'individual',
+    location TEXT,
+    event_date TEXT,
+    notes TEXT,
+    status TEXT DEFAULT 'pending',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  )`).run()
 }
+
+// =========================================================
+// Event Products Public API Routes
+// =========================================================
+
+// Get all published event products
+app.get('/api/event-products', async (c) => {
+  try {
+    const db = c.env.DB
+    await ensureDB(db)
+    const category = c.req.query('category')
+    const hot = c.req.query('hot_sale')
+    const rental = c.req.query('rental')
+
+    let where = "WHERE status = 'published'"
+    const params: any[] = []
+
+    if (category) { where += " AND category = ?"; params.push(category) }
+    if (hot === '1') { where += " AND is_hot_sale = 1" }
+    if (rental === '1') { where += " AND is_rental = 1" }
+
+    const products = await db.prepare(
+      `SELECT * FROM event_products ${where} ORDER BY sort_order ASC, is_featured DESC, name ASC`
+    ).bind(...params).all()
+
+    return c.json({ products: products.results })
+  } catch (e: any) {
+    return c.json({ error: e.message }, 500)
+  }
+})
+
+// Get single event product by slug
+app.get('/api/event-products/:slug', async (c) => {
+  try {
+    const db = c.env.DB
+    await ensureDB(db)
+    const slug = c.req.param('slug')
+    const product = await db.prepare(
+      `SELECT * FROM event_products WHERE slug = ? AND status = 'published'`
+    ).bind(slug).first()
+    if (!product) return c.json({ error: 'Product not found' }, 404)
+
+    await db.prepare(`UPDATE event_products SET views = views + 1 WHERE slug = ?`).bind(slug).run()
+
+    // Get related products in same category
+    const related = await db.prepare(
+      `SELECT id, name, slug, short_description, image, category, stock_status, is_hot_sale, is_rental
+       FROM event_products WHERE category = ? AND slug != ? AND status = 'published'
+       ORDER BY sort_order ASC LIMIT 4`
+    ).bind((product as any).category, slug).all()
+
+    return c.json({ product, related: related.results })
+  } catch (e: any) {
+    return c.json({ error: e.message }, 500)
+  }
+})
+
+// Get event product categories
+app.get('/api/event-categories', async (c) => {
+  try {
+    const db = c.env.DB
+    await ensureDB(db)
+    const cats = await db.prepare(
+      `SELECT category, COUNT(*) as count FROM event_products WHERE status = 'published' GROUP BY category ORDER BY category ASC`
+    ).all()
+    return c.json({ categories: cats.results })
+  } catch (e: any) {
+    return c.json({ error: e.message }, 500)
+  }
+})
+
+// =========================================================
+// Booking API Routes
+// =========================================================
+
+app.post('/api/bookings', async (c) => {
+  try {
+    const db = c.env.DB
+    await ensureDB(db)
+    const body = await c.req.json()
+
+    if (!body.contact_name || !body.contact_email || !body.contact_phone) {
+      return c.json({ error: 'Name, email, and phone are required' }, 400)
+    }
+
+    const ref = 'MHJ-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase()
+
+    await db.prepare(
+      `INSERT INTO bookings (booking_ref, product_id, product_name, contact_name, contact_email, contact_phone, company_name, client_type, location, event_date, notes)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    ).bind(
+      ref,
+      body.product_id || null,
+      body.product_name || '',
+      body.contact_name,
+      body.contact_email,
+      body.contact_phone,
+      body.company_name || '',
+      body.client_type || 'individual',
+      body.location || '',
+      body.event_date || '',
+      body.notes || ''
+    ).run()
+
+    return c.json({ success: true, booking_ref: ref, message: 'Booking confirmed! Our team will contact you within 30 minutes.' })
+  } catch (e: any) {
+    return c.json({ error: e.message }, 500)
+  }
+})
+
+// Get booking by ref (for slip)
+app.get('/api/bookings/:ref', async (c) => {
+  try {
+    const db = c.env.DB
+    await ensureDB(db)
+    const ref = c.req.param('ref')
+    const booking = await db.prepare(`SELECT * FROM bookings WHERE booking_ref = ?`).bind(ref).first()
+    if (!booking) return c.json({ error: 'Booking not found' }, 404)
+    return c.json({ booking })
+  } catch (e: any) {
+    return c.json({ error: e.message }, 500)
+  }
+})
 
 // =========================================================
 // Blog/News Public API Routes
@@ -475,6 +646,661 @@ app.delete('/api/admin/posts/:id', adminAuth, async (c) => {
     return c.json({ success: true })
   } catch (e: any) {
     return c.json({ error: e.message }, 500)
+  }
+})
+
+// =========================================================
+// Admin Event Products CRUD
+// =========================================================
+
+// List all event products (admin)
+app.get('/api/admin/event-products', adminAuth, async (c) => {
+  try {
+    const db = c.env.DB
+    await ensureDB(db)
+    const category = c.req.query('category')
+    let where = "WHERE 1=1"
+    const params: any[] = []
+    if (category) { where += " AND category = ?"; params.push(category) }
+
+    const products = await db.prepare(
+      `SELECT * FROM event_products ${where} ORDER BY sort_order ASC, created_at DESC`
+    ).bind(...params).all()
+
+    return c.json({ products: products.results })
+  } catch (e: any) {
+    return c.json({ error: e.message }, 500)
+  }
+})
+
+// Get single event product (admin)
+app.get('/api/admin/event-products/:id', adminAuth, async (c) => {
+  try {
+    const db = c.env.DB
+    const id = c.req.param('id')
+    const product = await db.prepare(`SELECT * FROM event_products WHERE id = ?`).bind(id).first()
+    if (!product) return c.json({ error: 'Product not found' }, 404)
+    return c.json({ product })
+  } catch (e: any) {
+    return c.json({ error: e.message }, 500)
+  }
+})
+
+// Create event product (admin)
+app.post('/api/admin/event-products', adminAuth, async (c) => {
+  try {
+    const db = c.env.DB
+    const body = await c.req.json()
+
+    const slug = body.slug || body.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+    const result = await db.prepare(
+      `INSERT INTO event_products (name, slug, description, short_description, category, image, gallery, price_info, meta_title, meta_description, meta_keywords, og_image, stock_status, is_hot_sale, is_rental, is_featured, sort_order, status)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    ).bind(
+      body.name,
+      slug,
+      body.description || '',
+      body.short_description || '',
+      body.category || 'general',
+      body.image || '',
+      body.gallery || '',
+      body.price_info || '',
+      body.meta_title || body.name + ' - Mahraj Industries Event Management',
+      body.meta_description || body.short_description || '',
+      body.meta_keywords || '',
+      body.og_image || body.image || '',
+      body.stock_status || 'in_stock',
+      body.is_hot_sale ? 1 : 0,
+      body.is_rental ? 1 : 0,
+      body.is_featured ? 1 : 0,
+      body.sort_order || 0,
+      body.status || 'published'
+    ).run()
+
+    return c.json({ success: true, id: result.meta.last_row_id, slug })
+  } catch (e: any) {
+    return c.json({ error: e.message }, 500)
+  }
+})
+
+// Update event product (admin)
+app.put('/api/admin/event-products/:id', adminAuth, async (c) => {
+  try {
+    const db = c.env.DB
+    const id = c.req.param('id')
+    const body = await c.req.json()
+    const existing = await db.prepare(`SELECT * FROM event_products WHERE id = ?`).bind(id).first() as any
+    if (!existing) return c.json({ error: 'Product not found' }, 404)
+
+    await db.prepare(
+      `UPDATE event_products SET
+        name = ?, slug = ?, description = ?, short_description = ?, category = ?,
+        image = ?, gallery = ?, price_info = ?, meta_title = ?, meta_description = ?,
+        meta_keywords = ?, og_image = ?, stock_status = ?, is_hot_sale = ?, is_rental = ?,
+        is_featured = ?, sort_order = ?, status = ?, updated_at = CURRENT_TIMESTAMP
+       WHERE id = ?`
+    ).bind(
+      body.name || existing.name,
+      body.slug || existing.slug,
+      body.description !== undefined ? body.description : existing.description,
+      body.short_description !== undefined ? body.short_description : existing.short_description,
+      body.category || existing.category,
+      body.image !== undefined ? body.image : existing.image,
+      body.gallery !== undefined ? body.gallery : existing.gallery,
+      body.price_info !== undefined ? body.price_info : existing.price_info,
+      body.meta_title || existing.meta_title,
+      body.meta_description !== undefined ? body.meta_description : existing.meta_description,
+      body.meta_keywords !== undefined ? body.meta_keywords : existing.meta_keywords,
+      body.og_image !== undefined ? body.og_image : existing.og_image,
+      body.stock_status || existing.stock_status,
+      body.is_hot_sale !== undefined ? (body.is_hot_sale ? 1 : 0) : existing.is_hot_sale,
+      body.is_rental !== undefined ? (body.is_rental ? 1 : 0) : existing.is_rental,
+      body.is_featured !== undefined ? (body.is_featured ? 1 : 0) : existing.is_featured,
+      body.sort_order !== undefined ? body.sort_order : existing.sort_order,
+      body.status || existing.status,
+      id
+    ).run()
+
+    return c.json({ success: true })
+  } catch (e: any) {
+    return c.json({ error: e.message }, 500)
+  }
+})
+
+// Delete event product (admin)
+app.delete('/api/admin/event-products/:id', adminAuth, async (c) => {
+  try {
+    const db = c.env.DB
+    const id = c.req.param('id')
+    await db.prepare(`DELETE FROM event_products WHERE id = ?`).bind(id).run()
+    return c.json({ success: true })
+  } catch (e: any) {
+    return c.json({ error: e.message }, 500)
+  }
+})
+
+// Admin bookings list
+app.get('/api/admin/bookings', adminAuth, async (c) => {
+  try {
+    const db = c.env.DB
+    await ensureDB(db)
+    const bookings = await db.prepare(
+      `SELECT * FROM bookings ORDER BY created_at DESC`
+    ).all()
+    return c.json({ bookings: bookings.results })
+  } catch (e: any) {
+    return c.json({ error: e.message }, 500)
+  }
+})
+
+// Update booking status (admin)
+app.put('/api/admin/bookings/:id', adminAuth, async (c) => {
+  try {
+    const db = c.env.DB
+    const id = c.req.param('id')
+    const body = await c.req.json()
+    await db.prepare(`UPDATE bookings SET status = ? WHERE id = ?`).bind(body.status || 'pending', id).run()
+    return c.json({ success: true })
+  } catch (e: any) {
+    return c.json({ error: e.message }, 500)
+  }
+})
+
+// =========================================================
+// Server-Side Rendered Individual Event Product Pages
+// =========================================================
+
+function renderEventProductPage(product: any, related: any[]) {
+  const metaTitle = product.meta_title || `${product.name} - Mahraj Industries Event Management`;
+  const metaDesc = product.meta_description || product.short_description || '';
+  const metaKeywords = product.meta_keywords || '';
+  const ogImage = product.og_image || product.image || '/wp-content/uploads/2025/10/LOGO-INDUSTRIES.png';
+  const canonicalUrl = `https://mahrajindustries.com/events-managment/${product.slug}/`;
+  const gallery = product.gallery ? product.gallery.split(',').map((g: string) => g.trim()).filter(Boolean) : [];
+  const stockLabel = product.stock_status === 'in_stock' ? 'In Stock' : product.stock_status === 'out_of_stock' ? 'Out of Stock' : 'Contact for Availability';
+  const stockColor = product.stock_status === 'in_stock' ? '#16a34a' : product.stock_status === 'out_of_stock' ? '#dc2626' : '#f59e0b';
+
+  const relatedHtml = related.length > 0 ? `
+    <section style="margin-top:48px;padding-top:32px;border-top:2px solid #f0f0f0;">
+      <h3 style="font-size:1.4rem;margin-bottom:24px;color:#1a1a2e;">Related Products</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;">
+        ${related.map((r: any) => `<a href="/events-managment/${r.slug}/" style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.06);text-decoration:none;color:inherit;transition:all 0.3s;">
+          ${r.image ? `<img src="${r.image}" alt="${r.name}" loading="lazy" style="width:100%;height:160px;object-fit:cover;">` : ''}
+          <div style="padding:14px 16px;">
+            <h4 style="font-size:0.95rem;color:#1a1a2e;line-height:1.4;margin:0 0 6px;">${r.name}</h4>
+            ${r.is_hot_sale ? '<span style="background:#fee2e2;color:#dc2626;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;">HOT SALE</span>' : ''}
+            ${r.is_rental ? '<span style="background:#e0f2fe;color:#0284c7;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;">RENTAL</span>' : ''}
+          </div>
+        </a>`).join('')}
+      </div>
+    </section>` : '';
+
+  const productSchema = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": product.name,
+    "description": metaDesc,
+    "image": ogImage.startsWith('http') ? ogImage : `https://mahrajindustries.com${ogImage}`,
+    "brand": {"@type": "Brand", "name": "Mahraj Industries"},
+    "offers": {
+      "@type": "Offer",
+      "availability": product.stock_status === 'in_stock' ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      "priceCurrency": "AED",
+      "url": canonicalUrl
+    },
+    "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "2506"}
+  });
+
+  const breadcrumbSchema = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mahrajindustries.com/"},
+      {"@type": "ListItem", "position": 2, "name": "Event Management", "item": "https://mahrajindustries.com/events-managment/"},
+      {"@type": "ListItem", "position": 3, "name": product.name, "item": canonicalUrl}
+    ]
+  });
+
+  return `<!DOCTYPE html>
+<html lang="en-US" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#ea5501">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="x-dns-prefetch-control" content="on">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="/wp-content/uploads/2025/10/new-logo.png" fetchpriority="high">
+
+<title>${metaTitle}</title>
+<meta name="description" content="${metaDesc}">
+<meta name="keywords" content="${metaKeywords}">
+<meta name="robots" content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
+<link rel="canonical" href="${canonicalUrl}">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="product">
+<meta property="og:title" content="${metaTitle}">
+<meta property="og:description" content="${metaDesc}">
+<meta property="og:url" content="${canonicalUrl}">
+<meta property="og:site_name" content="Mahraj Industries">
+<meta property="og:image" content="${ogImage}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${metaTitle}">
+<meta name="twitter:description" content="${metaDesc}">
+<meta name="twitter:image" content="${ogImage}">
+<meta name="geo.region" content="AE-DU">
+<meta name="geo.placename" content="Dubai, United Arab Emirates">
+<link rel="alternate" hreflang="en" href="${canonicalUrl}">
+<link rel="alternate" hreflang="x-default" href="${canonicalUrl}">
+
+<script type="application/ld+json">${productSchema}</script>
+<script type="application/ld+json">${breadcrumbSchema}</script>
+
+<link rel="icon" href="/wp-content/uploads/2025/10/logo-100x100.png" sizes="32x32">
+<link rel="icon" href="/wp-content/uploads/2025/10/logo-300x300.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/wp-content/uploads/2025/10/logo-300x300.png">
+
+<link rel="stylesheet" href="/static/menu-styles.css">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter','Space Grotesk',sans-serif;color:#333;background:#f8f9fa;line-height:1.6}
+.elementor-menu-toggle,.elementor-nav-menu--dropdown,.elementor-nav-menu__container{display:none!important}
+.mahraj-navbar{display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:10px 20px;position:relative}
+.mahraj-navbar .mahraj-logo img{height:42px;width:auto;display:block}
+.mahraj-navbar .mahraj-logo{text-decoration:none;flex-shrink:0}
+.mahraj-nav-links{display:flex;align-items:center;gap:0;list-style:none;margin:0;padding:0}
+.mahraj-nav-links>li{position:relative}
+.mahraj-nav-links>li>a{color:#e0e0e0;text-decoration:none;font-size:14px;font-weight:500;padding:12px 14px;display:flex;align-items:center;gap:4px;font-family:'Inter',sans-serif;white-space:nowrap}
+.mahraj-nav-links>li>a:hover{color:#ea5501}
+.mahraj-nav-links>li>a.mahraj-cta-btn{background:#ea5501;color:#fff;border-radius:4px;padding:10px 18px;margin-left:8px}
+.mahraj-nav-links>li>a.mahraj-cta-btn:hover{background:#d44a00}
+.mahraj-dropdown{display:none;position:absolute;top:100%;left:0;background:#1f1f1f;min-width:220px;border-radius:0 0 8px 8px;box-shadow:0 8px 24px rgba(0,0,0,0.3);z-index:100;padding:8px 0}
+.mahraj-nav-links>li:hover>.mahraj-dropdown{display:block}
+.mahraj-dropdown a{display:block;padding:10px 20px;color:#ccc;text-decoration:none;font-size:13px;font-weight:400;transition:all 0.2s}
+.mahraj-dropdown a:hover{color:#ea5501;background:rgba(234,85,1,0.05)}
+.mahraj-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+.mahraj-hamburger span{display:block;width:24px;height:2px;background:#fff;transition:0.3s}
+@media(max-width:1024px){.mahraj-nav-links,.mahraj-navbar>.mahraj-cta-btn{display:none!important}.mahraj-hamburger{display:flex!important}}
+.mahraj-mobile-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:99995}
+.mahraj-mobile-overlay.active{display:block}
+.mahraj-mobile-sidebar{position:fixed;top:0;right:-320px;width:300px;max-width:85vw;height:100%;background:#111;z-index:99996;transition:right .35s ease;overflow-y:auto}
+.mahraj-mobile-sidebar.active{right:0}
+.mahraj-m-item{display:block;padding:14px 20px;color:#ddd;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);font-size:14px}
+.mahraj-m-sub{display:none;background:rgba(0,0,0,0.3)}
+.mahraj-m-sub.open{display:block}
+.mahraj-m-sub a{display:block;padding:10px 20px 10px 36px;color:#aaa;text-decoration:none;font-size:13px;border-bottom:1px solid rgba(255,255,255,0.03)}
+.mahraj-m-toggle{background:none;border:none;color:#ea5501;font-size:16px;cursor:pointer;padding:10px}
+
+/* Product Page Styles */
+.product-hero{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);padding:50px 20px 30px;color:#fff}
+.product-hero .container{max-width:1200px;margin:0 auto}
+.product-hero .breadcrumb{font-size:14px;opacity:0.7;margin-bottom:16px}
+.product-hero .breadcrumb a{color:#ea5501;text-decoration:none}
+.product-hero .breadcrumb a:hover{text-decoration:underline}
+.product-layout{max-width:1200px;margin:0 auto;padding:40px 20px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.product-gallery{position:sticky;top:100px}
+.product-gallery .main-img{width:100%;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.1);aspect-ratio:4/3;object-fit:cover}
+.product-gallery .thumb-row{display:flex;gap:8px;margin-top:12px;overflow-x:auto}
+.product-gallery .thumb-row img{width:80px;height:60px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid transparent;transition:border 0.3s}
+.product-gallery .thumb-row img:hover,.product-gallery .thumb-row img.active{border-color:#ea5501}
+.product-info h1{font-size:2rem;font-weight:800;color:#1a1a2e;margin-bottom:12px;line-height:1.3}
+.product-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.product-badges .badge{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;text-transform:uppercase}
+.badge-stock{background:#dcfce7;color:#16a34a}
+.badge-out{background:#fee2e2;color:#dc2626}
+.badge-hot{background:#fef3c7;color:#d97706}
+.badge-rental{background:#dbeafe;color:#2563eb}
+.badge-featured{background:#f3e8ff;color:#7c3aed}
+.product-desc{font-size:1rem;line-height:1.8;color:#555;margin-bottom:24px}
+.product-desc h2,.product-desc h3{color:#1a1a2e;margin:20px 0 10px}
+.product-desc ul{padding-left:20px;margin:10px 0}
+.product-desc li{margin-bottom:6px}
+.product-desc a{color:#ea5501}
+.book-section{background:#fff;border:2px solid #ea5501;border-radius:16px;padding:24px;margin-top:24px}
+.book-section h3{color:#ea5501;font-size:1.1rem;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.book-btns{display:flex;gap:12px;flex-wrap:wrap}
+.book-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;border:none;transition:all 0.3s}
+.book-btn-primary{background:linear-gradient(135deg,#ea5501,#d44a00);color:#fff}
+.book-btn-primary:hover{background:linear-gradient(135deg,#d44a00,#b33a00);transform:translateY(-2px)}
+.book-btn-wa{background:#25d366;color:#fff}
+.book-btn-wa:hover{background:#1eba57}
+.book-btn-email{background:#1a1a2e;color:#fff}
+.book-btn-email:hover{background:#0f0f1e}
+.price-info{background:linear-gradient(135deg,#fff8f5,#fff3ed);padding:16px;border-radius:10px;margin-bottom:16px;border-left:4px solid #ea5501}
+.price-info p{margin:0;font-size:14px;color:#555}
+
+@media(max-width:768px){
+  .product-layout{grid-template-columns:1fr;gap:24px}
+  .product-gallery{position:static}
+  .product-info h1{font-size:1.5rem}
+  .book-btns{flex-direction:column}
+}
+
+/* Booking Modal */
+.booking-modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:10000;overflow-y:auto;padding:20px}
+.booking-modal-overlay.active{display:flex;align-items:flex-start;justify-content:center}
+.booking-modal{background:#fff;max-width:560px;width:100%;border-radius:16px;overflow:hidden;margin-top:40px}
+.booking-modal-header{background:linear-gradient(135deg,#1a1a2e,#0f3460);color:#fff;padding:20px 24px;display:flex;justify-content:space-between;align-items:center}
+.booking-modal-header h3{font-size:1.1rem}
+.booking-modal-close{background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
+.booking-modal-body{padding:24px}
+.booking-modal-body .form-group{margin-bottom:16px}
+.booking-modal-body label{display:block;font-size:13px;font-weight:600;color:#555;margin-bottom:6px}
+.booking-modal-body input,.booking-modal-body select,.booking-modal-body textarea{width:100%;padding:10px 14px;border:2px solid #e0e0e0;border-radius:8px;font-size:14px;font-family:inherit;outline:none;transition:border 0.3s}
+.booking-modal-body input:focus,.booking-modal-body select:focus,.booking-modal-body textarea:focus{border-color:#ea5501}
+.booking-modal-footer{padding:16px 24px;background:#f8f9fa;display:flex;justify-content:flex-end;gap:12px}
+.booking-success{display:none;text-align:center;padding:40px 24px}
+.booking-success h3{color:#16a34a;font-size:1.3rem;margin-bottom:12px}
+.booking-success p{color:#555;margin-bottom:20px}
+</style>
+</head>
+<body>
+
+<header style="background:#1f1f1f;position:sticky;top:0;z-index:999;box-shadow:0 2px 10px rgba(0,0,0,0.3)">
+<nav class="mahraj-navbar">
+  <a href="/" class="mahraj-logo"><img decoding="async" fetchpriority="high" loading="eager" src="/wp-content/uploads/2025/10/new-logo.png" alt="Mahraj Industries" width="184" height="50" style="height:50px;width:auto;" /></a>
+  <ul class="mahraj-nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/about/">About Us</a></li>
+    <li>
+      <a href="/our-services/">Services &amp; Products <span class="mahraj-arrow">&#9660;</span></a>
+      <div class="mahraj-dropdown">
+        <a href="/">Tents Manufacturer/Supplier</a>
+        <a href="/tents-rental-uae/">Tents Rental</a>
+        <a href="/events-managment/">Events Management</a>
+        <a href="/car-parking-shades-uae/">Car Parking Shades</a>
+        <a href="/tensile-shades-uae/">Tensile Shades</a>
+        <a href="/steel-works-uae/">Steel &amp; Metal Works</a>
+        <a href="/civil-works-uae/">Civil Works</a>
+        <a href="/our-services/tents/labour-tents/">Labour Rest Area Tent</a>
+        <a href="/film-infrastructure/">Film Infrastructure</a>
+      </div>
+    </li>
+    <li><a href="/projects-clients/">Projects &amp; Clients</a></li>
+    <li><a href="/blogs/">Blog</a></li>
+    <li><a href="/news-press/">News</a></li>
+    <li><a href="/our-team/">Our Team</a></li>
+    <li><a href="/contact-us/" class="mahraj-cta-btn">Contact Us</a></li>
+  </ul>
+  <button class="mahraj-hamburger" onclick="toggleMahrajMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+</header>
+
+<div class="mahraj-mobile-overlay" id="mahrajOverlay" onclick="toggleMahrajMenu()"></div>
+<div class="mahraj-mobile-sidebar" id="mahrajSidebar">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:15px 20px;border-bottom:1px solid rgba(255,255,255,0.1);">
+    <a href="/"><img src="/wp-content/uploads/2025/10/new-logo.png" alt="Mahraj" style="height:35px;width:auto;"></a>
+    <button onclick="toggleMahrajMenu()" style="background:none;border:none;color:#fff;font-size:24px;cursor:pointer;">&times;</button>
+  </div>
+  <div class="mahraj-mobile-nav">
+    <a href="/" class="mahraj-m-item">Home</a>
+    <a href="/about/" class="mahraj-m-item">About Us</a>
+    <div>
+      <div style="display:flex;align-items:center;">
+        <a href="/our-services/" class="mahraj-m-item" style="flex:1;">Services &amp; Products</a>
+        <button class="mahraj-m-toggle" onclick="toggleMahrajSub(this)">&#9660;</button>
+      </div>
+      <div class="mahraj-m-sub">
+        <a href="/">Tents Manufacturer/Supplier</a>
+        <a href="/tents-rental-uae/">Tents Rental</a>
+        <a href="/events-managment/">Events Management</a>
+        <a href="/car-parking-shades-uae/">Car Parking Shades</a>
+        <a href="/tensile-shades-uae/">Tensile Shades</a>
+        <a href="/steel-works-uae/">Steel &amp; Metal Works</a>
+        <a href="/civil-works-uae/">Civil Works</a>
+        <a href="/our-services/tents/labour-tents/">Labour Rest Area Tent</a>
+        <a href="/film-infrastructure/">Film Infrastructure</a>
+      </div>
+    </div>
+    <a href="/projects-clients/" class="mahraj-m-item">Projects &amp; Clients</a>
+    <a href="/blogs/" class="mahraj-m-item">Blog</a>
+    <a href="/news-press/" class="mahraj-m-item">News &amp; Press</a>
+    <a href="/our-team/" class="mahraj-m-item">Our Team</a>
+    <a href="/contact-us/" class="mahraj-m-item" style="color:#e63946;">Contact Us</a>
+  </div>
+</div>
+
+<script>
+function toggleMahrajMenu(){document.getElementById('mahrajSidebar').classList.toggle('active');document.getElementById('mahrajOverlay').classList.toggle('active');document.body.style.overflow=document.getElementById('mahrajSidebar').classList.contains('active')?'hidden':'';}
+function toggleMahrajSub(btn){btn.classList.toggle('open');var sub=btn.closest('div').querySelector(':scope > .mahraj-m-sub')||btn.parentElement.nextElementSibling;if(sub&&sub.classList.contains('mahraj-m-sub')){sub.classList.toggle('open');}}
+</script>
+
+<section class="product-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> &raquo; <a href="/events-managment/">Event Management</a> &raquo; <strong>${product.name}</strong></div>
+  </div>
+</section>
+
+<div class="product-layout">
+  <div class="product-gallery">
+    <img class="main-img" id="mainImg" src="${product.image || '/wp-content/uploads/2025/10/LOGO-INDUSTRIES.png'}" alt="${product.name}" loading="eager">
+    ${gallery.length > 0 ? `<div class="thumb-row">
+      <img src="${product.image}" alt="${product.name}" class="active" onclick="changeImg(this)">
+      ${gallery.map((g: string) => `<img src="${g}" alt="${product.name}" onclick="changeImg(this)">`).join('')}
+    </div>` : ''}
+  </div>
+
+  <div class="product-info">
+    <h1>${product.name}</h1>
+    <div class="product-badges">
+      <span class="badge ${product.stock_status === 'in_stock' ? 'badge-stock' : 'badge-out'}">${stockLabel}</span>
+      ${product.is_hot_sale ? '<span class="badge badge-hot">&#128293; Hot Sale</span>' : ''}
+      ${product.is_rental ? '<span class="badge badge-rental">&#128260; Rental Available</span>' : ''}
+      ${product.is_featured ? '<span class="badge badge-featured">&#11088; Featured</span>' : ''}
+    </div>
+
+    ${product.price_info ? `<div class="price-info"><p>${product.price_info}</p></div>` : ''}
+
+    <div class="product-desc">
+      ${product.description || product.short_description || ''}
+    </div>
+
+    <div class="book-section">
+      <h3>&#128197; Book This Service</h3>
+      <div class="book-btns">
+        <button class="book-btn book-btn-primary" onclick="openBookingModal()">&#128203; Book Now</button>
+        <a class="book-btn book-btn-wa" href="https://wa.me/971545424920?text=${encodeURIComponent('Hi Mahraj Industries, I am interested in: ' + product.name + '. Please share details and pricing.')}" target="_blank">&#128172; WhatsApp</a>
+        <a class="book-btn book-btn-email" href="mailto:sales@mahrajindustries.com?subject=${encodeURIComponent('Inquiry: ' + product.name)}&body=${encodeURIComponent('Hi Mahraj Industries,\\n\\nI am interested in: ' + product.name + '.\\nPlease share details, pricing, and availability.\\n\\nThank you.')}" target="_blank">&#9993; Email Us</a>
+      </div>
+    </div>
+
+    ${relatedHtml}
+  </div>
+</div>
+
+<!-- Booking Modal -->
+<div class="booking-modal-overlay" id="bookingOverlay">
+  <div class="booking-modal">
+    <div class="booking-modal-header">
+      <h3>&#128197; Book: ${product.name}</h3>
+      <button class="booking-modal-close" onclick="closeBookingModal()">&times;</button>
+    </div>
+    <div id="bookingForm">
+      <div class="booking-modal-body">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="bkName" placeholder="Your full name" required>
+        </div>
+        <div class="form-group">
+          <label>Contact Number *</label>
+          <input type="tel" id="bkPhone" placeholder="+971 ..." required>
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="bkEmail" placeholder="your@email.com" required>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-group">
+            <label>Company / Individual</label>
+            <select id="bkType"><option value="individual">Individual</option><option value="company">Company</option></select>
+          </div>
+          <div class="form-group">
+            <label>Company Name</label>
+            <input type="text" id="bkCompany" placeholder="Company name (if applicable)">
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-group">
+            <label>Event Location</label>
+            <input type="text" id="bkLocation" placeholder="Dubai, Abu Dhabi, etc.">
+          </div>
+          <div class="form-group">
+            <label>Event Date</label>
+            <input type="date" id="bkDate">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Additional Details</label>
+          <textarea id="bkNotes" rows="3" placeholder="Quantity, special requirements, etc."></textarea>
+        </div>
+      </div>
+      <div class="booking-modal-footer">
+        <button class="book-btn" style="background:#e0e0e0;color:#555" onclick="closeBookingModal()">Cancel</button>
+        <button class="book-btn book-btn-primary" id="bookConfirmBtn" onclick="submitBooking()">&#10003; Book &amp; Confirm</button>
+      </div>
+    </div>
+    <div class="booking-success" id="bookingSuccess">
+      <div style="font-size:48px;margin-bottom:16px;">&#9989;</div>
+      <h3>Booking Confirmed!</h3>
+      <p>Your booking reference: <strong id="bookingRef"></strong></p>
+      <p style="color:#ea5501;font-weight:600;">Our team will contact you within 30 minutes for confirmation &amp; quotation.</p>
+      <button class="book-btn book-btn-primary" style="margin-top:16px" onclick="downloadSlip()">&#128196; Download Booking Slip</button>
+      <button class="book-btn" style="background:#e0e0e0;color:#555;margin-top:8px" onclick="closeBookingModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<div style="max-width:1200px;margin:0 auto 40px;padding:24px 20px;">
+  <div style="background:#fff;padding:24px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+    <h3 style="font-size:1.1rem;color:#1a1a2e;margin-bottom:12px">About Mahraj Industries Event Management</h3>
+    <p style="color:#555;line-height:1.7;font-size:0.95rem"><a href="/" style="color:#ea5501;text-decoration:none">Mahraj Industries</a> is the UAE's leading <a href="/events-managment/" style="color:#ea5501;text-decoration:none">event management</a> and equipment rental company. We provide <a href="/events-managment/" style="color:#ea5501;text-decoration:none">crowd control barriers</a>, tents, stages, furniture, portable cabins, and complete event infrastructure across Dubai, Abu Dhabi, Sharjah &amp; KSA. <a href="/contact-us/" style="color:#ea5501;text-decoration:none">Contact us</a> for a free consultation.</p>
+  </div>
+</div>
+
+<script>
+function changeImg(el){document.getElementById('mainImg').src=el.src;document.querySelectorAll('.thumb-row img').forEach(i=>i.classList.remove('active'));el.classList.add('active');}
+
+function openBookingModal(){document.getElementById('bookingOverlay').classList.add('active');document.body.style.overflow='hidden';}
+function closeBookingModal(){document.getElementById('bookingOverlay').classList.remove('active');document.body.style.overflow='';document.getElementById('bookingForm').style.display='';document.getElementById('bookingSuccess').style.display='none';}
+
+let currentBookingRef = '';
+async function submitBooking(){
+  const name=document.getElementById('bkName').value.trim();
+  const phone=document.getElementById('bkPhone').value.trim();
+  const email=document.getElementById('bkEmail').value.trim();
+  if(!name||!phone||!email){alert('Please fill in Name, Phone, and Email.');return;}
+  const btn=document.getElementById('bookConfirmBtn');
+  btn.disabled=true;btn.textContent='Submitting...';
+  try{
+    const res=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      product_id:${product.id},product_name:'${product.name.replace(/'/g, "\\'")}',
+      contact_name:name,contact_email:email,contact_phone:phone,
+      company_name:document.getElementById('bkCompany').value,
+      client_type:document.getElementById('bkType').value,
+      location:document.getElementById('bkLocation').value,
+      event_date:document.getElementById('bkDate').value,
+      notes:document.getElementById('bkNotes').value
+    })});
+    const data=await res.json();
+    if(data.success){
+      currentBookingRef=data.booking_ref;
+      document.getElementById('bookingRef').textContent=data.booking_ref;
+      document.getElementById('bookingForm').style.display='none';
+      document.getElementById('bookingSuccess').style.display='block';
+    }else{alert(data.error||'Booking failed. Please try again.');}
+  }catch(e){alert('Network error. Please try again.');}
+  btn.disabled=false;btn.textContent='\\u2713 Book & Confirm';
+}
+
+function downloadSlip(){
+  if(!currentBookingRef)return;
+  // Generate PDF-like booking slip
+  const w=window.open('','_blank');
+  w.document.write(\`<!DOCTYPE html><html><head><title>Booking Slip - \${currentBookingRef}</title>
+  <style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;padding:40px;max-width:700px;margin:0 auto;color:#333}
+  .slip-header{text-align:center;border-bottom:3px solid #ea5501;padding-bottom:20px;margin-bottom:24px}
+  .slip-header img{height:50px;margin-bottom:10px}
+  .slip-header h1{font-size:1.3rem;color:#1a1a2e}
+  .slip-header p{font-size:12px;color:#888}
+  .slip-ref{text-align:center;background:#fff8f5;padding:16px;border-radius:8px;margin-bottom:24px;border:2px solid #ea5501}
+  .slip-ref h2{color:#ea5501;font-size:1.1rem}
+  .slip-table{width:100%;border-collapse:collapse;margin-bottom:24px}
+  .slip-table th,.slip-table td{padding:10px 14px;border:1px solid #e0e0e0;font-size:13px;text-align:left}
+  .slip-table th{background:#f8f9fa;font-weight:600;width:35%}
+  .slip-notice{background:#fff8f0;border:2px solid #f59e0b;border-radius:8px;padding:16px;text-align:center;margin-bottom:24px}
+  .slip-notice p{font-size:14px;color:#92400e;font-weight:600}
+  .slip-footer{text-align:center;font-size:11px;color:#999;border-top:1px solid #eee;padding-top:16px}
+  @media print{body{padding:20px}button{display:none!important}}
+  </style></head><body>
+  <div class="slip-header">
+    <img src="/wp-content/uploads/2025/10/new-logo.png" alt="Mahraj Industries" onerror="this.style.display='none'">
+    <h1>Mahraj Tents and Metal Works Industries LLC</h1>
+    <p>P.O. Box: 390667, Dubai, UAE | +971 54 542 4920 | sales@mahrajindustries.com</p>
+  </div>
+  <div class="slip-ref"><h2>Booking Reference: \${currentBookingRef}</h2><p style="font-size:12px;color:#888;margin-top:4px">\${new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</p></div>
+  <table class="slip-table">
+    <tr><th>Service / Product</th><td>${product.name}</td></tr>
+    <tr><th>Customer Name</th><td>\${document.getElementById('bkName').value}</td></tr>
+    <tr><th>Contact Number</th><td>\${document.getElementById('bkPhone').value}</td></tr>
+    <tr><th>Email</th><td>\${document.getElementById('bkEmail').value}</td></tr>
+    <tr><th>Client Type</th><td>\${document.getElementById('bkType').value==='company'?'Company':'Individual'}</td></tr>
+    <tr><th>Company Name</th><td>\${document.getElementById('bkCompany').value||'N/A'}</td></tr>
+    <tr><th>Event Location</th><td>\${document.getElementById('bkLocation').value||'To be confirmed'}</td></tr>
+    <tr><th>Event Date</th><td>\${document.getElementById('bkDate').value||'To be confirmed'}</td></tr>
+    <tr><th>Additional Notes</th><td>\${document.getElementById('bkNotes').value||'None'}</td></tr>
+  </table>
+  <div class="slip-notice">
+    <p>&#128222; Our team will contact you within 30 minutes for confirmation &amp; quotation.</p>
+    <p style="font-size:12px;color:#78350f;margin-top:6px;">For urgent inquiries: +971 54 542 4920 | WhatsApp available</p>
+  </div>
+  <div class="slip-footer">
+    <p>Mahraj Tents and Metal Works Industries LLC | Dubai, UAE</p>
+    <p>www.mahrajindustries.com | Rated 4.9/5 from 2,506 Verified Reviews</p>
+    <p style="margin-top:8px">This is a booking confirmation slip. Final pricing and details will be confirmed by our team.</p>
+  </div>
+  <div style="text-align:center;margin-top:20px;">
+    <button onclick="window.print()" style="background:#ea5501;color:#fff;border:none;padding:12px 30px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">Print / Save as PDF</button>
+  </div>
+  </body></html>\`);
+  w.document.close();
+}
+</script>
+
+</body>
+</html>`;
+}
+
+// Event product individual page route
+app.get('/events-managment/:slug', async (c) => {
+  try {
+    const db = c.env.DB
+    await ensureDB(db)
+    const slug = c.req.param('slug').replace(/\/$/, '')
+    if (!slug || slug === 'index.html') return c.redirect('/events-managment/')
+
+    const product = await db.prepare(
+      `SELECT * FROM event_products WHERE slug = ? AND status = 'published'`
+    ).bind(slug).first()
+
+    if (!product) return c.redirect('/events-managment/')
+
+    await db.prepare(`UPDATE event_products SET views = views + 1 WHERE slug = ?`).bind(slug).run()
+
+    const related = await db.prepare(
+      `SELECT id, name, slug, short_description, image, category, stock_status, is_hot_sale, is_rental
+       FROM event_products WHERE category = ? AND slug != ? AND status = 'published'
+       ORDER BY sort_order ASC LIMIT 4`
+    ).bind((product as any).category, slug).all()
+
+    return c.html(renderEventProductPage(product, related.results))
+  } catch (e: any) {
+    return c.redirect('/events-managment/')
   }
 })
 
