@@ -1276,8 +1276,8 @@ function downloadSlip(){
 </html>`;
 }
 
-// Event product individual page route
-app.get('/events-managment/:slug', async (c) => {
+// Event product individual page route handler
+async function handleEventProductPage(c: any) {
   try {
     const db = c.env.DB
     await ensureDB(db)
@@ -1302,7 +1302,11 @@ app.get('/events-managment/:slug', async (c) => {
   } catch (e: any) {
     return c.redirect('/events-managment/')
   }
-})
+}
+
+// Register both with and without trailing slash to handle all URL patterns
+app.get('/events-managment/:slug', handleEventProductPage)
+app.get('/events-managment/:slug/', handleEventProductPage)
 
 // =========================================================
 // Server-Side Rendered Individual Post Pages
