@@ -29,18 +29,16 @@ const COMPANY = {
 
 const TERMS_AND_CONDITIONS = `
 <div style="margin-top:24px;padding:20px 24px;background:linear-gradient(135deg,#fffbf0,#fff8f0);border:1px solid #f0d8a8;border-radius:12px;">
-  <h4 style="font-size:14px;font-weight:700;color:#92400e;margin-bottom:12px;display:flex;align-items:center;gap:8px;">&#128221; Terms &amp; Conditions</h4>
+  <h4 style="font-size:14px;font-weight:700;color:#92400e;margin-bottom:12px;display:flex;align-items:center;gap:8px;">&#128221; Terms &amp; Conditions &ndash; ${COMPANY.shortName}</h4>
   <ol style="padding-left:20px;font-size:12px;color:#78350f;line-height:1.8;margin:0;">
-    <li>All bookings are subject to availability and confirmation by our team.</li>
-    <li>A minimum 50% advance payment is required to confirm the booking.</li>
-    <li>Cancellations made within 48 hours of the event date are non-refundable.</li>
-    <li>Cancellations made 7+ days before the event are eligible for a full refund minus 10% processing fee.</li>
-    <li>Delivery, setup, and dismantling charges may apply based on location and requirements.</li>
-    <li>The client is responsible for any damage to rented equipment beyond normal wear and tear.</li>
-    <li>Final pricing will be confirmed by our sales team after reviewing your requirements.</li>
-    <li>All equipment remains the property of ${COMPANY.name}.</li>
-    <li>Extension of rental period must be requested and approved at least 24 hours before the original return date.</li>
-    <li>Mahraj Industries reserves the right to substitute equivalent equipment if the originally booked item becomes unavailable.</li>
+    <li>All bookings are subject to final price confirmation by ${COMPANY.shortName}.</li>
+    <li>Final approval is granted only after price confirmation, client agreement, and payment receipt.</li>
+    <li>Work, delivery, and installation will be scheduled after payment confirmation.</li>
+    <li>All services and materials are subject to availability at the time of confirmation.</li>
+    <li>Delivery timelines will be shared after final approval and may vary based on project scope.</li>
+    <li>All payments made after order confirmation are non-refundable.</li>
+    <li>Client is responsible for site readiness and access.</li>
+    <li>${COMPANY.shortName} is not liable for delays due to external factors (weather, authority approvals, etc.).</li>
   </ol>
 </div>`;
 
@@ -1428,7 +1426,7 @@ function toggleMahrajSub(btn){btn.classList.toggle('open');var sub=btn.closest('
   </div>
   <div class="faq-item" onclick="this.classList.toggle('open')">
     <div class="faq-q">What is your cancellation policy? <span class="faq-arrow">&#9660;</span></div>
-    <div class="faq-a">Cancellations made 7+ days before the event are eligible for a full refund minus 10% processing fee. Cancellations within 48 hours of the event date are non-refundable. A minimum 50% advance is required to confirm booking.</div>
+    <div class="faq-a">All payments made after order confirmation are non-refundable. Final approval is granted only after price confirmation, client agreement, and payment receipt. Work, delivery, and installation will be scheduled after payment confirmation.</div>
   </div>
 </div>
 
@@ -1728,18 +1726,16 @@ function downloadSlip(){
     <p style="font-size:12px;color:#78350f;margin-top:6px;">For urgent inquiries: ${COMPANY.phone1} | WhatsApp available</p>
   </div>
   <div class="slip-terms">
-    <h4>&#128221; Terms &amp; Conditions</h4>
+    <h4>&#128221; Terms &amp; Conditions &ndash; ${COMPANY.shortName}</h4>
     <ol>
-      <li>All bookings are subject to availability and confirmation by our team.</li>
-      <li>A minimum 50% advance payment is required to confirm the booking.</li>
-      <li>Cancellations made within 48 hours of the event date are non-refundable.</li>
-      <li>Cancellations made 7+ days before the event are eligible for a full refund minus 10% processing fee.</li>
-      <li>Delivery, setup, and dismantling charges may apply based on location and requirements.</li>
-      <li>The client is responsible for any damage to rented equipment beyond normal wear and tear.</li>
-      <li>Final pricing will be confirmed by our sales team after reviewing your requirements.</li>
-      <li>All equipment remains the property of ${COMPANY.name}.</li>
-      <li>Extension of rental period must be requested and approved at least 24 hours before the original return date.</li>
-      <li>Mahraj Industries reserves the right to substitute equivalent equipment if the originally booked item becomes unavailable.</li>
+      <li>All bookings are subject to final price confirmation by ${COMPANY.shortName}.</li>
+      <li>Final approval is granted only after price confirmation, client agreement, and payment receipt.</li>
+      <li>Work, delivery, and installation will be scheduled after payment confirmation.</li>
+      <li>All services and materials are subject to availability at the time of confirmation.</li>
+      <li>Delivery timelines will be shared after final approval and may vary based on project scope.</li>
+      <li>All payments made after order confirmation are non-refundable.</li>
+      <li>Client is responsible for site readiness and access.</li>
+      <li>${COMPANY.shortName} is not liable for delays due to external factors (weather, authority approvals, etc.).</li>
     </ol>
   </div>
   <div class="slip-footer">
