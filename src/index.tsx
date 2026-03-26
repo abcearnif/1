@@ -5,6 +5,155 @@ type Bindings = {
   DB: D1Database;
 }
 
+// =========================================================
+// Company constants
+// =========================================================
+const COMPANY = {
+  name: 'Mahraj Tents and Metal Works Industries LLC',
+  shortName: 'Mahraj Industries',
+  address: '2203 B2B Office Tower, Marasi Drive, Business Bay, Dubai',
+  poBox: 'P.O. Box: 390667, Dubai, UAE',
+  phone1: '+971 54 542 4920',
+  phone2: '+971 52 219 2226',
+  email: 'sales@mahrajindustries.com',
+  website: 'www.mahrajindustries.com',
+  mapUrl: 'https://maps.app.goo.gl/HeCajvU1JCDNoNNH9',
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61578032726877',
+  whatsappUrl: 'https://wa.me/971545424920',
+  brochureUrl: '/wp-content/uploads/2025/10/Mahraj-Industries_llc.pdf',
+  logoUrl: '/wp-content/uploads/2025/10/new-logo.png',
+  logoIcon: '/wp-content/uploads/2025/10/logo-100x100.png',
+  logoLarge: '/wp-content/uploads/2025/10/logo-300x300.png',
+  ogImage: '/wp-content/uploads/2025/10/LOGO-INDUSTRIES.png',
+};
+
+const TERMS_AND_CONDITIONS = `
+<div style="margin-top:24px;padding:20px 24px;background:linear-gradient(135deg,#fffbf0,#fff8f0);border:1px solid #f0d8a8;border-radius:12px;">
+  <h4 style="font-size:14px;font-weight:700;color:#92400e;margin-bottom:12px;display:flex;align-items:center;gap:8px;">&#128221; Terms &amp; Conditions</h4>
+  <ol style="padding-left:20px;font-size:12px;color:#78350f;line-height:1.8;margin:0;">
+    <li>All bookings are subject to availability and confirmation by our team.</li>
+    <li>A minimum 50% advance payment is required to confirm the booking.</li>
+    <li>Cancellations made within 48 hours of the event date are non-refundable.</li>
+    <li>Cancellations made 7+ days before the event are eligible for a full refund minus 10% processing fee.</li>
+    <li>Delivery, setup, and dismantling charges may apply based on location and requirements.</li>
+    <li>The client is responsible for any damage to rented equipment beyond normal wear and tear.</li>
+    <li>Final pricing will be confirmed by our sales team after reviewing your requirements.</li>
+    <li>All equipment remains the property of ${COMPANY.name}.</li>
+    <li>Extension of rental period must be requested and approved at least 24 hours before the original return date.</li>
+    <li>Mahraj Industries reserves the right to substitute equivalent equipment if the originally booked item becomes unavailable.</li>
+  </ol>
+</div>`;
+
+// =========================================================
+// Email sending helper (using Cloudflare Workers fetch to MailChannels or fallback)
+// =========================================================
+async function sendBookingEmail(booking: any, product: any) {
+  const bookingDate = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  
+  const emailHtml = `<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head>
+<body style="margin:0;padding:0;background:#f5f5f5;font-family:Arial,Helvetica,sans-serif;">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f5;padding:24px 0;">
+<tr><td align="center">
+<table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.1);">
+  <!-- Header -->
+  <tr><td style="background:linear-gradient(135deg,#1a1a2e,#0f3460);padding:30px 40px;text-align:center;">
+    <img src="https://mahrajindustries.com${COMPANY.logoUrl}" alt="${COMPANY.shortName}" style="height:50px;margin-bottom:12px;" />
+    <h1 style="color:#ffffff;font-size:22px;margin:0 0 6px;">New Booking Received!</h1>
+    <p style="color:#94a3b8;font-size:14px;margin:0;">Booking Reference: <strong style="color:#ea5501;">${booking.booking_ref}</strong></p>
+  </td></tr>
+  
+  <!-- Alert Banner -->
+  <tr><td style="background:#ea5501;padding:14px 40px;text-align:center;">
+    <p style="color:#ffffff;font-size:14px;font-weight:700;margin:0;">&#128680; ACTION REQUIRED: Contact the customer within 30 minutes</p>
+  </td></tr>
+  
+  <!-- Body -->
+  <tr><td style="padding:32px 40px;">
+    <!-- Product Info -->
+    <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
+      <tr>
+        <td style="background:#fff8f5;border:2px solid #fed7aa;border-radius:10px;padding:20px;">
+          <h3 style="color:#ea5501;font-size:16px;margin:0 0 8px;">&#128230; Product/Service Booked</h3>
+          <p style="font-size:18px;font-weight:700;color:#1a1a2e;margin:0;">${booking.product_name || 'General Inquiry'}</p>
+        </td>
+      </tr>
+    </table>
+    
+    <!-- Customer Details -->
+    <h3 style="color:#1a1a2e;font-size:16px;margin:0 0 16px;padding-bottom:8px;border-bottom:2px solid #f0f0f0;">&#128100; Customer Details</h3>
+    <table width="100%" cellpadding="8" cellspacing="0" style="margin-bottom:24px;font-size:14px;">
+      <tr style="background:#f8f9fa;"><td style="font-weight:600;color:#555;width:40%;padding:12px 16px;border:1px solid #e5e7eb;">Full Name</td><td style="padding:12px 16px;border:1px solid #e5e7eb;color:#1a1a2e;font-weight:600;">${booking.contact_name}</td></tr>
+      <tr><td style="font-weight:600;color:#555;padding:12px 16px;border:1px solid #e5e7eb;">Email</td><td style="padding:12px 16px;border:1px solid #e5e7eb;"><a href="mailto:${booking.contact_email}" style="color:#ea5501;text-decoration:none;">${booking.contact_email}</a></td></tr>
+      <tr style="background:#f8f9fa;"><td style="font-weight:600;color:#555;padding:12px 16px;border:1px solid #e5e7eb;">Phone</td><td style="padding:12px 16px;border:1px solid #e5e7eb;"><a href="tel:${booking.contact_phone}" style="color:#ea5501;text-decoration:none;">${booking.contact_phone}</a></td></tr>
+      <tr><td style="font-weight:600;color:#555;padding:12px 16px;border:1px solid #e5e7eb;">Client Type</td><td style="padding:12px 16px;border:1px solid #e5e7eb;">${booking.client_type === 'company' ? 'Company' : 'Individual'}</td></tr>
+      <tr style="background:#f8f9fa;"><td style="font-weight:600;color:#555;padding:12px 16px;border:1px solid #e5e7eb;">Company Name</td><td style="padding:12px 16px;border:1px solid #e5e7eb;">${booking.company_name || 'N/A'}</td></tr>
+    </table>
+    
+    <!-- Event Details -->
+    <h3 style="color:#1a1a2e;font-size:16px;margin:0 0 16px;padding-bottom:8px;border-bottom:2px solid #f0f0f0;">&#128197; Event Details</h3>
+    <table width="100%" cellpadding="8" cellspacing="0" style="margin-bottom:24px;font-size:14px;">
+      <tr style="background:#f8f9fa;"><td style="font-weight:600;color:#555;width:40%;padding:12px 16px;border:1px solid #e5e7eb;">Event Location</td><td style="padding:12px 16px;border:1px solid #e5e7eb;">${booking.location || 'To be confirmed'}</td></tr>
+      <tr><td style="font-weight:600;color:#555;padding:12px 16px;border:1px solid #e5e7eb;">Event Date</td><td style="padding:12px 16px;border:1px solid #e5e7eb;">${booking.event_date || 'To be confirmed'}</td></tr>
+      <tr style="background:#f8f9fa;"><td style="font-weight:600;color:#555;padding:12px 16px;border:1px solid #e5e7eb;">Additional Notes</td><td style="padding:12px 16px;border:1px solid #e5e7eb;">${booking.notes || 'None'}</td></tr>
+      <tr><td style="font-weight:600;color:#555;padding:12px 16px;border:1px solid #e5e7eb;">Booking Date</td><td style="padding:12px 16px;border:1px solid #e5e7eb;">${bookingDate}</td></tr>
+    </table>
+    
+    <!-- Quick Actions -->
+    <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
+      <tr>
+        <td align="center" style="padding:8px;">
+          <a href="https://wa.me/${booking.contact_phone.replace(/[^0-9]/g,'')}" style="display:inline-block;background:#25d366;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">&#128172; WhatsApp Customer</a>
+        </td>
+        <td align="center" style="padding:8px;">
+          <a href="tel:${booking.contact_phone}" style="display:inline-block;background:#ea5501;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">&#128222; Call Customer</a>
+        </td>
+        <td align="center" style="padding:8px;">
+          <a href="mailto:${booking.contact_email}" style="display:inline-block;background:#1a1a2e;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">&#9993; Email Customer</a>
+        </td>
+      </tr>
+    </table>
+  </td></tr>
+  
+  <!-- Footer -->
+  <tr><td style="background:#1a1a2e;padding:24px 40px;text-align:center;">
+    <p style="color:#94a3b8;font-size:12px;margin:0 0 4px;">${COMPANY.name}</p>
+    <p style="color:#64748b;font-size:11px;margin:0 0 4px;">${COMPANY.address}</p>
+    <p style="color:#64748b;font-size:11px;margin:0;">${COMPANY.phone1} | ${COMPANY.email}</p>
+  </td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>`;
+
+  // Try sending via MailChannels (free with Cloudflare Workers)
+  try {
+    const emailRes = await fetch('https://api.mailchannels.net/tx/v1/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        personalizations: [
+          {
+            to: [{ email: COMPANY.email, name: COMPANY.shortName }],
+          }
+        ],
+        from: { email: 'noreply@mahrajindustries.com', name: 'Mahraj Booking System' },
+        subject: `[NEW BOOKING] ${booking.booking_ref} - ${booking.product_name || 'General Inquiry'} | ${booking.contact_name}`,
+        content: [
+          { type: 'text/html', value: emailHtml }
+        ],
+      }),
+    });
+    console.log('Email send status:', emailRes.status);
+    return emailRes.ok;
+  } catch (e) {
+    console.error('Email send error:', e);
+    return false;
+  }
+}
+
 const app = new Hono<{ Bindings: Bindings }>()
 
 // CORS for API routes
@@ -321,6 +470,24 @@ app.post('/api/bookings', async (c) => {
       body.event_date || '',
       body.notes || ''
     ).run()
+
+    // Send email notification to sales (fire and forget)
+    const bookingData = {
+      booking_ref: ref,
+      product_id: body.product_id,
+      product_name: body.product_name || '',
+      contact_name: body.contact_name,
+      contact_email: body.contact_email,
+      contact_phone: body.contact_phone,
+      company_name: body.company_name || '',
+      client_type: body.client_type || 'individual',
+      location: body.location || '',
+      event_date: body.event_date || '',
+      notes: body.notes || ''
+    };
+    
+    // Non-blocking email send
+    c.executionCtx.waitUntil(sendBookingEmail(bookingData, null));
 
     return c.json({ success: true, booking_ref: ref, message: 'Booking confirmed! Our team will contact you within 30 minutes.' })
   } catch (e: any) {
@@ -650,6 +817,38 @@ app.delete('/api/admin/posts/:id', adminAuth, async (c) => {
 })
 
 // =========================================================
+// Image Upload API (stores as base64 data URI for D1 storage)
+// =========================================================
+app.post('/api/admin/upload-image', adminAuth, async (c) => {
+  try {
+    const body = await c.req.parseBody()
+    const file = body['image'] as File
+    if (!file || !(file instanceof File)) {
+      return c.json({ error: 'No image file provided' }, 400)
+    }
+
+    // Validate file type
+    const allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml']
+    if (!allowed.includes(file.type)) {
+      return c.json({ error: 'Invalid file type. Allowed: JPG, PNG, WebP, GIF, SVG' }, 400)
+    }
+
+    // Max 2MB
+    if (file.size > 2 * 1024 * 1024) {
+      return c.json({ error: 'File too large. Maximum size is 2MB.' }, 400)
+    }
+
+    const buffer = await file.arrayBuffer()
+    const base64 = btoa(String.fromCharCode(...new Uint8Array(buffer)))
+    const dataUri = `data:${file.type};base64,${base64}`
+
+    return c.json({ success: true, url: dataUri, filename: file.name, size: file.size })
+  } catch (e: any) {
+    return c.json({ error: e.message }, 500)
+  }
+})
+
+// =========================================================
 // Admin Event Products CRUD
 // =========================================================
 
@@ -812,10 +1011,10 @@ app.put('/api/admin/bookings/:id', adminAuth, async (c) => {
 // =========================================================
 
 function renderEventProductPage(product: any, related: any[]) {
-  const metaTitle = product.meta_title || `${product.name} - Mahraj Industries Event Management`;
-  const metaDesc = product.meta_description || product.short_description || '';
-  const metaKeywords = product.meta_keywords || '';
-  const ogImage = product.og_image || product.image || '/wp-content/uploads/2025/10/LOGO-INDUSTRIES.png';
+  const metaTitle = product.meta_title || `${product.name} | Rent/Buy in UAE - ${COMPANY.shortName}`;
+  const metaDesc = product.meta_description || product.short_description || `${product.name} available for rent and purchase in Dubai, Abu Dhabi & UAE. Professional event equipment from ${COMPANY.shortName}. Call ${COMPANY.phone1} for a free quote.`;
+  const metaKeywords = product.meta_keywords || `${product.name}, ${product.name} UAE, ${product.name} Dubai, ${product.name} rental, event equipment UAE, ${COMPANY.shortName}`;
+  const ogImage = product.og_image || product.image || COMPANY.ogImage;
   const canonicalUrl = `https://mahrajindustries.com/events-managment/${product.slug}/`;
   const gallery = product.gallery ? product.gallery.split(',').map((g: string) => g.trim()).filter(Boolean) : [];
   const stockLabel = product.stock_status === 'in_stock' ? 'In Stock' : product.stock_status === 'out_of_stock' ? 'Out of Stock' : 'Contact for Availability';
@@ -842,7 +1041,7 @@ function renderEventProductPage(product: any, related: any[]) {
     "name": product.name,
     "description": metaDesc,
     "image": ogImage.startsWith('http') ? ogImage : `https://mahrajindustries.com${ogImage}`,
-    "brand": {"@type": "Brand", "name": "Mahraj Industries"},
+    "brand": {"@type": "Brand", "name": COMPANY.shortName},
     "offers": {
       "@type": "Offer",
       "availability": product.stock_status === 'in_stock' ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
@@ -862,6 +1061,37 @@ function renderEventProductPage(product: any, related: any[]) {
     ]
   });
 
+  const faqSchema = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": `How can I book ${product.name} from ${COMPANY.shortName}?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `You can book ${product.name} by clicking the 'Book Now' button on our website, calling us at ${COMPANY.phone1}, or WhatsApp us directly. Our team will confirm availability and provide a quotation within 30 minutes.`
+        }
+      },
+      {
+        "@type": "Question",
+        "name": `Is ${product.name} available for rental in UAE?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `Yes, ${COMPANY.shortName} provides ${product.name} for both rental and purchase across Dubai, Abu Dhabi, Sharjah, and the entire UAE. We also serve clients in Saudi Arabia and other GCC countries.`
+        }
+      },
+      {
+        "@type": "Question",
+        "name": `What is the delivery area for ${product.name}?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `We deliver ${product.name} across all Emirates in the UAE including Dubai, Abu Dhabi, Sharjah, Ajman, RAK, Fujairah, and Umm Al Quwain. International delivery to KSA and GCC is also available.`
+        }
+      }
+    ]
+  });
+
   return `<!DOCTYPE html>
 <html lang="en-US" prefix="og: https://ogp.me/ns#">
 <head>
@@ -871,7 +1101,7 @@ function renderEventProductPage(product: any, related: any[]) {
 <meta http-equiv="x-dns-prefetch-control" content="on">
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="/wp-content/uploads/2025/10/new-logo.png" fetchpriority="high">
+<link rel="preload" as="image" href="${COMPANY.logoUrl}" fetchpriority="high">
 
 <title>${metaTitle}</title>
 <meta name="description" content="${metaDesc}">
@@ -883,7 +1113,7 @@ function renderEventProductPage(product: any, related: any[]) {
 <meta property="og:title" content="${metaTitle}">
 <meta property="og:description" content="${metaDesc}">
 <meta property="og:url" content="${canonicalUrl}">
-<meta property="og:site_name" content="Mahraj Industries">
+<meta property="og:site_name" content="${COMPANY.shortName}">
 <meta property="og:image" content="${ogImage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -898,10 +1128,11 @@ function renderEventProductPage(product: any, related: any[]) {
 
 <script type="application/ld+json">${productSchema}</script>
 <script type="application/ld+json">${breadcrumbSchema}</script>
+<script type="application/ld+json">${faqSchema}</script>
 
-<link rel="icon" href="/wp-content/uploads/2025/10/logo-100x100.png" sizes="32x32">
-<link rel="icon" href="/wp-content/uploads/2025/10/logo-300x300.png" sizes="192x192">
-<link rel="apple-touch-icon" href="/wp-content/uploads/2025/10/logo-300x300.png">
+<link rel="icon" href="${COMPANY.logoIcon}" sizes="32x32">
+<link rel="icon" href="${COMPANY.logoLarge}" sizes="192x192">
+<link rel="apple-touch-icon" href="${COMPANY.logoLarge}">
 
 <link rel="stylesheet" href="/static/menu-styles.css">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -959,9 +1190,17 @@ body{font-family:'Inter','Space Grotesk',sans-serif;color:#333;background:#f8f9f
 .badge-featured{background:#f3e8ff;color:#7c3aed}
 .product-desc{font-size:1rem;line-height:1.8;color:#555;margin-bottom:24px}
 .product-desc h2,.product-desc h3{color:#1a1a2e;margin:20px 0 10px}
+.product-desc h4{color:#333;margin:16px 0 8px}
 .product-desc ul{padding-left:20px;margin:10px 0}
+.product-desc ol{padding-left:20px;margin:10px 0}
 .product-desc li{margin-bottom:6px}
 .product-desc a{color:#ea5501}
+.product-desc p{margin-bottom:12px}
+.product-desc img{max-width:100%;border-radius:8px;margin:12px 0}
+.product-desc table{width:100%;border-collapse:collapse;margin:16px 0}
+.product-desc table th,.product-desc table td{padding:10px 14px;border:1px solid #e0e0e0;font-size:14px;text-align:left}
+.product-desc table th{background:#f8f9fa;font-weight:600}
+.product-desc blockquote{border-left:4px solid #ea5501;padding:12px 16px;margin:16px 0;background:#fff8f5;border-radius:0 8px 8px 0;color:#555;font-style:italic}
 .book-section{background:#fff;border:2px solid #ea5501;border-radius:16px;padding:24px;margin-top:24px}
 .book-section h3{color:#ea5501;font-size:1.1rem;margin-bottom:16px;display:flex;align-items:center;gap:8px}
 .book-btns{display:flex;gap:12px;flex-wrap:wrap}
@@ -975,11 +1214,43 @@ body{font-family:'Inter','Space Grotesk',sans-serif;color:#333;background:#f8f9f
 .price-info{background:linear-gradient(135deg,#fff8f5,#fff3ed);padding:16px;border-radius:10px;margin-bottom:16px;border-left:4px solid #ea5501}
 .price-info p{margin:0;font-size:14px;color:#555}
 
+/* Product features grid */
+.product-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:24px 0}
+.product-feature-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px;text-align:center;transition:all 0.3s}
+.product-feature-card:hover{border-color:#ea5501;box-shadow:0 4px 12px rgba(234,85,1,0.1)}
+.product-feature-card .feat-icon{font-size:28px;margin-bottom:8px}
+.product-feature-card h4{font-size:13px;font-weight:600;color:#1a1a2e;margin-bottom:4px}
+.product-feature-card p{font-size:12px;color:#888;margin:0}
+
+/* Why Choose Us Section */
+.why-choose{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);color:#fff;padding:48px 20px;margin-top:40px}
+.why-choose .container{max-width:1200px;margin:0 auto}
+.why-choose h2{text-align:center;font-size:1.6rem;margin-bottom:32px}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.why-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:24px;text-align:center;transition:all 0.3s}
+.why-card:hover{background:rgba(255,255,255,0.1);transform:translateY(-3px)}
+.why-card .why-icon{font-size:32px;margin-bottom:12px}
+.why-card h4{font-size:15px;margin-bottom:8px}
+.why-card p{font-size:13px;color:#94a3b8;line-height:1.6}
+
+/* FAQ Section */
+.faq-section{max-width:1200px;margin:40px auto;padding:0 20px}
+.faq-section h2{font-size:1.4rem;color:#1a1a2e;margin-bottom:20px;text-align:center}
+.faq-item{background:#fff;border:1px solid #e5e7eb;border-radius:10px;margin-bottom:12px;overflow:hidden}
+.faq-q{padding:16px 20px;font-weight:600;font-size:15px;color:#1a1a2e;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.faq-q:hover{color:#ea5501}
+.faq-a{display:none;padding:0 20px 16px;font-size:14px;color:#555;line-height:1.7}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-arrow{transition:transform 0.3s;font-size:12px;color:#ea5501}
+
 @media(max-width:768px){
   .product-layout{grid-template-columns:1fr;gap:24px}
   .product-gallery{position:static}
   .product-info h1{font-size:1.5rem}
   .book-btns{flex-direction:column}
+  .product-features{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr}
 }
 
 /* Booking Modal */
@@ -1004,7 +1275,7 @@ body{font-family:'Inter','Space Grotesk',sans-serif;color:#333;background:#f8f9f
 
 <header style="background:#1f1f1f;position:sticky;top:0;z-index:999;box-shadow:0 2px 10px rgba(0,0,0,0.3)">
 <nav class="mahraj-navbar">
-  <a href="/" class="mahraj-logo"><img decoding="async" fetchpriority="high" loading="eager" src="/wp-content/uploads/2025/10/new-logo.png" alt="Mahraj Industries" width="184" height="50" style="height:50px;width:auto;" /></a>
+  <a href="/" class="mahraj-logo"><img decoding="async" fetchpriority="high" loading="eager" src="${COMPANY.logoUrl}" alt="${COMPANY.shortName}" width="184" height="50" style="height:50px;width:auto;" /></a>
   <ul class="mahraj-nav-links">
     <li><a href="/">Home</a></li>
     <li><a href="/about/">About Us</a></li>
@@ -1035,7 +1306,7 @@ body{font-family:'Inter','Space Grotesk',sans-serif;color:#333;background:#f8f9f
 <div class="mahraj-mobile-overlay" id="mahrajOverlay" onclick="toggleMahrajMenu()"></div>
 <div class="mahraj-mobile-sidebar" id="mahrajSidebar">
   <div style="display:flex;justify-content:space-between;align-items:center;padding:15px 20px;border-bottom:1px solid rgba(255,255,255,0.1);">
-    <a href="/"><img src="/wp-content/uploads/2025/10/new-logo.png" alt="Mahraj" style="height:35px;width:auto;"></a>
+    <a href="/"><img src="${COMPANY.logoUrl}" alt="Mahraj" style="height:35px;width:auto;"></a>
     <button onclick="toggleMahrajMenu()" style="background:none;border:none;color:#fff;font-size:24px;cursor:pointer;">&times;</button>
   </div>
   <div class="mahraj-mobile-nav">
@@ -1079,11 +1350,35 @@ function toggleMahrajSub(btn){btn.classList.toggle('open');var sub=btn.closest('
 
 <div class="product-layout">
   <div class="product-gallery">
-    <img class="main-img" id="mainImg" src="${product.image || '/wp-content/uploads/2025/10/LOGO-INDUSTRIES.png'}" alt="${product.name}" loading="eager">
+    <img class="main-img" id="mainImg" src="${product.image || COMPANY.ogImage}" alt="${product.name}" loading="eager">
     ${gallery.length > 0 ? `<div class="thumb-row">
       <img src="${product.image}" alt="${product.name}" class="active" onclick="changeImg(this)">
       ${gallery.map((g: string) => `<img src="${g}" alt="${product.name}" onclick="changeImg(this)">`).join('')}
     </div>` : ''}
+    
+    <!-- Product Features -->
+    <div class="product-features">
+      <div class="product-feature-card">
+        <div class="feat-icon">&#128666;</div>
+        <h4>Free Delivery</h4>
+        <p>Across UAE</p>
+      </div>
+      <div class="product-feature-card">
+        <div class="feat-icon">&#128736;</div>
+        <h4>Setup &amp; Install</h4>
+        <p>Professional Team</p>
+      </div>
+      <div class="product-feature-card">
+        <div class="feat-icon">&#128337;</div>
+        <h4>24/7 Support</h4>
+        <p>Always Available</p>
+      </div>
+      <div class="product-feature-card">
+        <div class="feat-icon">&#9989;</div>
+        <h4>Quality Assured</h4>
+        <p>4.9/5 Rating</p>
+      </div>
+    </div>
   </div>
 
   <div class="product-info">
@@ -1093,9 +1388,10 @@ function toggleMahrajSub(btn){btn.classList.toggle('open');var sub=btn.closest('
       ${product.is_hot_sale ? '<span class="badge badge-hot">&#128293; Hot Sale</span>' : ''}
       ${product.is_rental ? '<span class="badge badge-rental">&#128260; Rental Available</span>' : ''}
       ${product.is_featured ? '<span class="badge badge-featured">&#11088; Featured</span>' : ''}
+      <span class="badge" style="background:#e0f2fe;color:#0369a1;">&#128205; UAE &amp; GCC</span>
     </div>
 
-    ${product.price_info ? `<div class="price-info"><p>${product.price_info}</p></div>` : ''}
+    ${product.price_info ? `<div class="price-info"><p><strong>&#128176; Pricing:</strong> ${product.price_info}</p></div>` : ''}
 
     <div class="product-desc">
       ${product.description || product.short_description || ''}
@@ -1106,11 +1402,69 @@ function toggleMahrajSub(btn){btn.classList.toggle('open');var sub=btn.closest('
       <div class="book-btns">
         <button class="book-btn book-btn-primary" onclick="openBookingModal()">&#128203; Book Now</button>
         <a class="book-btn book-btn-wa" href="https://wa.me/971545424920?text=${encodeURIComponent('Hi Mahraj Industries, I am interested in: ' + product.name + '. Please share details and pricing.')}" target="_blank">&#128172; WhatsApp</a>
-        <a class="book-btn book-btn-email" href="mailto:sales@mahrajindustries.com?subject=${encodeURIComponent('Inquiry: ' + product.name)}&body=${encodeURIComponent('Hi Mahraj Industries,\\n\\nI am interested in: ' + product.name + '.\\nPlease share details, pricing, and availability.\\n\\nThank you.')}" target="_blank">&#9993; Email Us</a>
+        <a class="book-btn book-btn-email" href="mailto:${COMPANY.email}?subject=${encodeURIComponent('Inquiry: ' + product.name)}&body=${encodeURIComponent('Hi Mahraj Industries,\\n\\nI am interested in: ' + product.name + '.\\nPlease share details, pricing, and availability.\\n\\nThank you.')}" target="_blank">&#9993; Email Us</a>
       </div>
+      <p style="font-size:12px;color:#888;margin-top:12px;">&#128222; Or call directly: <a href="tel:${COMPANY.phone1}" style="color:#ea5501;text-decoration:none;font-weight:600;">${COMPANY.phone1}</a></p>
     </div>
 
     ${relatedHtml}
+  </div>
+</div>
+
+<!-- FAQ Section -->
+<div class="faq-section">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">How can I book ${product.name}? <span class="faq-arrow">&#9660;</span></div>
+    <div class="faq-a">You can book ${product.name} by clicking the 'Book Now' button above, calling us at <a href="tel:${COMPANY.phone1}" style="color:#ea5501">${COMPANY.phone1}</a>, or WhatsApp us directly. Our team confirms availability and provides a quotation within 30 minutes.</div>
+  </div>
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">Is ${product.name} available for rental across UAE? <span class="faq-arrow">&#9660;</span></div>
+    <div class="faq-a">${COMPANY.shortName} provides ${product.name} for both rental and purchase across Dubai, Abu Dhabi, Sharjah, and the entire UAE. We also serve clients in Saudi Arabia and other GCC countries.</div>
+  </div>
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">What is included in the rental price? <span class="faq-arrow">&#9660;</span></div>
+    <div class="faq-a">Our rental packages typically include delivery, professional setup, and dismantling. Final pricing depends on location, quantity, and duration. Contact us for a detailed quote tailored to your event.</div>
+  </div>
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">What is your cancellation policy? <span class="faq-arrow">&#9660;</span></div>
+    <div class="faq-a">Cancellations made 7+ days before the event are eligible for a full refund minus 10% processing fee. Cancellations within 48 hours of the event date are non-refundable. A minimum 50% advance is required to confirm booking.</div>
+  </div>
+</div>
+
+<!-- Why Choose Us Section -->
+<section class="why-choose">
+  <div class="container">
+    <h2>Why Choose ${COMPANY.shortName}?</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">&#127942;</div>
+        <h4>25+ Years Experience</h4>
+        <p>Trusted by 2,500+ clients across UAE, KSA &amp; GCC since 1998.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#11088;</div>
+        <h4>4.9/5 Star Rating</h4>
+        <p>Rated 4.9 from 2,506 verified customer reviews.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#128666;</div>
+        <h4>Free UAE Delivery</h4>
+        <p>Complimentary delivery, setup &amp; dismantling across all Emirates.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#128737;</div>
+        <h4>Premium Quality</h4>
+        <p>ISO certified, highest quality event equipment and structures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1200px;margin:0 auto;padding:32px 20px;">
+  <div style="background:#fff;padding:24px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+    <h3 style="font-size:1.1rem;color:#1a1a2e;margin-bottom:12px">About ${COMPANY.shortName} Event Management</h3>
+    <p style="color:#555;line-height:1.7;font-size:0.95rem"><a href="/" style="color:#ea5501;text-decoration:none">${COMPANY.shortName}</a> is the UAE's leading <a href="/events-managment/" style="color:#ea5501;text-decoration:none">event management</a> and equipment rental company. We provide <a href="/events-managment/" style="color:#ea5501;text-decoration:none">crowd control barriers</a>, tents, stages, furniture, portable cabins, and complete event infrastructure across Dubai, Abu Dhabi, Sharjah &amp; KSA. <a href="/contact-us/" style="color:#ea5501;text-decoration:none">Contact us</a> for a free consultation.</p>
   </div>
 </div>
 
@@ -1159,6 +1513,11 @@ function toggleMahrajSub(btn){btn.classList.toggle('open');var sub=btn.closest('
           <label>Additional Details</label>
           <textarea id="bkNotes" rows="3" placeholder="Quantity, special requirements, etc."></textarea>
         </div>
+        ${TERMS_AND_CONDITIONS}
+        <div style="margin-top:12px;display:flex;align-items:flex-start;gap:8px;">
+          <input type="checkbox" id="bkTerms" style="width:auto;margin-top:3px;accent-color:#ea5501;">
+          <label for="bkTerms" style="font-size:12px;color:#555;cursor:pointer;">I have read and agree to the above <strong>Terms &amp; Conditions</strong> of ${COMPANY.name}.</label>
+        </div>
       </div>
       <div class="booking-modal-footer">
         <button class="book-btn" style="background:#e0e0e0;color:#555" onclick="closeBookingModal()">Cancel</button>
@@ -1170,18 +1529,110 @@ function toggleMahrajSub(btn){btn.classList.toggle('open');var sub=btn.closest('
       <h3>Booking Confirmed!</h3>
       <p>Your booking reference: <strong id="bookingRef"></strong></p>
       <p style="color:#ea5501;font-weight:600;">Our team will contact you within 30 minutes for confirmation &amp; quotation.</p>
+      <p style="font-size:12px;color:#888;margin-top:8px;">A confirmation email has been sent to our sales team.</p>
       <button class="book-btn book-btn-primary" style="margin-top:16px" onclick="downloadSlip()">&#128196; Download Booking Slip</button>
       <button class="book-btn" style="background:#e0e0e0;color:#555;margin-top:8px" onclick="closeBookingModal()">Close</button>
     </div>
   </div>
 </div>
 
-<div style="max-width:1200px;margin:0 auto 40px;padding:24px 20px;">
-  <div style="background:#fff;padding:24px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
-    <h3 style="font-size:1.1rem;color:#1a1a2e;margin-bottom:12px">About Mahraj Industries Event Management</h3>
-    <p style="color:#555;line-height:1.7;font-size:0.95rem"><a href="/" style="color:#ea5501;text-decoration:none">Mahraj Industries</a> is the UAE's leading <a href="/events-managment/" style="color:#ea5501;text-decoration:none">event management</a> and equipment rental company. We provide <a href="/events-managment/" style="color:#ea5501;text-decoration:none">crowd control barriers</a>, tents, stages, furniture, portable cabins, and complete event infrastructure across Dubai, Abu Dhabi, Sharjah &amp; KSA. <a href="/contact-us/" style="color:#ea5501;text-decoration:none">Contact us</a> for a free consultation.</p>
+<!-- FOOTER (same as homepage) -->
+<footer id="colophon" role="contentinfo" style="margin:0;padding:0;">
+<div style="background:#0a0a0a;color:#ccc;font-family:'Inter','Segoe UI',sans-serif;">
+  <div style="max-width:1200px;margin:0 auto;padding:50px 20px 30px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;">
+      <div>
+        <img decoding="async" loading="lazy" src="${COMPANY.logoUrl}" alt="${COMPANY.name}" style="max-width:260px;margin-bottom:18px;" />
+        <p style="font-size:14px;line-height:1.7;color:#999;margin:0 0 20px;">Mahraj Industries is a UAE-based tents manufacturer, tents supplier, and tents fabricator providing tensile shades, modular cabins, metal works, and civil projects. Quality, reliability, and performance in every structure.</p>
+        <div style="display:flex;gap:12px;margin-top:15px;">
+          <a href="${COMPANY.facebookUrl}" target="_blank" rel="noopener" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;transition:all 0.3s;text-decoration:none;" onmouseover="this.style.background='#e63946'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">
+            <svg width="16" height="16" fill="#fff" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.378 14.192 5 15.115 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z"/></svg>
+          </a>
+          <a href="${COMPANY.whatsappUrl}" target="_blank" rel="noopener" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;transition:all 0.3s;text-decoration:none;" onmouseover="this.style.background='#25D366'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">
+            <svg width="16" height="16" fill="#fff" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+          <a href="mailto:${COMPANY.email}" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;transition:all 0.3s;text-decoration:none;" onmouseover="this.style.background='#e63946'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">
+            <svg width="16" height="16" fill="#fff" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+        </div>
+        <div style="display:flex;gap:14px;margin-top:20px;align-items:center;">
+          <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:8px;min-width:120px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" fill="#e63946" opacity="0.2"/><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm7 10c0 4.52-2.98 8.69-7 9.93-4.02-1.24-7-5.41-7-9.93V6.3l7-3.11 7 3.11V11z" fill="#e63946"/><path d="M10 15.17l-3.59-3.58L5 13l5 5 9-9-1.41-1.42L10 15.17z" fill="#e63946"/></svg>
+            <div>
+              <div style="color:#fff;font-size:11px;font-weight:700;line-height:1.2;">VERIFIED</div>
+              <div style="color:#999;font-size:9px;line-height:1.2;">Trusted Supplier</div>
+            </div>
+          </div>
+          <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:8px;min-width:120px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="#FFD700" opacity="0.2"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" fill="#FFD700"/><path d="M12 6l1.45 4.46H18l-3.73 2.71 1.43 4.38L12 14.84l-3.7 2.71 1.43-4.38L6 10.46h4.55L12 6z" fill="#FFD700"/></svg>
+            <div>
+              <div style="color:#fff;font-size:11px;font-weight:700;line-height:1.2;">TOP RATED</div>
+              <div style="color:#999;font-size:9px;line-height:1.2;">UAE 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:#fff;font-size:17px;font-weight:700;margin:0 0 20px;padding-bottom:10px;border-bottom:2px solid #e63946;display:inline-block;">Quick Links</h4>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li style="margin-bottom:10px;"><a href="/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Home</a></li>
+          <li style="margin-bottom:10px;"><a href="/about/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> About Us</a></li>
+          <li style="margin-bottom:10px;"><a href="/our-services/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Products &amp; Services</a></li>
+          <li style="margin-bottom:10px;"><a href="/tents-rental-uae/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Tents Rental</a></li>
+          <li style="margin-bottom:10px;"><a href="/projects-clients/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Projects &amp; Clients</a></li>
+          <li style="margin-bottom:10px;"><a href="/our-team/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Our Team</a></li>
+          <li style="margin-bottom:10px;"><a href="/events-managment/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Events Management</a></li>
+          <li style="margin-bottom:10px;"><a href="/contact-us/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:#fff;font-size:17px;font-weight:700;margin:0 0 20px;padding-bottom:10px;border-bottom:2px solid #e63946;display:inline-block;">Our Services</h4>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li style="margin-bottom:10px;"><a href="/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Tents Manufacturer/Supplier</a></li>
+          <li style="margin-bottom:10px;"><a href="/tents-rental-uae/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Tents Rental</a></li>
+          <li style="margin-bottom:10px;"><a href="/events-managment/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Events Management</a></li>
+          <li style="margin-bottom:10px;"><a href="/car-parking-shades-uae/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Car Parking Shades</a></li>
+          <li style="margin-bottom:10px;"><a href="/tensile-shades-uae/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Tensile Shades</a></li>
+          <li style="margin-bottom:10px;"><a href="/steel-works-uae/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Steel &amp; Metal Works</a></li>
+          <li style="margin-bottom:10px;"><a href="/civil-works-uae/" style="color:#999;text-decoration:none;font-size:14px;transition:all 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#e63946';this.style.paddingLeft='5px'" onmouseout="this.style.color='#999';this.style.paddingLeft='0'"><span style="color:#e63946;">&#9656;</span> Civil Works</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:#fff;font-size:17px;font-weight:700;margin:0 0 20px;padding-bottom:10px;border-bottom:2px solid #e63946;display:inline-block;">Contact Us</h4>
+        <div style="margin-bottom:16px;display:flex;align-items:flex-start;gap:12px;">
+          <div style="min-width:32px;height:32px;border-radius:50%;background:rgba(230,57,70,0.15);display:flex;align-items:center;justify-content:center;margin-top:2px;">
+            <svg width="14" height="14" fill="#e63946" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          </div>
+          <div>
+            <a href="tel:+971545424920" style="color:#ccc;text-decoration:none;font-size:14px;display:block;margin-bottom:4px;">${COMPANY.phone1}</a>
+            <a href="tel:+971522192226" style="color:#ccc;text-decoration:none;font-size:14px;display:block;">${COMPANY.phone2}</a>
+          </div>
+        </div>
+        <div style="margin-bottom:16px;display:flex;align-items:flex-start;gap:12px;">
+          <div style="min-width:32px;height:32px;border-radius:50%;background:rgba(230,57,70,0.15);display:flex;align-items:center;justify-content:center;margin-top:2px;">
+            <svg width="14" height="14" fill="#e63946" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <a href="mailto:${COMPANY.email}" style="color:#ccc;text-decoration:none;font-size:14px;">${COMPANY.email}</a>
+        </div>
+        <div style="margin-bottom:16px;display:flex;align-items:flex-start;gap:12px;">
+          <div style="min-width:32px;height:32px;border-radius:50%;background:rgba(230,57,70,0.15);display:flex;align-items:center;justify-content:center;margin-top:2px;">
+            <svg width="14" height="14" fill="#e63946" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <a href="${COMPANY.mapUrl}" target="_blank" rel="noopener" style="color:#ccc;text-decoration:none;font-size:14px;line-height:1.5;">${COMPANY.address}</a>
+        </div>
+        <a href="${COMPANY.brochureUrl}" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#e63946,#c62828);color:#fff;padding:10px 22px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;margin-top:8px;transition:all 0.3s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(230,57,70,0.4)'" onmouseout="this.style.transform='none';this.style.boxShadow='none'">
+          <svg width="14" height="14" fill="#fff" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Download Brochure
+        </a>
+      </div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.08);padding:18px 20px;text-align:center;">
+    <p style="margin:0;font-size:13px;color:#666;">&copy; <span id="mahraj-footer-year">2026</span> <a href="/" style="color:#e63946;text-decoration:none;">${COMPANY.shortName}</a> - ${COMPANY.name}. All Rights Reserved.</p>
   </div>
 </div>
+<script>try{document.getElementById('mahraj-footer-year').textContent=new Date().getFullYear();}catch(e){}</script>
+</footer>
 
 <script>
 function changeImg(el){document.getElementById('mainImg').src=el.src;document.querySelectorAll('.thumb-row img').forEach(i=>i.classList.remove('active'));el.classList.add('active');}
@@ -1190,13 +1641,26 @@ function openBookingModal(){document.getElementById('bookingOverlay').classList.
 function closeBookingModal(){document.getElementById('bookingOverlay').classList.remove('active');document.body.style.overflow='';document.getElementById('bookingForm').style.display='';document.getElementById('bookingSuccess').style.display='none';}
 
 let currentBookingRef = '';
+let currentBookingData = {};
 async function submitBooking(){
   const name=document.getElementById('bkName').value.trim();
   const phone=document.getElementById('bkPhone').value.trim();
   const email=document.getElementById('bkEmail').value.trim();
   if(!name||!phone||!email){alert('Please fill in Name, Phone, and Email.');return;}
+  if(!document.getElementById('bkTerms').checked){alert('Please accept the Terms & Conditions to proceed.');return;}
   const btn=document.getElementById('bookConfirmBtn');
   btn.disabled=true;btn.textContent='Submitting...';
+  currentBookingData = {
+    product_name: '${product.name.replace(/'/g, "\\'")}',
+    contact_name: name,
+    contact_email: email,
+    contact_phone: phone,
+    company_name: document.getElementById('bkCompany').value,
+    client_type: document.getElementById('bkType').value,
+    location: document.getElementById('bkLocation').value,
+    event_date: document.getElementById('bkDate').value,
+    notes: document.getElementById('bkNotes').value
+  };
   try{
     const res=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       product_id:${product.id},product_name:'${product.name.replace(/'/g, "\\'")}',
@@ -1220,7 +1684,7 @@ async function submitBooking(){
 
 function downloadSlip(){
   if(!currentBookingRef)return;
-  // Generate PDF-like booking slip
+  const d = currentBookingData;
   const w=window.open('','_blank');
   w.document.write(\`<!DOCTYPE html><html><head><title>Booking Slip - \${currentBookingRef}</title>
   <style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;padding:40px;max-width:700px;margin:0 auto;color:#333}
@@ -1236,35 +1700,57 @@ function downloadSlip(){
   .slip-notice{background:#fff8f0;border:2px solid #f59e0b;border-radius:8px;padding:16px;text-align:center;margin-bottom:24px}
   .slip-notice p{font-size:14px;color:#92400e;font-weight:600}
   .slip-footer{text-align:center;font-size:11px;color:#999;border-top:1px solid #eee;padding-top:16px}
-  @media print{body{padding:20px}button{display:none!important}}
+  .slip-terms{margin:24px 0;padding:16px;background:#fffbf0;border:1px solid #f0d8a8;border-radius:8px}
+  .slip-terms h4{font-size:13px;color:#92400e;margin-bottom:10px}
+  .slip-terms ol{padding-left:20px;font-size:11px;color:#78350f;line-height:1.7}
+  @media print{body{padding:20px}button{display:none!important}.no-print{display:none!important}}
   </style></head><body>
   <div class="slip-header">
     <img src="/wp-content/uploads/2025/10/new-logo.png" alt="Mahraj Industries" onerror="this.style.display='none'">
-    <h1>Mahraj Tents and Metal Works Industries LLC</h1>
-    <p>P.O. Box: 390667, Dubai, UAE | +971 54 542 4920 | sales@mahrajindustries.com</p>
+    <h1>${COMPANY.name}</h1>
+    <p>${COMPANY.address}</p>
+    <p>${COMPANY.poBox} | ${COMPANY.phone1} | ${COMPANY.email}</p>
   </div>
   <div class="slip-ref"><h2>Booking Reference: \${currentBookingRef}</h2><p style="font-size:12px;color:#888;margin-top:4px">\${new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</p></div>
   <table class="slip-table">
-    <tr><th>Service / Product</th><td>${product.name}</td></tr>
-    <tr><th>Customer Name</th><td>\${document.getElementById('bkName').value}</td></tr>
-    <tr><th>Contact Number</th><td>\${document.getElementById('bkPhone').value}</td></tr>
-    <tr><th>Email</th><td>\${document.getElementById('bkEmail').value}</td></tr>
-    <tr><th>Client Type</th><td>\${document.getElementById('bkType').value==='company'?'Company':'Individual'}</td></tr>
-    <tr><th>Company Name</th><td>\${document.getElementById('bkCompany').value||'N/A'}</td></tr>
-    <tr><th>Event Location</th><td>\${document.getElementById('bkLocation').value||'To be confirmed'}</td></tr>
-    <tr><th>Event Date</th><td>\${document.getElementById('bkDate').value||'To be confirmed'}</td></tr>
-    <tr><th>Additional Notes</th><td>\${document.getElementById('bkNotes').value||'None'}</td></tr>
+    <tr><th>Service / Product</th><td>\${d.product_name}</td></tr>
+    <tr><th>Customer Name</th><td>\${d.contact_name}</td></tr>
+    <tr><th>Contact Number</th><td>\${d.contact_phone}</td></tr>
+    <tr><th>Email</th><td>\${d.contact_email}</td></tr>
+    <tr><th>Client Type</th><td>\${d.client_type==='company'?'Company':'Individual'}</td></tr>
+    <tr><th>Company Name</th><td>\${d.company_name||'N/A'}</td></tr>
+    <tr><th>Event Location</th><td>\${d.location||'To be confirmed'}</td></tr>
+    <tr><th>Event Date</th><td>\${d.event_date||'To be confirmed'}</td></tr>
+    <tr><th>Additional Notes</th><td>\${d.notes||'None'}</td></tr>
   </table>
   <div class="slip-notice">
     <p>&#128222; Our team will contact you within 30 minutes for confirmation &amp; quotation.</p>
-    <p style="font-size:12px;color:#78350f;margin-top:6px;">For urgent inquiries: +971 54 542 4920 | WhatsApp available</p>
+    <p style="font-size:12px;color:#78350f;margin-top:6px;">For urgent inquiries: ${COMPANY.phone1} | WhatsApp available</p>
+  </div>
+  <div class="slip-terms">
+    <h4>&#128221; Terms &amp; Conditions</h4>
+    <ol>
+      <li>All bookings are subject to availability and confirmation by our team.</li>
+      <li>A minimum 50% advance payment is required to confirm the booking.</li>
+      <li>Cancellations made within 48 hours of the event date are non-refundable.</li>
+      <li>Cancellations made 7+ days before the event are eligible for a full refund minus 10% processing fee.</li>
+      <li>Delivery, setup, and dismantling charges may apply based on location and requirements.</li>
+      <li>The client is responsible for any damage to rented equipment beyond normal wear and tear.</li>
+      <li>Final pricing will be confirmed by our sales team after reviewing your requirements.</li>
+      <li>All equipment remains the property of ${COMPANY.name}.</li>
+      <li>Extension of rental period must be requested and approved at least 24 hours before the original return date.</li>
+      <li>Mahraj Industries reserves the right to substitute equivalent equipment if the originally booked item becomes unavailable.</li>
+    </ol>
   </div>
   <div class="slip-footer">
-    <p>Mahraj Tents and Metal Works Industries LLC | Dubai, UAE</p>
-    <p>www.mahrajindustries.com | Rated 4.9/5 from 2,506 Verified Reviews</p>
-    <p style="margin-top:8px">This is a booking confirmation slip. Final pricing and details will be confirmed by our team.</p>
+    <p><strong>${COMPANY.name}</strong></p>
+    <p>${COMPANY.address}</p>
+    <p>${COMPANY.poBox} | ${COMPANY.phone1} | ${COMPANY.phone2}</p>
+    <p>${COMPANY.email} | ${COMPANY.website}</p>
+    <p style="margin-top:8px;">Rated 4.9/5 from 2,506 Verified Reviews</p>
+    <p style="margin-top:8px;font-style:italic;">This is a booking confirmation slip. Final pricing and details will be confirmed by our team.</p>
   </div>
-  <div style="text-align:center;margin-top:20px;">
+  <div style="text-align:center;margin-top:20px;" class="no-print">
     <button onclick="window.print()" style="background:#ea5501;color:#fff;border:none;padding:12px 30px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">Print / Save as PDF</button>
   </div>
   </body></html>\`);

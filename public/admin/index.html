@@ -272,16 +272,26 @@ body{font-family:'Inter',sans-serif;background:#f0f2f5;color:#333;min-height:100
           <button onclick="insertEpTag('a')">Link</button>
           <button onclick="insertEpTag('img')">IMG</button>
         </div>
-        <textarea id="epDescription" class="content-editor" rows="10" placeholder="Detailed product description..."></textarea>
+        <textarea id="epDescription" class="content-editor" rows="16" placeholder="Detailed product description... (HTML supported, unlimited text)" style="min-height:250px;resize:vertical;"></textarea>
       </div>
       <div class="form-row">
         <div class="form-group">
-          <label>Main Image URL</label>
-          <input type="text" id="epImage" placeholder="/events-images/product.jpg">
+          <label>Main Image</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="file" id="epImageFile" accept="image/*" onchange="uploadEpImage(this,'epImage','epImagePreview')" style="flex:1;padding:8px;border:2px dashed #ddd;border-radius:8px;font-size:13px;cursor:pointer;">
+          </div>
+          <input type="hidden" id="epImage">
+          <div id="epImagePreview" style="margin-top:8px;"></div>
+          <small style="color:#888;font-size:11px;">Upload JPG, PNG, WebP (max 2MB) or enter URL below</small>
+          <input type="text" id="epImageUrl" placeholder="Or paste image URL: /events-images/product.jpg" style="margin-top:4px;font-size:12px;" oninput="document.getElementById('epImage').value=this.value;showUrlPreview('epImageUrl','epImagePreview')">
         </div>
         <div class="form-group">
-          <label>Gallery Images (comma-separated URLs)</label>
-          <input type="text" id="epGallery" placeholder="/events-images/img1.jpg, /events-images/img2.jpg">
+          <label>Gallery Images</label>
+          <input type="file" id="epGalleryFiles" accept="image/*" multiple onchange="uploadGalleryImages(this)" style="padding:8px;border:2px dashed #ddd;border-radius:8px;font-size:13px;cursor:pointer;width:100%;">
+          <input type="hidden" id="epGallery">
+          <div id="epGalleryPreview" style="display:flex;gap:4px;flex-wrap:wrap;margin-top:8px;"></div>
+          <small style="color:#888;font-size:11px;">Upload multiple images or enter comma-separated URLs below</small>
+          <input type="text" id="epGalleryUrl" placeholder="Or paste URLs: /img1.jpg, /img2.jpg" style="margin-top:4px;font-size:12px;" oninput="document.getElementById('epGallery').value=this.value">
         </div>
       </div>
       <div class="form-group">
@@ -855,9 +865,14 @@ function closeEpEditor() {
 }
 
 function clearEpForm() {
-  ['epName','epSlug','epShortDesc','epDescription','epImage','epGallery','epPriceInfo','epMetaTitle','epMetaDesc','epMetaKeywords','epOgImage'].forEach(id => {
-    document.getElementById(id).value = '';
+  ['epName','epSlug','epShortDesc','epDescription','epImage','epGallery','epPriceInfo','epMetaTitle','epMetaDesc','epMetaKeywords','epOgImage','epImageUrl','epGalleryUrl'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
   });
+  document.getElementById('epImagePreview').innerHTML = '';
+  document.getElementById('epGalleryPreview').innerHTML = '';
+  const fileInputs = document.querySelectorAll('#epImageFile,#epGalleryFiles');
+  fileInputs.forEach(el => { el.value = ''; });
   document.getElementById('epCategory').value = 'crowd-control';
   document.getElementById('epStockStatus').value = 'in_stock';
   document.getElementById('epStatus').value = 'published';
@@ -887,7 +902,14 @@ async function editEventProduct(id) {
     document.getElementById('epDescription').value = p.description || '';
     document.getElementById('epCategory').value = p.category || '';
     document.getElementById('epImage').value = p.image || '';
+    document.getElementById('epImageUrl').value = p.image || '';
+    if (p.image) document.getElementById('epImagePreview').innerHTML = '<img src="' + p.image + '" style="max-width:200px;max-height:120px;border-radius:8px;border:2px solid #ea5501;">';
+    else document.getElementById('epImagePreview').innerHTML = '';
     document.getElementById('epGallery').value = p.gallery || '';
+    document.getElementById('epGalleryUrl').value = p.gallery || '';
+    if (p.gallery) {
+      document.getElementById('epGalleryPreview').innerHTML = p.gallery.split(',').map(u => u.trim()).filter(Boolean).map(u => '<img src="' + u + '" style="width:60px;height:45px;object-fit:cover;border-radius:4px;border:1px solid #ddd;">').join('');
+    } else document.getElementById('epGalleryPreview').innerHTML = '';
     document.getElementById('epPriceInfo').value = p.price_info || '';
     document.getElementById('epStockStatus').value = p.stock_status || 'in_stock';
     document.getElementById('epStatus').value = p.status || 'published';
@@ -913,8 +935,8 @@ async function saveEventProduct() {
     short_description: document.getElementById('epShortDesc').value,
     description: document.getElementById('epDescription').value,
     category: document.getElementById('epCategory').value,
-    image: document.getElementById('epImage').value,
-    gallery: document.getElementById('epGallery').value,
+    image: document.getElementById('epImage').value || document.getElementById('epImageUrl').value,
+    gallery: document.getElementById('epGallery').value || document.getElementById('epGalleryUrl').value,
     price_info: document.getElementById('epPriceInfo').value,
     stock_status: document.getElementById('epStockStatus').value,
     status: document.getElementById('epStatus').value,
@@ -969,6 +991,57 @@ function insertEpTag(tag) {
   else { insert = '<' + tag + '>' + (selected || '') + '</' + tag + '>'; }
   ta.value = text.substring(0, start) + insert + text.substring(end);
   ta.focus();
+}
+
+// ============================
+// IMAGE UPLOAD FUNCTIONS
+// ============================
+async function uploadEpImage(input, targetId, previewId) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) { showToast('Image must be under 2MB', 'error'); return; }
+  const formData = new FormData();
+  formData.append('image', file);
+  try {
+    showToast('Uploading image...', 'success');
+    const res = await fetch('/api/admin/upload-image', { method: 'POST', headers: { 'Authorization': 'Bearer ' + token }, body: formData });
+    const data = await res.json();
+    if (data.success) {
+      document.getElementById(targetId).value = data.url;
+      document.getElementById(previewId).innerHTML = '<img src="' + data.url + '" style="max-width:200px;max-height:120px;border-radius:8px;border:2px solid #ea5501;">';
+      showToast('Image uploaded!', 'success');
+    } else { showToast(data.error || 'Upload failed', 'error'); }
+  } catch (e) { showToast('Upload error: ' + e.message, 'error'); }
+}
+
+async function uploadGalleryImages(input) {
+  const files = Array.from(input.files);
+  if (!files.length) return;
+  const existing = document.getElementById('epGallery').value;
+  let urls = existing ? existing.split(',').map(u => u.trim()).filter(Boolean) : [];
+  const preview = document.getElementById('epGalleryPreview');
+  for (const file of files) {
+    if (file.size > 2 * 1024 * 1024) { showToast(file.name + ' is too large (max 2MB)', 'error'); continue; }
+    const formData = new FormData();
+    formData.append('image', file);
+    try {
+      const res = await fetch('/api/admin/upload-image', { method: 'POST', headers: { 'Authorization': 'Bearer ' + token }, body: formData });
+      const data = await res.json();
+      if (data.success) {
+        urls.push(data.url);
+        preview.innerHTML += '<img src="' + data.url + '" style="width:60px;height:45px;object-fit:cover;border-radius:4px;border:1px solid #ddd;">';
+      }
+    } catch (e) { console.error('Upload error for', file.name); }
+  }
+  document.getElementById('epGallery').value = urls.join(', ');
+  showToast(files.length + ' image(s) processed', 'success');
+}
+
+function showUrlPreview(inputId, previewId) {
+  const url = document.getElementById(inputId).value.trim();
+  if (url) {
+    document.getElementById(previewId).innerHTML = '<img src="' + url + '" style="max-width:200px;max-height:120px;border-radius:8px;border:2px solid #ddd;" onerror="this.style.display=\'none\'">';
+  }
 }
 
 // ============================
