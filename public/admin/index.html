@@ -138,6 +138,8 @@ body{font-family:'Inter',sans-serif;background:#f0f2f5;color:#333;min-height:100
       <button class="active" onclick="switchSection('posts',this)" style="color:#fff;">&#128220; Blog / News</button>
       <button onclick="switchSection('events',this)" style="color:#fff;">&#127914; Event Products</button>
       <button onclick="switchSection('bookings',this)" style="color:#fff;">&#128203; Bookings</button>
+      <button onclick="switchSection('contacts',this)" style="color:#fff;">&#128233; Contacts</button>
+      <button onclick="switchSection('settings',this)" style="color:#fff;">&#9881; Settings</button>
     </div>
 
     <!-- ==================== POSTS SECTION ==================== -->
@@ -220,6 +222,65 @@ body{font-family:'Inter',sans-serif;background:#f0f2f5;color:#333;min-height:100
         </table>
       </div>
     </div><!-- /sectionBookings -->
+
+    <!-- ==================== CONTACTS SECTION ==================== -->
+    <div id="sectionContacts" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px;">
+        <h3 style="font-size:1.2rem;color:#1a1a2e;">Contact Form Submissions</h3>
+        <button class="btn-primary" onclick="loadContacts()">&#128260; Refresh</button>
+      </div>
+      <div class="posts-table">
+        <table>
+          <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Inquiry</th><th>Message</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody id="contactsTable"><tr><td colspan="8" style="text-align:center;padding:40px;color:#888;">Loading contacts...</td></tr></tbody>
+        </table>
+      </div>
+    </div><!-- /sectionContacts -->
+
+    <!-- ==================== SETTINGS SECTION ==================== -->
+    <div id="sectionSettings" style="display:none;">
+      <h3 style="font-size:1.2rem;color:#1a1a2e;margin-bottom:24px;">&#9881; Site Settings</h3>
+      <div style="display:grid;gap:24px;max-width:600px;">
+        <!-- Notification Email -->
+        <div style="background:#fff;padding:24px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <h4 style="font-size:15px;color:#ea5501;margin-bottom:12px;display:flex;align-items:center;gap:8px;">&#128233; Notification Email Address</h4>
+          <p style="font-size:13px;color:#888;margin-bottom:16px;">All contact form and booking form submissions will be sent to this email address.</p>
+          <div style="display:flex;gap:12px;">
+            <input type="email" id="settingsNotifEmail" placeholder="sales@mahrajindustries.com" style="flex:1;padding:12px 16px;border:2px solid #e0e0e0;border-radius:8px;font-size:14px;outline:none;" onfocus="this.style.borderColor='#ea5501'" onblur="this.style.borderColor='#e0e0e0'">
+            <button class="btn-primary" onclick="saveNotifEmail()">Save</button>
+          </div>
+          <p id="settingsEmailMsg" style="font-size:13px;margin-top:10px;display:none;"></p>
+        </div>
+
+        <!-- Test Email -->
+        <div style="background:#fff;padding:24px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <h4 style="font-size:15px;color:#ea5501;margin-bottom:12px;display:flex;align-items:center;gap:8px;">&#128231; Test Email Delivery</h4>
+          <p style="font-size:13px;color:#888;margin-bottom:16px;">Send a test email to verify the notification system is working correctly.</p>
+          <button class="btn-primary" onclick="sendTestEmail()" id="testEmailBtn">&#9993; Send Test Email</button>
+          <p id="testEmailMsg" style="font-size:13px;margin-top:10px;display:none;"></p>
+        </div>
+
+        <!-- Admin Password -->
+        <div style="background:#fff;padding:24px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <h4 style="font-size:15px;color:#1a1a2e;margin-bottom:12px;display:flex;align-items:center;gap:8px;">&#128274; Admin Credentials</h4>
+          <p style="font-size:13px;color:#888;margin-bottom:8px;">Username: <strong>admin</strong></p>
+          <p style="font-size:13px;color:#888;">To change the password, update the database directly.</p>
+        </div>
+
+        <!-- Company Info -->
+        <div style="background:#fff;padding:24px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <h4 style="font-size:15px;color:#1a1a2e;margin-bottom:12px;display:flex;align-items:center;gap:8px;">&#127970; Company Information</h4>
+          <div style="font-size:13px;color:#555;line-height:2;">
+            <p><strong>Company:</strong> Mahraj Tents and Metal Works Industries LLC</p>
+            <p><strong>Phone 1:</strong> +971 54 542 4920</p>
+            <p><strong>Phone 2:</strong> +971 52 219 2226</p>
+            <p><strong>Email:</strong> sales@mahrajindustries.com</p>
+            <p><strong>Address:</strong> 2203 B2B Office Tower, Marasi Drive, Business Bay, Dubai</p>
+            <p><strong>P.O. Box:</strong> 390667, Dubai, UAE</p>
+          </div>
+        </div>
+      </div>
+    </div><!-- /sectionSettings -->
 
   </div>
 </div>
@@ -780,9 +841,107 @@ function switchSection(section, btn) {
   document.getElementById('sectionPosts').style.display = section === 'posts' ? '' : 'none';
   document.getElementById('sectionEvents').style.display = section === 'events' ? '' : 'none';
   document.getElementById('sectionBookings').style.display = section === 'bookings' ? '' : 'none';
+  document.getElementById('sectionContacts').style.display = section === 'contacts' ? '' : 'none';
+  document.getElementById('sectionSettings').style.display = section === 'settings' ? '' : 'none';
   if (section === 'events') loadEventProducts();
   if (section === 'bookings') loadBookings();
   if (section === 'posts') loadAdminPosts();
+  if (section === 'contacts') loadContacts();
+  if (section === 'settings') loadSettings();
+}
+
+// ============================
+// CONTACTS ADMIN
+// ============================
+async function loadContacts() {
+  try {
+    const res = await fetch('/api/admin/contacts', { headers: { 'Authorization': 'Bearer ' + adminToken } });
+    const data = await res.json();
+    const tbody = document.getElementById('contactsTable');
+    if (!data.contacts || data.contacts.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:40px;color:#888;">No contact submissions yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = data.contacts.map((c, i) => `<tr>
+      <td>${i + 1}</td>
+      <td><strong>${c.name}</strong></td>
+      <td><a href="mailto:${c.email}" style="color:#ea5501;text-decoration:none;">${c.email}</a></td>
+      <td>${c.phone || '-'}</td>
+      <td>${c.inquiry || '-'}</td>
+      <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${(c.message || '').replace(/"/g, '&quot;')}">${c.message || '-'}</td>
+      <td><span class="status-badge ${c.status === 'new' ? 'draft' : 'published'}">${c.status || 'new'}</span></td>
+      <td>${c.created_at ? new Date(c.created_at).toLocaleDateString() : '-'}</td>
+    </tr>`).join('');
+  } catch (e) {
+    document.getElementById('contactsTable').innerHTML = '<tr><td colspan="8" style="text-align:center;color:#e63946;">Error loading contacts</td></tr>';
+  }
+}
+
+// ============================
+// SETTINGS ADMIN
+// ============================
+async function loadSettings() {
+  try {
+    const res = await fetch('/api/admin/settings', { headers: { 'Authorization': 'Bearer ' + adminToken } });
+    const data = await res.json();
+    if (data.settings) {
+      data.settings.forEach(s => {
+        if (s.key === 'notification_email') {
+          document.getElementById('settingsNotifEmail').value = s.value;
+        }
+      });
+    }
+  } catch (e) {
+    console.error('Error loading settings:', e);
+  }
+}
+
+async function saveNotifEmail() {
+  const email = document.getElementById('settingsNotifEmail').value.trim();
+  const msg = document.getElementById('settingsEmailMsg');
+  if (!email || !email.includes('@')) {
+    msg.style.display = 'block'; msg.style.color = '#e63946'; msg.textContent = 'Please enter a valid email address.';
+    return;
+  }
+  try {
+    const res = await fetch('/api/admin/settings/notification_email', {
+      method: 'PUT',
+      headers: { 'Authorization': 'Bearer ' + adminToken, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ value: email })
+    });
+    const data = await res.json();
+    if (data.success) {
+      msg.style.display = 'block'; msg.style.color = '#16a34a'; msg.textContent = 'Email saved successfully! All form submissions will now be sent to ' + email;
+      showToast('Notification email updated', 'success');
+    } else {
+      msg.style.display = 'block'; msg.style.color = '#e63946'; msg.textContent = 'Error saving email.';
+    }
+  } catch (e) {
+    msg.style.display = 'block'; msg.style.color = '#e63946'; msg.textContent = 'Network error. Try again.';
+  }
+}
+
+async function sendTestEmail() {
+  const btn = document.getElementById('testEmailBtn');
+  const msg = document.getElementById('testEmailMsg');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  try {
+    const res = await fetch('/api/admin/test-email', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + adminToken }
+    });
+    const data = await res.json();
+    msg.style.display = 'block';
+    if (data.success) {
+      msg.style.color = '#16a34a'; msg.textContent = 'Test email sent to ' + data.email + '. Check your inbox!';
+      showToast('Test email sent!', 'success');
+    } else {
+      msg.style.color = '#f59e0b'; msg.textContent = 'Email sending attempted to ' + data.email + '. Note: MailChannels requires domain DNS setup to work. Check server logs.';
+    }
+  } catch (e) {
+    msg.style.display = 'block'; msg.style.color = '#e63946'; msg.textContent = 'Error sending test email.';
+  }
+  btn.disabled = false; btn.textContent = '✉ Send Test Email';
 }
 
 // ============================

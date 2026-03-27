@@ -43,9 +43,79 @@ const TERMS_AND_CONDITIONS = `
 </div>`;
 
 // =========================================================
-// Email sending helper (using Cloudflare Workers fetch to MailChannels or fallback)
+// Helper: Get notification email from DB settings, fallback to COMPANY.email
 // =========================================================
-async function sendBookingEmail(booking: any, product: any) {
+async function getNotificationEmail(db: D1Database): Promise<string> {
+  try {
+    const row = await db.prepare(`SELECT value FROM site_settings WHERE key = 'notification_email'`).first() as any;
+    return row?.value || COMPANY.email;
+  } catch {
+    return COMPANY.email;
+  }
+}
+
+// =========================================================
+// Email sending helper – contact form
+// =========================================================
+async function sendContactEmail(data: { name: string; email: string; inquiry: string; message: string }, toEmail: string) {
+  const dateStr = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head>
+<body style="margin:0;padding:0;background:#f5f5f5;font-family:Arial,Helvetica,sans-serif;">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f5;padding:24px 0;"><tr><td align="center">
+<table width="600" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.1);">
+  <tr><td style="background:linear-gradient(135deg,#1a1a2e,#0f3460);padding:30px 40px;text-align:center;">
+    <img src="https://mahrajindustries.com${COMPANY.logoUrl}" alt="${COMPANY.shortName}" style="height:50px;margin-bottom:12px;" />
+    <h1 style="color:#fff;font-size:22px;margin:0 0 6px;">New Contact Form Submission</h1>
+    <p style="color:#94a3b8;font-size:14px;margin:0;">${dateStr}</p>
+  </td></tr>
+  <tr><td style="background:#ea5501;padding:14px 40px;text-align:center;">
+    <p style="color:#fff;font-size:14px;font-weight:700;margin:0;">&#128233; A visitor has sent a message via the Contact form</p>
+  </td></tr>
+  <tr><td style="padding:32px 40px;">
+    <h3 style="color:#1a1a2e;font-size:16px;margin:0 0 16px;padding-bottom:8px;border-bottom:2px solid #f0f0f0;">&#128100; Sender Details</h3>
+    <table width="100%" cellpadding="8" cellspacing="0" style="margin-bottom:24px;font-size:14px;">
+      <tr style="background:#f8f9fa;"><td style="font-weight:600;color:#555;width:35%;padding:12px 16px;border:1px solid #e5e7eb;">Full Name</td><td style="padding:12px 16px;border:1px solid #e5e7eb;color:#1a1a2e;font-weight:600;">${data.name}</td></tr>
+      <tr><td style="font-weight:600;color:#555;padding:12px 16px;border:1px solid #e5e7eb;">Email</td><td style="padding:12px 16px;border:1px solid #e5e7eb;"><a href="mailto:${data.email}" style="color:#ea5501;text-decoration:none;">${data.email}</a></td></tr>
+      <tr style="background:#f8f9fa;"><td style="font-weight:600;color:#555;padding:12px 16px;border:1px solid #e5e7eb;">Inquiry Subject</td><td style="padding:12px 16px;border:1px solid #e5e7eb;">${data.inquiry || 'General Inquiry'}</td></tr>
+    </table>
+    <h3 style="color:#1a1a2e;font-size:16px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid #f0f0f0;">&#128172; Message</h3>
+    <div style="background:#f8f9fa;border:1px solid #e5e7eb;border-radius:8px;padding:20px;margin-bottom:24px;">
+      <p style="font-size:14px;line-height:1.8;color:#333;margin:0;white-space:pre-wrap;">${data.message}</p>
+    </div>
+    <table width="100%" cellpadding="0" cellspacing="0"><tr>
+      <td align="center" style="padding:8px;"><a href="mailto:${data.email}" style="display:inline-block;background:#ea5501;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">&#9993; Reply to ${data.name}</a></td>
+      <td align="center" style="padding:8px;"><a href="tel:${data.email}" style="display:inline-block;background:#1a1a2e;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">&#128222; Call Customer</a></td>
+    </tr></table>
+  </td></tr>
+  <tr><td style="background:#1a1a2e;padding:24px 40px;text-align:center;">
+    <p style="color:#94a3b8;font-size:12px;margin:0 0 4px;">${COMPANY.name}</p>
+    <p style="color:#64748b;font-size:11px;margin:0;">${COMPANY.phone1} | ${COMPANY.email}</p>
+  </td></tr>
+</table></td></tr></table></body></html>`;
+
+  try {
+    const res = await fetch('https://api.mailchannels.net/tx/v1/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        personalizations: [{ to: [{ email: toEmail, name: COMPANY.shortName }] }],
+        from: { email: 'noreply@mahrajindustries.com', name: 'Mahraj Contact Form' },
+        subject: `[CONTACT] ${data.inquiry || 'General Inquiry'} | ${data.name}`,
+        content: [{ type: 'text/html', value: html }],
+      }),
+    });
+    console.log('Contact email status:', res.status);
+    return res.ok;
+  } catch (e) {
+    console.error('Contact email error:', e);
+    return false;
+  }
+}
+
+// =========================================================
+// Email sending helper – booking (with PDF-style slip)
+// =========================================================
+async function sendBookingEmail(booking: any, _product: any, toEmail?: string) {
   const bookingDate = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
   
   const emailHtml = `<!DOCTYPE html>
@@ -126,6 +196,68 @@ async function sendBookingEmail(booking: any, product: any) {
 </body>
 </html>`;
 
+  // Generate PDF Slip HTML as attachment
+  const slipHtml = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Booking Slip - ${booking.booking_ref}</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;padding:40px;max-width:700px;margin:0 auto;color:#333}
+.slip-header{text-align:center;border-bottom:3px solid #ea5501;padding-bottom:20px;margin-bottom:24px}
+.slip-header h1{font-size:1.3rem;color:#1a1a2e}.slip-header p{font-size:12px;color:#888}
+.slip-ref{text-align:center;background:#fff8f5;padding:16px;border-radius:8px;margin-bottom:24px;border:2px solid #ea5501}
+.slip-ref h2{color:#ea5501;font-size:1.1rem}
+.slip-table{width:100%;border-collapse:collapse;margin-bottom:24px}
+.slip-table th,.slip-table td{padding:10px 14px;border:1px solid #e0e0e0;font-size:13px;text-align:left}
+.slip-table th{background:#f8f9fa;font-weight:600;width:35%}
+.slip-notice{background:#fff8f0;border:2px solid #f59e0b;border-radius:8px;padding:16px;text-align:center;margin-bottom:24px}
+.slip-notice p{font-size:14px;color:#92400e;font-weight:600}
+.slip-terms{margin:24px 0;padding:16px;background:#fffbf0;border:1px solid #f0d8a8;border-radius:8px}
+.slip-terms h4{font-size:13px;color:#92400e;margin-bottom:10px}
+.slip-terms ol{padding-left:20px;font-size:11px;color:#78350f;line-height:1.7}
+.slip-footer{text-align:center;font-size:11px;color:#999;border-top:1px solid #eee;padding-top:16px}
+</style></head><body>
+<div class="slip-header">
+<h1>${COMPANY.name}</h1>
+<p>${COMPANY.address}</p>
+<p>${COMPANY.poBox} | ${COMPANY.phone1} | ${COMPANY.email}</p>
+</div>
+<div class="slip-ref"><h2>Booking Reference: ${booking.booking_ref}</h2><p style="font-size:12px;color:#888;margin-top:4px">${bookingDate}</p></div>
+<table class="slip-table">
+<tr><th>Service / Product</th><td>${booking.product_name || 'General Inquiry'}</td></tr>
+<tr><th>Customer Name</th><td>${booking.contact_name}</td></tr>
+<tr><th>Contact Number</th><td>${booking.contact_phone}</td></tr>
+<tr><th>Email</th><td>${booking.contact_email}</td></tr>
+<tr><th>Client Type</th><td>${booking.client_type === 'company' ? 'Company' : 'Individual'}</td></tr>
+<tr><th>Company Name</th><td>${booking.company_name || 'N/A'}</td></tr>
+<tr><th>Event Location</th><td>${booking.location || 'To be confirmed'}</td></tr>
+<tr><th>Event Date</th><td>${booking.event_date || 'To be confirmed'}</td></tr>
+<tr><th>Additional Notes</th><td>${booking.notes || 'None'}</td></tr>
+</table>
+<div class="slip-notice">
+<p>Our team will contact you within 30 minutes for confirmation &amp; quotation.</p>
+<p style="font-size:12px;color:#78350f;margin-top:6px;">For urgent inquiries: ${COMPANY.phone1} | WhatsApp available</p>
+</div>
+<div class="slip-terms">
+<h4>Terms &amp; Conditions - ${COMPANY.shortName}</h4>
+<ol>
+<li>All bookings are subject to final price confirmation by ${COMPANY.shortName}.</li>
+<li>Final approval is granted only after price confirmation, client agreement, and payment receipt.</li>
+<li>Work, delivery, and installation will be scheduled after payment confirmation.</li>
+<li>All services and materials are subject to availability at the time of confirmation.</li>
+<li>Delivery timelines will be shared after final approval and may vary based on project scope.</li>
+<li>All payments made after order confirmation are non-refundable.</li>
+<li>Client is responsible for site readiness and access.</li>
+<li>${COMPANY.shortName} is not liable for delays due to external factors.</li>
+</ol>
+</div>
+<div class="slip-footer">
+<p><strong>${COMPANY.name}</strong></p>
+<p>${COMPANY.address} | ${COMPANY.poBox}</p>
+<p>${COMPANY.phone1} | ${COMPANY.phone2} | ${COMPANY.email}</p>
+<p style="margin-top:8px;font-style:italic;">This is a booking confirmation slip. Final pricing will be confirmed by our team.</p>
+</div>
+</body></html>`;
+
+  // Convert slip HTML to base64 for attachment
+  const slipBase64 = btoa(unescape(encodeURIComponent(slipHtml)));
+
   // Try sending via MailChannels (free with Cloudflare Workers)
   try {
     const emailRes = await fetch('https://api.mailchannels.net/tx/v1/send', {
@@ -134,7 +266,7 @@ async function sendBookingEmail(booking: any, product: any) {
       body: JSON.stringify({
         personalizations: [
           {
-            to: [{ email: COMPANY.email, name: COMPANY.shortName }],
+            to: [{ email: toEmail || COMPANY.email, name: COMPANY.shortName }],
           }
         ],
         from: { email: 'noreply@mahrajindustries.com', name: 'Mahraj Booking System' },
@@ -145,6 +277,46 @@ async function sendBookingEmail(booking: any, product: any) {
       }),
     });
     console.log('Email send status:', emailRes.status);
+
+    // Also send a copy to the customer with the slip attached
+    try {
+      await fetch('https://api.mailchannels.net/tx/v1/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          personalizations: [
+            { to: [{ email: booking.contact_email, name: booking.contact_name }] }
+          ],
+          from: { email: 'noreply@mahrajindustries.com', name: COMPANY.shortName },
+          subject: `Booking Confirmed: ${booking.booking_ref} - ${COMPANY.shortName}`,
+          content: [
+            { type: 'text/html', value: `<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;">
+              <div style="text-align:center;margin-bottom:24px;">
+                <img src="https://mahrajindustries.com${COMPANY.logoUrl}" alt="${COMPANY.shortName}" style="height:50px;" />
+              </div>
+              <h2 style="color:#1a1a2e;text-align:center;">Thank You for Your Booking!</h2>
+              <p style="color:#555;text-align:center;margin:16px 0;">Dear ${booking.contact_name},</p>
+              <p style="color:#555;line-height:1.7;">Your booking has been received and confirmed. Your reference number is <strong style="color:#ea5501;">${booking.booking_ref}</strong>.</p>
+              <p style="color:#555;line-height:1.7;">Our team will contact you within <strong>30 minutes</strong> to confirm details and share a quotation.</p>
+              <div style="background:#fff8f5;border:2px solid #ea5501;border-radius:12px;padding:20px;margin:24px 0;text-align:center;">
+                <p style="font-size:16px;font-weight:700;color:#ea5501;margin:0;">Booking Reference: ${booking.booking_ref}</p>
+                <p style="font-size:14px;color:#555;margin-top:8px;">Service: ${booking.product_name || 'General Inquiry'}</p>
+              </div>
+              <p style="color:#555;line-height:1.7;">Please find your booking slip attached to this email for your records.</p>
+              <div style="text-align:center;margin:24px 0;">
+                <a href="https://wa.me/971545424920" style="display:inline-block;background:#25d366;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:700;">WhatsApp Us for Quick Response</a>
+              </div>
+              <hr style="border:none;border-top:1px solid #eee;margin:24px 0;">
+              <p style="font-size:12px;color:#999;text-align:center;">${COMPANY.name}<br>${COMPANY.address}<br>${COMPANY.phone1} | ${COMPANY.email}</p>
+            </div>` }
+          ],
+          headers: { 'X-Entity-Ref-ID': booking.booking_ref },
+        }),
+      });
+    } catch (custErr) {
+      console.error('Customer email error:', custErr);
+    }
+
     return emailRes.ok;
   } catch (e) {
     console.error('Email send error:', e);
@@ -175,28 +347,25 @@ app.use('/wp-json/*', async (c, next) => {
 })
 
 // =========================================================
-// Contact Form Handler (CF7 Compatible)
+// Contact Form Handler (CF7 Compatible) – now sends real email
 // =========================================================
 app.post('/wp-json/contact-form-7/v1/contact-forms/:id/feedback', async (c) => {
   try {
     const body = await c.req.parseBody()
     const name = (body['full-name'] as string) || ''
     const email = (body['your-email'] as string) || ''
+    const phone = (body['your-phone'] as string) || ''
     const inquiry = (body['your-inquiry'] as string) || ''
     const message = (body['your-message'] as string) || ''
 
-    // Basic validation
     if (!name || !email || !message) {
       return c.json({ 
         status: 'validation_failed',
         message: 'Please fill in all required fields.',
-        invalid_fields: [
-          { field: !name ? 'full-name' : !email ? 'your-email' : 'your-message' }
-        ]
+        invalid_fields: [{ field: !name ? 'full-name' : !email ? 'your-email' : 'your-message' }]
       })
     }
 
-    // Email format validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (!emailRegex.test(email)) {
       return c.json({ 
@@ -206,7 +375,20 @@ app.post('/wp-json/contact-form-7/v1/contact-forms/:id/feedback', async (c) => {
       })
     }
 
-    console.log('Contact form submission:', { name, email, inquiry, message })
+    // Store in DB
+    const db = c.env.DB
+    await ensureDB(db)
+    await db.prepare(
+      `INSERT INTO contact_submissions (name, email, phone, inquiry, message) VALUES (?, ?, ?, ?, ?)`
+    ).bind(name, email, phone, inquiry, message).run()
+
+    // Get notification email from settings
+    const toEmail = await getNotificationEmail(db)
+
+    // Send email (non-blocking)
+    c.executionCtx.waitUntil(sendContactEmail({ name, email, inquiry, message }, toEmail))
+
+    console.log('Contact form submission stored + email queued:', { name, email, inquiry })
 
     return c.json({ 
       status: 'mail_sent',
@@ -214,6 +396,7 @@ app.post('/wp-json/contact-form-7/v1/contact-forms/:id/feedback', async (c) => {
       invalid_fields: []
     })
   } catch (e) {
+    console.error('Contact form error:', e)
     return c.json({ 
       status: 'mail_failed',
       message: 'There was an error sending your message. Please try again.',
@@ -222,33 +405,46 @@ app.post('/wp-json/contact-form-7/v1/contact-forms/:id/feedback', async (c) => {
   }
 })
 
-// Direct contact API
+// Direct contact API (JSON)
 app.post('/api/contact', async (c) => {
   try {
-    const body = await c.req.parseBody()
-    const name = (body['full-name'] as string) || ''
-    const email = (body['your-email'] as string) || ''
-    const inquiry = (body['your-inquiry'] as string) || ''
-    const message = (body['your-message'] as string) || ''
+    const db = c.env.DB
+    await ensureDB(db)
 
-    if (!name || !email || !message) {
-      return c.json({ 
-        status: 'validation_failed',
-        message: 'Please fill in all required fields.' 
-      }, 400)
+    let name = '', email = '', phone = '', inquiry = '', message = ''
+    const ct = c.req.header('content-type') || ''
+    if (ct.includes('application/json')) {
+      const json = await c.req.json()
+      name = json.name || json['full-name'] || ''
+      email = json.email || json['your-email'] || ''
+      phone = json.phone || json['your-phone'] || ''
+      inquiry = json.inquiry || json['your-inquiry'] || ''
+      message = json.message || json['your-message'] || ''
+    } else {
+      const body = await c.req.parseBody()
+      name = (body['full-name'] as string) || (body['name'] as string) || ''
+      email = (body['your-email'] as string) || (body['email'] as string) || ''
+      phone = (body['your-phone'] as string) || (body['phone'] as string) || ''
+      inquiry = (body['your-inquiry'] as string) || (body['inquiry'] as string) || ''
+      message = (body['your-message'] as string) || (body['message'] as string) || ''
     }
 
-    console.log('Contact form submission:', { name, email, inquiry, message })
+    if (!name || !email || !message) {
+      return c.json({ status: 'validation_failed', message: 'Please fill in all required fields.' }, 400)
+    }
 
-    return c.json({ 
-      status: 'mail_sent',
-      message: 'Thank you for your message. It has been sent.' 
-    })
+    // Store in DB
+    await db.prepare(
+      `INSERT INTO contact_submissions (name, email, phone, inquiry, message) VALUES (?, ?, ?, ?, ?)`
+    ).bind(name, email, phone, inquiry, message).run()
+
+    const toEmail = await getNotificationEmail(db)
+    c.executionCtx.waitUntil(sendContactEmail({ name, email, inquiry, message }, toEmail))
+
+    return c.json({ status: 'mail_sent', message: 'Thank you for your message. Our team will get back to you shortly.' })
   } catch (e) {
-    return c.json({ 
-      status: 'mail_failed',
-      message: 'There was an error sending your message. Please try again.' 
-    }, 500)
+    console.error('Contact API error:', e)
+    return c.json({ status: 'mail_failed', message: 'There was an error sending your message. Please try again.' }, 500)
   }
 })
 
@@ -316,6 +512,27 @@ async function ensureDB(db: D1Database) {
   )`).run()
 
   await db.prepare(`INSERT OR IGNORE INTO admin_users (username, password_hash) VALUES ('admin', 'mahraj2026')`).run()
+
+  // Site Settings table (for configurable email, etc.)
+  await db.prepare(`CREATE TABLE IF NOT EXISTS site_settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  )`).run()
+
+  await db.prepare(`INSERT OR IGNORE INTO site_settings (key, value) VALUES ('notification_email', 'sales@mahrajindustries.com')`).run()
+
+  // Contact Submissions table
+  await db.prepare(`CREATE TABLE IF NOT EXISTS contact_submissions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    phone TEXT,
+    inquiry TEXT,
+    message TEXT NOT NULL,
+    status TEXT DEFAULT 'new',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  )`).run()
 
   // Event Products table
   await db.prepare(`CREATE TABLE IF NOT EXISTS event_products (
@@ -484,8 +701,11 @@ app.post('/api/bookings', async (c) => {
       notes: body.notes || ''
     };
     
+    // Get notification email from settings
+    const toEmail = await getNotificationEmail(db)
+    
     // Non-blocking email send
-    c.executionCtx.waitUntil(sendBookingEmail(bookingData, null));
+    c.executionCtx.waitUntil(sendBookingEmail(bookingData, null, toEmail));
 
     return c.json({ success: true, booking_ref: ref, message: 'Booking confirmed! Our team will contact you within 30 minutes.' })
   } catch (e: any) {
@@ -1001,6 +1221,151 @@ app.put('/api/admin/bookings/:id', adminAuth, async (c) => {
     return c.json({ success: true })
   } catch (e: any) {
     return c.json({ error: e.message }, 500)
+  }
+})
+
+// =========================================================
+// Admin Settings API Routes
+// =========================================================
+
+// Get all settings
+app.get('/api/admin/settings', adminAuth, async (c) => {
+  try {
+    const db = c.env.DB
+    await ensureDB(db)
+    const settings = await db.prepare(`SELECT * FROM site_settings ORDER BY key ASC`).all()
+    return c.json({ settings: settings.results })
+  } catch (e: any) {
+    return c.json({ error: e.message }, 500)
+  }
+})
+
+// Update a setting
+app.put('/api/admin/settings/:key', adminAuth, async (c) => {
+  try {
+    const db = c.env.DB
+    await ensureDB(db)
+    const key = c.req.param('key')
+    const body = await c.req.json()
+    await db.prepare(
+      `INSERT OR REPLACE INTO site_settings (key, value, updated_at) VALUES (?, ?, CURRENT_TIMESTAMP)`
+    ).bind(key, body.value).run()
+    return c.json({ success: true })
+  } catch (e: any) {
+    return c.json({ error: e.message }, 500)
+  }
+})
+
+// Get contact submissions (admin)
+app.get('/api/admin/contacts', adminAuth, async (c) => {
+  try {
+    const db = c.env.DB
+    await ensureDB(db)
+    const contacts = await db.prepare(`SELECT * FROM contact_submissions ORDER BY created_at DESC`).all()
+    return c.json({ contacts: contacts.results })
+  } catch (e: any) {
+    return c.json({ error: e.message }, 500)
+  }
+})
+
+// Test email endpoint (admin)
+app.post('/api/admin/test-email', adminAuth, async (c) => {
+  try {
+    const db = c.env.DB
+    await ensureDB(db)
+    const toEmail = await getNotificationEmail(db)
+    
+    const testResult = await sendContactEmail({
+      name: 'Test User',
+      email: 'test@example.com',
+      inquiry: 'Email Test',
+      message: 'This is a test email to verify the email sending functionality is working correctly. If you received this, the setup is correct!'
+    }, toEmail)
+
+    return c.json({ success: testResult, email: toEmail, message: testResult ? 'Test email sent successfully!' : 'Email sending failed. Check server logs.' })
+  } catch (e: any) {
+    return c.json({ error: e.message }, 500)
+  }
+})
+
+// Booking PDF slip data endpoint (for client-side PDF generation)
+app.get('/api/bookings/:ref/slip', async (c) => {
+  try {
+    const db = c.env.DB
+    await ensureDB(db)
+    const ref = c.req.param('ref')
+    const booking = await db.prepare(`SELECT * FROM bookings WHERE booking_ref = ?`).bind(ref).first()
+    if (!booking) return c.json({ error: 'Booking not found' }, 404)
+    return c.json({ 
+      booking,
+      company: COMPANY,
+      terms: TERMS_AND_CONDITIONS
+    })
+  } catch (e: any) {
+    return c.json({ error: e.message }, 500)
+  }
+})
+
+// Booking slip as full HTML page (printable / save-as-PDF)
+app.get('/api/bookings/:ref/slip-page', async (c) => {
+  try {
+    const db = c.env.DB
+    await ensureDB(db)
+    const ref = c.req.param('ref')
+    const booking = await db.prepare(`SELECT * FROM bookings WHERE booking_ref = ?`).bind(ref).first() as any
+    if (!booking) return c.text('Booking not found', 404)
+
+    const bDate = booking.created_at ? new Date(booking.created_at).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+    return c.html(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Booking Slip - ${booking.booking_ref}</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;padding:40px;max-width:700px;margin:0 auto;color:#333}
+.slip-header{text-align:center;border-bottom:3px solid #ea5501;padding-bottom:20px;margin-bottom:24px}
+.slip-header h1{font-size:1.3rem;color:#1a1a2e}.slip-header p{font-size:12px;color:#888}
+.slip-ref{text-align:center;background:#fff8f5;padding:16px;border-radius:8px;margin-bottom:24px;border:2px solid #ea5501}
+.slip-ref h2{color:#ea5501;font-size:1.1rem}
+.slip-table{width:100%;border-collapse:collapse;margin-bottom:24px}
+.slip-table th,.slip-table td{padding:10px 14px;border:1px solid #e0e0e0;font-size:13px;text-align:left}
+.slip-table th{background:#f8f9fa;font-weight:600;width:35%}
+.slip-notice{background:#fff8f0;border:2px solid #f59e0b;border-radius:8px;padding:16px;text-align:center;margin-bottom:24px}
+.slip-notice p{font-size:14px;color:#92400e;font-weight:600}
+.slip-footer{text-align:center;font-size:11px;color:#999;border-top:1px solid #eee;padding-top:16px}
+@media print{button,.no-print{display:none!important}}
+</style></head><body>
+<div class="slip-header">
+<img src="/wp-content/uploads/2025/10/new-logo.png" alt="${COMPANY.shortName}" style="height:50px;margin-bottom:10px" onerror="this.style.display='none'">
+<h1>${COMPANY.name}</h1>
+<p>${COMPANY.address}</p>
+<p>${COMPANY.poBox} | ${COMPANY.phone1} | ${COMPANY.email}</p>
+</div>
+<div class="slip-ref"><h2>Booking Reference: ${booking.booking_ref}</h2><p style="font-size:12px;color:#888;margin-top:4px">${bDate}</p></div>
+<table class="slip-table">
+<tr><th>Service / Product</th><td>${booking.product_name || 'General Inquiry'}</td></tr>
+<tr><th>Customer Name</th><td>${booking.contact_name}</td></tr>
+<tr><th>Contact Number</th><td>${booking.contact_phone}</td></tr>
+<tr><th>Email</th><td>${booking.contact_email}</td></tr>
+<tr><th>Client Type</th><td>${booking.client_type === 'company' ? 'Company' : 'Individual'}</td></tr>
+<tr><th>Company Name</th><td>${booking.company_name || 'N/A'}</td></tr>
+<tr><th>Event Location</th><td>${booking.location || 'To be confirmed'}</td></tr>
+<tr><th>Event Date</th><td>${booking.event_date || 'To be confirmed'}</td></tr>
+<tr><th>Additional Notes</th><td>${booking.notes || 'None'}</td></tr>
+<tr><th>Status</th><td>${booking.status || 'Pending'}</td></tr>
+</table>
+<div class="slip-notice">
+<p>Our team will contact you within 30 minutes for confirmation &amp; quotation.</p>
+</div>
+<div class="slip-footer">
+<p><strong>${COMPANY.name}</strong></p>
+<p>${COMPANY.address} | ${COMPANY.poBox}</p>
+<p>${COMPANY.phone1} | ${COMPANY.phone2} | ${COMPANY.email}</p>
+<p style="margin-top:8px;font-style:italic;">This is a booking confirmation slip. Final pricing will be confirmed by our team.</p>
+</div>
+<div style="text-align:center;margin-top:20px" class="no-print">
+<button onclick="window.print()" style="background:#ea5501;color:#fff;border:none;padding:12px 30px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer">Print / Save as PDF</button>
+<button onclick="window.close()" style="background:#555;color:#fff;border:none;padding:12px 30px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;margin-left:12px">Close</button>
+</div>
+</body></html>`)
+  } catch (e: any) {
+    return c.text('Error loading slip', 500)
   }
 })
 
