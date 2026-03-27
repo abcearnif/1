@@ -1289,6 +1289,8 @@ body{font-family:'Inter','Space Grotesk',sans-serif;color:#333;background:#f8f9f
         <a href="/civil-works-uae/">Civil Works</a>
         <a href="/our-services/tents/labour-tents/">Labour Rest Area Tent</a>
         <a href="/film-infrastructure/">Film Infrastructure</a>
+        <a href="/ramadan-tents/">Ramadan Tents</a>
+        <a href="/portacabins-in-uae/">Portacabins</a>
       </div>
     </li>
     <li><a href="/projects-clients/">Projects &amp; Clients</a></li>
@@ -1325,6 +1327,8 @@ body{font-family:'Inter','Space Grotesk',sans-serif;color:#333;background:#f8f9f
         <a href="/civil-works-uae/">Civil Works</a>
         <a href="/our-services/tents/labour-tents/">Labour Rest Area Tent</a>
         <a href="/film-infrastructure/">Film Infrastructure</a>
+        <a href="/ramadan-tents/">Ramadan Tents</a>
+        <a href="/portacabins-in-uae/">Portacabins</a>
       </div>
     </div>
     <a href="/projects-clients/" class="mahraj-m-item">Projects &amp; Clients</a>
@@ -2014,6 +2018,8 @@ body{font-family:'Inter','Space Grotesk',sans-serif;color:#333;background:#f8f9f
         <a href="/civil-works-uae/">Civil Works</a>
         <a href="/our-services/tents/labour-tents/">Labour Rest Area Tent</a>
         <a href="/film-infrastructure/">Film Infrastructure</a>
+        <a href="/ramadan-tents/">Ramadan Tents</a>
+        <a href="/portacabins-in-uae/">Portacabins</a>
       </div>
     </li>
     <li><a href="/projects-clients/">Projects &amp; Clients</a></li>
@@ -2052,6 +2058,8 @@ body{font-family:'Inter','Space Grotesk',sans-serif;color:#333;background:#f8f9f
         <a href="/civil-works-uae/">Civil Works</a>
         <a href="/our-services/tents/labour-tents/">Labour Rest Area Tent</a>
         <a href="/film-infrastructure/">Film Infrastructure</a>
+        <a href="/ramadan-tents/">Ramadan Tents</a>
+        <a href="/portacabins-in-uae/">Portacabins</a>
       </div>
     </div>
     <a href="/projects-clients/" class="mahraj-m-item">Projects &amp; Clients</a>
